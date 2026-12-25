@@ -1,6 +1,6 @@
 # Osmanlıca (çalışma adı "Matbu") — proje notları
 
-Kullanıcının **matbu (basılı) Osmanlıca metin okumayı** sıfırdan öğreneceği PWA. Kullanıcı Arap harflerini hiç bilmiyor, Türkçe ana dili;
+Kullanıcının **matbu (basılı) Osmanlıca metin okuyacağı** PWA. Kullanıcı Arap harflerini biliyor, rakamları bilmiyor (kendi sözü, 2026-12-25): harf öğretimi ve çok temel alıştırma eklenmez. Türkçe ana dili;
 **telefonda, dikey** kullanacak; yatay ya da tablet için ayrı düzen yapılmaz (kullanıcı kararı, 2026-12-25). Hedef 1900-1928 basılı düzyazısı; el yazısı (rika) kapsam dışı.
 
 - Sade Türkçe konuş; kullanıcı programlamada yeni. Arayüz Türkçe; kod, adlar, yorumlar, commit'ler İngilizce.
