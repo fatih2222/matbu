@@ -7,9 +7,13 @@ export const nextLesson = (data, state) => data.lessons.find((l) => !lessonDone(
 /** Index of the last lesson of the finished run from the start; -1 at the beginning. */
 export function reached(data, state) { let i = 0; while (i < data.lessons.length && lessonDone(state, data.lessons[i].id)) i++; return i - 1 }
 
+/** Is this card's letter or word still in the app? A content update can drop a word; its saved card must not be counted. */
+const exists = (data) => (id) => !!(id.startsWith('h:') ? data.letter(id.slice(2)) : data.word(id.slice(2)))
+export const dueCards = (data, state, now) => due(state.cards, now).filter(exists(data))
+
 /** The one clear next step for the home screen. */
 export function nextStep(data, state, now) {
-  const waiting = due(state.cards, now).length, lesson = nextLesson(data, state)
+  const waiting = dueCards(data, state, now).length, lesson = nextLesson(data, state)
   if (waiting >= 12 || (waiting && !lesson)) return { kind: 'review', count: waiting, href: '#/tekrar' }
   if (lesson) return { kind: 'lesson', lesson, href: `#/ders/${lesson.id}` }
   const s = readingList(data, state).find((x) => !x.done)
@@ -52,7 +56,7 @@ export function passageList(data, state) {
 export function stats(data, state, now) {
   let streak = 0
   for (let d = state.days[dayKey(now)] ? 0 : 1; state.days[dayKey(now - d * 86400e3)]; d++) streak++
-  const ids = Object.keys(state.cards)
+  const ids = Object.keys(state.cards).filter(exists(data))
   return { lessons: Object.keys(state.lessons).filter((id) => data.lesson(id)).length, lessonsTotal: data.lessons.length, letters: ids.filter((i) => i.startsWith('h:')).length, lettersTotal: data.letters.length,
-    words: ids.filter((i) => i.startsWith('k:')).length, wordsKnown: ids.filter((i) => i.startsWith('k:') && isKnown(state.cards[i])).length, sentences: Object.keys(state.read).filter((id) => data.sentence(id)).length, passages: data.passages.filter((p) => state.read[passageKey(p.id)]).length, due: due(state.cards, now).length, today: state.days[dayKey(now)] || 0, streak }
+    words: ids.filter((i) => i.startsWith('k:')).length, wordsKnown: ids.filter((i) => i.startsWith('k:') && isKnown(state.cards[i])).length, sentences: Object.keys(state.read).filter((id) => data.sentence(id)).length, passages: data.passages.filter((p) => state.read[passageKey(p.id)]).length, due: dueCards(data, state, now).length, today: state.days[dayKey(now)] || 0, streak }
 }

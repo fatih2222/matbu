@@ -11,7 +11,7 @@ const POS = { NOUN: 'isim', VERB: 'fiil', ADJ: 'sıfat', ADV: 'zarf', PRON: 'zam
 const arabicText = (s) => s.tokens.map((t) => (t.p ? { ',': '،', '?': '؟', ';': '؛', '...': '…' }[t.p] || t.p : t.a)).join(' ').replace(/ ([.!،؟؛:…»”)])/g, '$1')
 /** The corpus stores verb stems; learners know verbs with -mek/-mak. */
 const dictionary = (w) => w.pos !== 'VERB' ? w.lemma : w.lemma + (/[aıouâû][^aıoueiöüâîû]*$/.test(w.lemma) ? 'mak' : 'mek')
-let shown = 60, mode = null, tab = 'cumle'
+let shown = 60, mode = null, modeFrom = null, tab = 'cumle'
 
 const switcher = () => `<div class="switch" role="group" aria-label="Ne okuyacaksın">${[['cumle', 'Cümleler'], ['parca', 'Parçalar']].map(([k, label]) => `<button data-do="tab" data-tab="${k}" aria-pressed="${tab === k}">${label}</button>`).join('')}</div>`
 function passages(root, { data, store }) {
@@ -38,7 +38,8 @@ const PUNCT = { ',': '،', '?': '؟', ';': '؛', '...': '…' }, MODES = ['kapal
 function reader(root, { data, store, parts, draw, actions }) {
   const tokens = parts.flatMap((s) => s.tokens), start = parts.map((_, k) => parts.slice(0, k).reduce((n, s) => n + s.tokens.length, 0))
   let open = null, modern = false
-  mode ??= store.get().settings.hideLatin ? 0 : 1
+  const { hideLatin } = store.get().settings
+  if (modeFrom !== hideLatin) { mode = hideLatin ? 0 : 1; modeFrom = hideLatin } // the last choice stays until the setting changes
   const word = (t, i) => `<button data-do="word" data-i="${i}" aria-pressed="${open === i}" ${t.bad ? 'class="bad"' : ''} lang="ota">${esc(t.a)}</button>`
   const line = (s, k) => s.tokens.map((t, i) => t.p ? `${/^[.!?,;:…”»)]/.test(t.p) ? '' : ' '}<span>${esc(PUNCT[t.p] || t.p)}</span>` : ` ${word(t, start[k] + i)}`).join('')
   const under = (s, k) => s.tokens.map((t, i) => t.p ? '' : `<div>${word(t, start[k] + i)}<span>${esc(t.l)}</span></div>`).join('')

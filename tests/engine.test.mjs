@@ -112,3 +112,11 @@ test('every sentence has a reading and help, every lesson word a meaning', () =>
   for (const s of data.sentences) { assert.ok(s.latin.length > 5, s.id); assert.ok(s.modern || s.same, s.id) }
   for (const l of data.lessons) for (const id of l.words) assert.ok(data.word(id).meaning, id)
 })
+
+test('a saved card whose word left the app is not counted as waiting', () => {
+  const s = createStore(null)
+  s.update((d) => { for (const l of data.lessons) d.lessons[l.id] = NOW; d.cards['k:gone~x'] = { ...newCard(NOW), due: NOW - DAY } })
+  assert.equal(stats(data, s.get(), NOW).due, 0); assert.equal(stats(data, s.get(), NOW).words, 0)
+  assert.notEqual(nextStep(data, s.get(), NOW).kind, 'review')
+  assert.equal(reviewSession(data, s.get(), NOW, seeded(1)).length, 0)
+})

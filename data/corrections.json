@@ -41,5 +41,6 @@
   {"id": "kad_am_14", "corpus": "Arkadaki", "latin": "Arkasındaki", "lemma": "arka", "pos": "ADJ", "feats": ""},
   {"id": "bed_rn_14", "corpus": "beyefendi", "latin": "efendi", "lemma": "efendi", "pos": "NOUN", "feats": "Case=Nom|Number=Sing|Person=3"}
  ],
+ "misprints": ["حاصة", "يوقالديره‌رق", "استيقبالينك"],
  "spellings": ["غائب اولدى", "غائب اولمش", "غيب اولمشدى", "مائى", "بناءعليه", "وحيدالدين", "مطبخه", "چى", "باغچه‌يه", "قورنه‌ى", "موليه‌ر", "راسين", "مونتسكيو"]
 }
