@@ -4,7 +4,7 @@ Kullanıcının **matbu (basılı) Osmanlıca metin okumayı** sıfırdan öğre
 telefonda ve Android tablette Chrome'dan kullanacak. Hedef 1900-1928 basılı düzyazısı; el yazısı (rika) kapsam dışı.
 
 - Sade Türkçe konuş; kullanıcı programlamada yeni. Arayüz Türkçe; kod, adlar, yorumlar, commit'ler İngilizce.
-- Yalnız yerel git. GitHub'a koyma, yayınlama ve silme kullanıcının açık onayıyla.
+- Canlı: https://fatih2222.github.io/matbu/. Gönderme (push) ve silme yalnız kullanıcının açık onayıyla.
 - **Doğruluk her şeyden önce:** Osmanlıca yazım derlemden (`data/source`) ya da güvenilir kaynaktan gelir. Kaynaksız ya da yapay zekâ üretimi
   anlam/örnek veride işaretlenir ve arayüzde belli edilir. Tahmin, kesin bilgi gibi gösterilmez.
 - Metin kaynağı UD_Ottoman_Turkish-BOUN, CC BY-SA 4.0: uygulamada kaynak gösterilir, türetilen veri aynı lisansla paylaşılır.
