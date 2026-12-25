@@ -1,5 +1,5 @@
 // The learner's own text: paste it, read it word by word. Nothing is sent anywhere; texts stay in this browser.
-import { ar, badge, bar, esc, icon, on } from './dom.js'
+import { ar, badge, bar, esc, icon, on, star } from './dom.js'
 import { analyse, cleanText, loadTexts, MAX_TEXT, saveTexts, withText } from '../engine/mytext.js'
 import { arabicText, flow, focusSheet, leaveMark, returnMark, sheetKeys, showSheet, tie, under as underWords, wordActions, wordState } from './read.js'
 import { speakButton } from './speak.js'
@@ -21,7 +21,7 @@ export function mytext(root, { data, store }) {
   const write = () => {
     document.body.classList.remove('focus')
     root.innerHTML = `${bar('Kendi metnin', { left: `<a class="icon" href="#/" aria-label="Geri">${icon('back')}</a>` })}<section class="stage">
-      <p class="text" style="margin-top:0">Arap harfli bir metni yapıştır. Kelimelere dokununca okunuşunu ve anlamını gösterir.</p>
+      <p class="text" style="margin:0 0 14px">Arap harfli bir metni yapıştır. Kelimelere dokununca okunuşunu ve anlamını gösterir.</p>
       <label class="sr" for="mine">Arap harfli metin</label><textarea id="mine" class="mytext-input" lang="ota" dir="rtl" maxlength="${MAX_TEXT}" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="متن">${esc(draft)}</textarea>
       <p class="meta mytext-hint" role="status">${note || `Metin cihazından çıkmaz. En çok ${MAX_TEXT.toLocaleString('tr')} harf.`}</p>
       <div class="row"><button class="btn" data-do="sample">Örnek cümle koy</button><button class="btn primary mytext-go" data-do="read">Oku</button></div>${saved()}</section>`
@@ -67,14 +67,14 @@ export function mytext(root, { data, store }) {
       : x.how === 'near' ? `${hint(`Tam bu yazım derlemde yok. Çok benzeyen bir yazım: ${ar(x.words[0].arabic)}`)}${x.words.slice(0, 3).map((w) => wordRow(w, 'near')).join('')}`
       : x.how === 'guess' ? `${hint('Bilinen bir kelimeye ek getirerek bulundu, yanlış olabilir.')}${x.guesses.map(guessRow).join('')}`
       : hint('Bu kelime derlemde yok.')
-    return `<div class="sheet-backdrop" data-do="shut" aria-hidden="true"></div><div class="word open mytext-card" role="dialog" aria-modal="true" aria-label="Kelime" tabindex="-1"><div class="sheet-handle" aria-hidden="true"></div><div class="head"><p class="eyebrow">Kelime</p>${ar(x.text)}</div>${inside}<div class="row"><button class="btn quiet" data-do="shut">Kapat</button></div></div>`
+    return `<div class="sheet-backdrop" data-do="shut" aria-hidden="true"></div><div class="word open mytext-card" role="dialog" aria-modal="true" aria-label="Kelime" tabindex="-1"><div class="sheet-handle" aria-hidden="true"></div><div class="plate">${ar(x.text)}</div>${inside}<div class="sheet-links"><button class="btn quiet close" data-do="shut">Kapat</button></div></div>`
   }
   const show = () => {
     document.body.classList.add('focus')
     const { words, known, guessed } = result, rest = words - known - guessed
     root.innerHTML = `${bar('Kendi metnin', { h1: false, left: `<a class="icon" href="#/" aria-label="Oku ekranına dön">${icon('back')}</a>`, right: `<button class="btn quiet" data-do="under">Okunuş: ${under ? 'kelime altı' : 'kapalı'}</button>` })}<section class="stage">
-      <article class="reader-page">${body()}</article>
-      <div class="card mytext-sum"><p><b>${words} kelimeden ${known} tanesi tanındı.</b></p><p class="meta">${[guessed ? `${guessed} kelime <span class="guessed">tahmin edildi</span>` : '', rest ? `${rest} kelime <span class="unknown">bilinmiyor</span>` : ''].filter(Boolean).join(', ') || 'Bilinmeyen kelime yok'}. ${under ? 'Anlamı' : 'Okunuşu'} görmek için kelimeye dokun.</p></div>
+      <article class="reader-page">${body()}${star}</article>
+      <div class="mytext-sum"><p><b>${words} kelimeden ${known} tanesi tanındı.</b></p><p class="meta">${[guessed ? `${guessed} kelime <span class="guessed">tahmin edildi</span>` : '', rest ? `${rest} kelime <span class="unknown">bilinmiyor</span>` : ''].filter(Boolean).join(', ') || 'Bilinmeyen kelime yok'}. ${under ? 'Anlamı' : 'Okunuşu'} görmek için kelimeye dokun.</p></div>
       <div class="dock"><div class="row"><button class="btn quiet" data-do="fresh">Yeni metin</button><button class="btn primary" data-do="edit">Metni değiştir</button></div></div></section>${card()}`
   }
   const paint = () => { document.body.classList.toggle('sheet', open !== null); if (result) show(); else write() }

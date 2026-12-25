@@ -22,9 +22,9 @@ const SCREENS = {
   dictionary, entry, progress, settings, sources,
 }
 const TABS = [
-  ['#/', 'reader', 'Oku', ['reader', 'mytext', 'progress', 'settings', 'sources']],
-  ['#/calis', 'practice', 'Çalış', ['practice', 'drill', 'review']],
-  ['#/konular', 'lessons', 'Konular', ['topics', 'guide']],
+  ['#/', 'book', 'Oku', ['reader', 'mytext', 'progress', 'settings', 'sources']],
+  ['#/calis', 'clock', 'Çalış', ['practice', 'drill', 'review']],
+  ['#/konular', 'lines', 'Konular', ['topics', 'guide']],
   ['#/sozluk', 'dictionary', 'Sözlük', ['dictionary', 'entry']],
 ]
 const demo = new URLSearchParams(location.search).has('demo')
@@ -41,7 +41,7 @@ function render() {
   if (screen === 'lesson' && !data.lesson(id)) { screen = 'topics'; id = null }
   if (screen === 'guide' && !TOPICS.some((t) => t.id === id)) { screen = 'topics'; id = null }
   cleanup?.(); cleanup = null; root.onclick = null
-  document.body.className = `${['lesson', 'sentence', 'passage'].includes(screen) ? 'focus' : ''} ${['sentence', 'passage'].includes(screen) ? 'reading' : ''}`
+  document.body.className = ['lesson', 'sentence', 'passage'].includes(screen) ? 'focus' : ''
   tabs.innerHTML = TABS.map(([href, i, label, on]) => `<a href="${href}" ${on.includes(screen) ? 'aria-current="page"' : ''}><span class="tab-i">${icon(i)}</span><span>${label}</span></a>`).join('')
   try { cleanup = SCREENS[screen](root, { data, store, id, applySettings }) || null } catch (e) { console.error(e); fail('Bu ekran açılamadı.') }
   scrollTo(0, 0); if (document.activeElement === document.body) root.focus({ preventScroll: true })

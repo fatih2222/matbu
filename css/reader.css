@@ -2,29 +2,25 @@
 .tied { white-space: nowrap; }
 .under p { display: flex; justify-content: center; align-items: baseline; }
 .under p button { margin: 0; min-width: 24px; }
-.under i { font: normal calc(var(--ar-read) * .8)/1.9 var(--read); color: var(--ink-muted); }
+.under i { font: normal calc(var(--ar-read) * .8)/1.9 var(--read); color: var(--ink-2); }
 .under .guessed, .under .unknown { text-underline-offset: .3em; }
 .under .gap { font: calc(var(--ar-read) * .8)/1.9 var(--read); }
 .under hr { flex: 0 0 100%; height: 0; margin: 0; border: 0; }
 .modern p + p { margin-top: 6px; }
 .modern .meta { margin-top: 8px; }
-.reader-source { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.modern-toggle { margin: 8px -14px 0; }
+.reader-source { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 10px; font-size: 12.5px; line-height: 18px; color: var(--ink-3); }
 .reader-source a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
 
 .word.open:focus { outline: 0; }
-.word .head .latin { min-width: 0; overflow-wrap: anywhere; }
-.word-state { margin-top: 14px; }
-.word-state p { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
-.word-state .i { width: 18px; height: 18px; color: var(--accent); }
-.word-state .row, .word .word-state .row { margin-top: 0; flex-wrap: nowrap; }
-.word-state p + .row, .word .word-state p + .row { margin-top: 10px; }
+.word-state { padding-top: 16px; background: var(--thread) top / 100% 1px no-repeat; }
+.word-state p { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.word-state p .i { width: 18px; height: 18px; color: var(--gold); }
+.word-state .row { flex-wrap: nowrap; }
 .word-state .btn { min-width: 0; padding-inline: 10px; }
+.word:not(.mytext-card) .word-state .row { flex-direction: column; }
+.word:not(.mytext-card) .word-state .btn { flex: none; }
+.mytext-entry .word-state { padding-top: 10px; background: none; }
 .phrase { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; text-decoration: none; }
-.phrase b { min-width: 0; overflow-wrap: anywhere; font-size: 16px; line-height: 22px; }
-.phrase .ar { font-family: var(--read); font-size: 26px; line-height: 1.75; max-width: 55%; text-align: right; }
-
-.btn.more { width: 100%; margin-top: 12px; }
-.mytext-said { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.mytext-said b { min-width: 0; overflow-wrap: anywhere; }
-.mytext-card .head + .mytext-entry { border-top: 0; padding-top: 0; }
-.mytext-entry > .btn { width: 100%; margin-top: 8px; }
+.phrase b { min-width: 0; overflow-wrap: anywhere; font-size: 17px; line-height: 23px; font-weight: 500; }
+.phrase .ar { font-family: var(--read); font-size: 26px; line-height: 1.75; max-width: 55%; text-align: right; color: var(--ink); }

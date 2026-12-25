@@ -1,5 +1,5 @@
 // The reference guide: one topic and the calendar converter. Content: js/engine/guide.js.
-import { ar, badge, bar, esc, icon, on, rich } from './dom.js'
+import { ar, badge, bar, esc, icon, on, rich, star } from './dom.js'
 import { dateText, fromArabicDigits, HIJRI_YEARS, hijriYear, RUMI_MONTHS, RUMI_YEARS, rumiDate, rumiYear, toArabicDigits, TOPICS } from '../engine/guide.js'
 import { letters } from '../engine/text.js'
 
@@ -32,7 +32,7 @@ const converter = () => `<div class="g-convert"><div class="switch" role="group"
 export function guide(root, { data, id }) {
   const t = id && TOPICS.find((x) => x.id === id)
   if (!t) return
-  root.innerHTML = `${bar(t.title, { left: back('#/konular') })}<section class="stage guide">${t.digits ? digits() : ''}${t.converter ? converter() : ''}${t.parts.map(part(data)).join('')}<p class="g-foot">${badge.ai}</p></section>`
+  root.innerHTML = `${bar(t.title, { left: back('#/konular') })}<section class="stage guide">${t.digits ? digits() : ''}${t.converter ? converter() : ''}${t.parts.map(part(data)).join('')}<p class="g-foot">${badge.ai}</p>${star}</section>`
   if (!t.converter) return
   const listen = () => {
     root.querySelectorAll('.g-fields input, .g-fields select').forEach((f) => { f.oninput = () => { given[f.name] = f.value; root.querySelector('.g-result').innerHTML = result() } })

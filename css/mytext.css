@@ -1,76 +1,30 @@
-/* Kendi metnin — Direction B: Crisp Product */
-.mytext-input {
-  display: block;
-  width: 100%;
-  min-height: 180px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1.5px solid var(--rule-strong);
-  border-radius: var(--r-l);
-  font-family: var(--read);
-  font-size: 28px;
-  line-height: 2.05;
-  resize: vertical;
-  margin-bottom: 8px;
-  box-shadow: var(--shadow-card);
-  transition: border-color .14s var(--ease), box-shadow .14s var(--ease);
-}
-.mytext-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+/* Kendi metnin: paste box, saved texts, guesses */
+.mytext-input { display: block; width: 100%; min-height: 190px; padding: 14px 18px; background: radial-gradient(circle at 86% 12%, var(--glow-1), var(--glow-2) 40%, transparent 62%), var(--surface); border: 1px solid var(--edge); border-radius: 22px; font-family: var(--read); font-size: 28px; line-height: 2.05; resize: vertical; margin-bottom: 8px; transition: border-color .14s var(--ease), box-shadow .14s var(--ease); }
 .mytext-hint { margin-bottom: 14px; }
 .row > .mytext-go { width: auto; }
 
-.mytexts {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-l);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
-}
-.mytexts li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 48px;
-  align-items: center;
-  border-bottom: 1px solid var(--rule);
-  padding: 0 6px 0 14px;
-}
-.mytexts li:last-child { border-bottom: 0; }
-.mytext-open { min-height: 70px; padding: 10px 0; text-align: left; min-width: 0; }
-.mytext-open .ar {
-  display: block;
-  font-family: var(--read);
-  font-size: 24px;
-  line-height: 1.95;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.mytext-delete {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  color: var(--ink-faint);
-  border-radius: 10px;
-  transition: background .12s var(--ease), color .12s var(--ease);
-}
-.mytext-delete:active { background: var(--rubric-soft); color: var(--rubric); }
-.mytext-ask { grid-column: 1 / -1; padding: 6px 8px 14px 0; }
+.mytexts li { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; border-bottom: 1px solid var(--rule); }
+.mytext-open { min-height: 74px; padding: 10px 0; text-align: left; min-width: 0; }
+.mytext-open .ar { display: block; font-family: var(--read); font-size: 24px; line-height: 1.95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mytext-delete { width: 48px; height: 48px; display: grid; place-items: center; color: var(--ink-3); border-radius: 50%; }
+.mytext-delete:active { background: var(--wrong-bg); color: var(--wrong); }
+.mytext-ask { grid-column: 1 / -1; padding: 6px 0 14px; }
 .mytext-ask .row { margin-top: 8px; }
 
 .mytext-line { overflow-wrap: anywhere; }
 .mytext-line button { min-width: 24px; }
-.guessed { text-decoration: underline dashed var(--gilt) 2px; text-underline-offset: .35em; }
-.unknown { color: var(--ink-faint); text-decoration: underline dotted var(--rule-strong) 2px; text-underline-offset: .35em; }
-.mytext-sum {
-  margin-top: 12px;
-  padding: 14px 16px;
-}
+.guessed { text-decoration: underline dashed var(--gold) 2px; text-underline-offset: .35em; }
+.unknown { color: var(--ink-3); text-decoration: underline dotted var(--edge) 2px; text-underline-offset: .35em; }
+.mytext-line .unknown[aria-pressed="true"] { color: var(--mark-ink); }
+.mytext-sum { margin-top: 18px; padding: 14px 0; border-block: 1px solid var(--gold-line); }
+.mytext-sum b { font: 500 16px/23px var(--latin); }
 .mytext-sum p + p { margin-top: 4px; }
 
-.mytext-entry { padding: 12px 0; border-top: 1px solid var(--rule); }
-.mytext-entry:first-of-type { border-top: 0; padding-top: 8px; }
-.word.mytext-card .mytext-entry .row { margin-top: 10px; }
-.mytext-card .latin { font-size: 20px; line-height: 26px; }
-.mytext-card .head { margin-bottom: 6px; }
+.mytext-card .plate { padding-bottom: 6px; }
 .mytext-card .meta .ar { font-size: 24px; line-height: 1.75; }
-.mytext-line .unknown[aria-pressed="true"] { color: var(--ink); }
+.mytext-entry { padding: 14px 0; border-top: 1px solid var(--rule); }
+.mytext-entry > .btn { width: 100%; margin-top: 4px; }
+.mytext-said { display: flex; align-items: center; gap: 10px; min-height: 46px; }
+.mytext-said .latin { min-width: 0; overflow-wrap: anywhere; font-size: 21px; line-height: 28px; font-weight: 500; color: var(--gold); }
+/* several words may stand here: no single main button */
+.mytext-entry .btn.primary { background: transparent; color: var(--gold); border-color: var(--gold-edge); }

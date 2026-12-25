@@ -24,8 +24,8 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit })
   const queue = [...steps], again = new Set()
 
   const frame = (body, cls = '') => {
-    root.innerHTML = `${bar(title, { h1: false, left: `<a class="icon" href="${exit}" aria-label="Kapat">${icon('close')}</a>`, right: `<span class="meta num">${at + 1} / ${total}</span>` })}
-      <div class="steps" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${at}" aria-valuetext="${total} adımdan ${at + 1}.">${queue.map((_, i) => `<i class="${i < at ? 'on' : i === at ? 'at' : ''}"></i>`).join('')}</div>
+    root.innerHTML = `${bar(title, { h1: false, left: `<a class="icon" href="${exit}" aria-label="Kapat">${icon('close')}</a>`, right: `<span class="meta num">${at + 1} / ${total}</span>`,
+      track: `<div class="track steps" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${at}" aria-valuetext="${total} adımdan ${at + 1}."><i style="width:${100 * (at + 1) / total}%"></i></div>` })}
       <section class="stage ${cls}">${body}</section>`
     scrollTo(0, 0)
   }
@@ -51,18 +51,20 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit })
 
   function draw() {
     const e = queue[at]; answered = false
-    if (e.kind === 'card') return frame(`<div class="card lesson-card"><h1>${esc(e.title)}</h1>${e.show ? `<div class="show">${ar(e.show)}</div>` : ''}<p class="text">${rich(e.body)}</p></div><div class="dock"><button class="btn primary" data-do="next">Devam et</button></div>`)
+    if (e.kind === 'card') return frame(`<div class="lesson-card"><h1>${esc(e.title)}</h1>${e.show ? `<div class="show">${ar(e.show)}</div>` : ''}<p class="text">${rich(e.body)}</p></div><div class="dock"><button class="btn primary" data-do="next">Devam et</button></div>`)
     const w = e.word && data.word(e.word)
     const isMeaning = e.kind === 'quiz' && !!e.card
     const short = e.kind === 'quiz' && e.options && e.options.every((o) => plain(o).length <= 6)
     const thing = { read: () => ar(w.arabic), type: () => ar(w.arabic), spell: () => `<span class="latin">${esc(w.latin)}</span>`,
       quiz: () => `<p class="ask">${rich(e.q)}</p>${isMeaning ? `<p class="thing-note">${badge.ai}</p>` : ''}`,
       line: () => ar(lineArabic(e.line), 'print'), gap: () => `${ar(lineArabic(e.line), 'print')}<p class="latin gapped">${e.line.tokens.map((t, i) => i === e.at ? '<span class="hole">…</span>' : esc(t.l)).join(' ')}</p>` }[e.kind]()
-    const label = (o) => e.kind === 'spell' ? ar(o) : rich(o)
-    const optCls = short ? 'short' : ['read', 'quiz', 'line'].includes(e.kind) || (e.kind === 'spell' && e.options.some((o) => letters(o).length > 5)) ? 'one' : ''
+    const script = e.kind === 'spell' || (!!e.options && e.options.every((o) => /^[\u0600-\u06ff\s]+$/.test(plain(o)))) // the options are Ottoman words
+    const label = (o) => script ? ar(plain(o)) : rich(o)
+    const optCls = `${short ? 'short' : ['quiz', 'line'].includes(e.kind) || (e.kind === 'read' && e.options.some((o) => o.length > 10)) || (e.kind === 'spell' && e.options.some((o) => letters(o).length > 5)) ? 'one' : ''}${script ? ' script' : ''}`
+    const ring = ['read', 'type'].includes(e.kind) ? w.arabic.length < 9 : e.kind === 'spell' && w.latin.length < 11 // longer words would cross the line
     const answer = e.options ? `<div class="options ${optCls}">${e.options.map((o, i) => `<button class="opt" data-do="pick" data-i="${i}">${label(o)}</button>`).join('')}</div>`
       : `<form><label class="sr" for="typed">Okunuşu</label><input id="typed" class="type" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Latin harfleriyle"><div class="dock"><div class="row"><button type="button" class="btn quiet" data-do="unknown">Bilmiyorum</button><button class="btn primary" data-do="submit" disabled>Kontrol et</button></div></div></form>`
-    const thingCls = [e.kind === 'line' || e.kind === 'gap' ? 'print-strip' : '', short ? 'centered' : ''].filter(Boolean).join(' ')
+    const thingCls = e.kind === 'line' || e.kind === 'gap' ? 'print-strip' : ring ? 'ring' : ''
     frame(`${QUESTION[e.kind] ? `<p class="ask">${QUESTION[e.kind]}</p>` : ''}<div class="thing${thingCls ? ` ${thingCls}` : ''}">${thing}</div><div class="answer">${answer}</div>`, 'ex')
     const input = root.querySelector('.type')
     if (input) {

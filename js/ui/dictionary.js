@@ -1,9 +1,9 @@
 // Word search and one word: meaning, forms and the sentences it occurs in.
-import { ar, badge, bar, esc, icon, on } from './dom.js'
+import { ar, bar, esc, icon, on } from './dom.js'
 import { about, dictionaryForm, search } from '../engine/dictionary.js'
 import { strength } from '../engine/course.js'
 import { speakButton } from './speak.js'
-import { arabicText, backLink, goBack, leaveMark, returnMark, wordActions, wordState } from './read.js'
+import { arabicText, backLink, goBack, leaveMark, meaningLine, returnMark, wordActions, wordState } from './read.js'
 
 const LIMIT = 40, FORMS = 8, LEVEL = ['', 'yeni', 'oturuyor', 'biliyorsun']
 let query = ''
@@ -29,13 +29,12 @@ export function dictionary(root, { data, store }) {
 
 export function entry(root, { data, store, id }) {
   const w = data.word(id), left = backLink('#/sozluk')
-  if (!w) { root.innerHTML = `${bar('Kelime bulunamadı', { left })}<div class="empty"><div class="empty-icon">${icon('dictionary')}</div><h2>Kelime bulunamadı</h2><p>Bu adreste bir kelime yok.</p><a class="btn primary" style="margin-top:12px" href="#/sozluk">Sözlüğe git</a></div>`; on(root, { back: goBack }); return }
+  if (!w) { root.innerHTML = `${bar('Kelime bulunamadı', { left })}<div class="empty"><div class="empty-icon">${icon('dictionary')}</div><h2>Kelime bulunamadı</h2><p>Bu adreste bir kelime yok.</p><a class="btn primary" href="#/sozluk">Sözlüğe git</a></div>`; on(root, { back: goBack }); return }
   const { sentences, forms } = about(data, w), key = `k:${id}`, form = dictionaryForm(w)
   let all = forms.length <= FORMS
   const paint = () => {
     const state = store.get()
-    root.innerHTML = `${bar('Kelime', { left, h1: false })}<section class="stage"><div class="show">${ar(w.arabic)}</div><div class="verdict"><h1 class="latin">${esc(w.latin)}</h1>${speakButton(w.latin)}</div>
-      ${w.meaning ? `<p class="text">${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</p>` : ''}
+    root.innerHTML = `${bar('Kelime', { left, h1: false })}<section class="stage"><div class="plate entry">${ar(w.arabic)}${speakButton(w.latin)}<h1 class="latin">${esc(w.latin)}</h1>${meaningLine(w)}</div>
       ${form && form !== w.latin ? `<dl class="facts"><dt>Sözlük biçimi</dt><dd class="latin">${esc(form)}</dd></dl>` : ''}
       ${wordState(state.cards[key], id)}
       ${sentences.length ? `<div class="section"><span class="eyebrow">Geçtiği cümleler</span><span class="pill">${sentences.length}</span></div><div class="sentences">${sentences.slice(0, 5).map((x) => `<a href="#/oku/${x.id}" data-do="leave">${ar(arabicText(x))}<span class="meta">${x.n} kelime</span></a>`).join('')}</div>` : ''}

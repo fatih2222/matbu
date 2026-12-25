@@ -1,5 +1,5 @@
 // Start screen (Oku), passage reader and sentence reader with the word card.
-import { ar, badge, bar, esc, icon, on } from './dom.js'
+import { ar, badge, bar, esc, finished, icon, node, on, star } from './dom.js'
 import { addWord, markKnown, passageKey, passageList, readingList, removeWord, startText, stats } from '../engine/progress.js'
 import { countWork } from '../engine/course.js'
 import { dictionaryForm, phrasesAt } from '../engine/dictionary.js'
@@ -32,9 +32,11 @@ export function returnMark() {
 // ---- parts of the word card, shared with the dictionary page and "Kendi metnin"
 /** State of the word in the repetition and the two things that can be done with it. */
 export function wordState(card, id) {
-  const known = isKnown(card), b = (act, label) => `<button class="btn" data-do="${act}" data-id="${esc(id)}">${label}</button>`
+  const known = isKnown(card), b = (act, label) => `<button class="btn ${act === 'know' ? 'primary' : ''}" data-do="${act}" data-id="${esc(id)}">${label}</button>`
   return `<div class="word-state">${card ? `<p>${known ? `${icon('check')} Biliyorsun. ${card.due >= NEVER ? 'Bir daha sorulmaz.' : 'Arada bir yine sorulur.'}` : `${icon('review')} Tekrar listende.`}</p>` : ''}<div class="row">${known ? b('again', 'Yeniden çalış') : b('know', 'Biliyorum')}${card ? b('drop', 'Tekrardan çıkar') : b('learn', 'Tekrara ekle')}</div></div>`
 }
+/** The meaning under the big word; the label is for screen readers. */
+export const meaningLine = (w) => w?.meaning ? `<p class="said"><span class="sr">Anlamı: </span>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</p>` : ''
 /** Handlers for wordState(). keep(f) runs f and draws the screen again; the focus stays on the buttons of the word. */
 export function wordActions(root, store, keep) {
   const act = (change) => (b) => {
@@ -80,30 +82,30 @@ const switcher = () => `<div class="switch" role="group" aria-label="Ne okuyacak
 function continueCard(next) {
   if (next.kind === 'passage') {
     const p = next.passage
-    return `<a class="card next" href="${next.href}"><span class="pill accent">${next.resume ? 'Kaldığın yer' : 'Okumaya başla'}</span><h2>${esc(p.title)}</h2><p class="meta">${esc(p.from)} · ${p.sentences.length} cümle, ${p.n} kelime</p><span class="btn primary">${next.resume ? 'Devam et' : 'Oku'}</span></a>`
+    return `<a class="card next" href="${next.href}"><span class="pill accent">${next.resume ? 'Kaldığın yer' : 'Okumaya başla'}</span><h2>${esc(p.title)}</h2><p class="meta">${esc(p.from)} · ${p.sentences.length} cümle, ${p.n} kelime</p><span class="btn primary">${next.resume ? 'Devam et' : 'Oku'}${icon('arrow')}</span></a>`
   }
   if (next.kind === 'sentence') {
-    return `<a class="card next" href="${next.href}"><span class="pill accent">${next.resume ? 'Kaldığın yer' : 'Sıradaki cümle'}</span>${ar(arabicText(next.sentence), 'next-ar')}<p class="meta">${next.sentence.n} kelime</p><span class="btn primary">${next.resume ? 'Devam et' : 'Oku'}</span></a>`
+    return `<a class="card next" href="${next.href}"><span class="pill accent">${next.resume ? 'Kaldığın yer' : 'Sıradaki cümle'}</span>${ar(arabicText(next.sentence), 'next-ar')}<p class="meta">${next.sentence.n} kelime</p><span class="btn primary">${next.resume ? 'Devam et' : 'Oku'}${icon('arrow')}</span></a>`
   }
-  return `<a class="card next" href="#/metnim"><span class="pill accent">Tamamlandı</span><h2>Bütün metinleri okudun</h2><p class="meta">Kendi metnini yapıştırıp okuyabilir ya da aşağıdan bir metne dönebilirsin.</p><span class="btn primary">Kendi metnin</span></a>`
+  return `<a class="card next" href="#/metnim"><span class="pill accent">Tamamlandı</span><h2>Bütün metinleri okudun</h2><p class="meta">Kendi metnini yapıştırıp okuyabilir ya da aşağıdan bir metne dönebilirsin.</p><span class="btn primary">Kendi metnin${icon('arrow')}</span></a>`
 }
 
 export function list(root, { data, store }) {
   const state = store.get(), now = Date.now(), s = stats(data, state, now), goal = state.settings.goal
   const first = !s.sentences && !s.passages && !s.words && !s.lessons && !state.lastRead
   const next = startText(data, state)
-  const head = `${bar('Matbu', { right: `<a class="icon end" href="#/ayarlar" aria-label="Ayarlar">${icon('settings')}</a>` })}
+  const head = `${bar('Matbu', { left: '<img class="brand" src="icons/icon.svg" alt="">', right: `<a class="icon end" href="#/ayarlar" aria-label="Ayarlar">${icon('settings')}</a>` })}
     ${store.problem() ? '<div class="error"><p>Kayıtla ilgili bir sorun var.</p><a class="btn" href="#/ayarlar">Ayrıntıya bak</a></div>' : ''}
     ${first ? '<p class="meta intro-line">Matbu metin oku; bilmediğin kelimeye dokun.</p>' : ''}
     ${continueCard(next)}
-    <a class="card goal-slim" href="#/ilerleme"><b>${s.today >= goal ? 'Hedef tamam' : `Bugün ${s.today} / ${goal}`}</b><span class="track"><i style="width:${Math.min(100, 100 * s.today / goal)}%"></i></span><span class="goal-more">İlerleme ${icon('go')}</span></a>
-    <a class="card drill own-card" href="#/metnim"><span class="ic-badge">${icon('pen')}</span><span class="drill-body"><b>Kendi metnin</b><span class="meta">Arap harfli metin yapıştır, kelime kelime oku</span></span><span class="chev">${icon('go')}</span></a>
+    <a class="goal-slim" href="#/ilerleme"><b>${s.today >= goal ? 'Hedef tamam' : `Bugün ${s.today} / ${goal}`}</b><span class="track"><i style="width:${Math.min(100, 100 * s.today / goal)}%"></i></span><span class="goal-more">İlerleme ${icon('go')}</span></a>
+    <a class="drill own-card" href="#/metnim"><span class="drill-body"><b>Kendi metnin</b><span class="meta">Arap harfli metin yapıştır, kelime kelime oku</span></span><span class="chev">${icon('go')}</span></a>
     ${switcher()}`
   const change = (b) => { tab = b.dataset.tab; list(root, { data, store }); root.querySelector(`[data-tab="${tab}"]`).focus({ preventScroll: true }) }
   if (tab === 'parca') {
     const all = passageList(data, state).filter((x) => x.passage !== next.passage) // that one is on the card above
-    const cards = (title, items) => items.length ? `<div class="section"><span class="eyebrow">${title}</span><span class="pill">${items.length}</span></div><div class="passages">${items.map(({ passage: p, done }) => `<a class="card" href="#/parca/${p.id}"><span><b>${esc(p.title)}</b><span class="meta">${esc(p.from)} · ${p.sentences.length} cümle, ${p.n} kelime</span></span>${done ? `<span class="ic-badge">${icon('check')}<span class="sr">okundu</span></span>` : `<span class="chev">${icon('go')}</span>`}</a>`).join('')}</div>` : ''
-    root.innerHTML = `${head}<p class="meta">Birbirini izleyen birkaç cümle ve sonunda iki soru. Kolaydan zora.</p>${cards('Okunacaklar', all.filter((x) => !x.done))}${cards('Okudukların', all.filter((x) => x.done))}`
+    const cards = (title, items) => items.length ? `<div class="section"><span class="eyebrow">${title}</span><span class="pill">${items.length}</span></div><div class="passages">${items.map(({ passage: p, done }) => `<a href="#/parca/${p.id}">${done ? node('done', 'okundu') : node()}<span><b>${esc(p.title)}</b><span class="meta">${esc(p.from)} · ${p.sentences.length} cümle, ${p.n} kelime</span></span><span class="chev">${icon('go')}</span></a>`).join('')}</div>` : ''
+    root.innerHTML = `${head}<p class="meta">Birbirini izleyen birkaç cümle ve sonunda iki soru. Kolaydan zora.</p>${cards('Okunacaklar', all.filter((x) => !x.done))}${cards('Okudukların', all.filter((x) => x.done))}${star}`
     return on(root, { tab: change })
   }
   const all = readingList(data, state)
@@ -112,7 +114,7 @@ export function list(root, { data, store }) {
     return `<a href="#/oku/${x.sentence.id}">${ar(arabicText(x.sentence))}<span class="meta">${x.sentence.n} kelime${known ? ` · ${known} tanesini biliyorsun` : ''}${x.done ? ' · okundu' : ''}</span></a>`
   }
   const unread = all.filter((x) => !x.done && x.sentence !== next.sentence), read = all.filter((x) => x.done)
-  const part = (title, items, note) => items.length ? `<div class="section"><span class="eyebrow">${title}</span><span class="pill">${note || items.length}</span></div><div class="sentences">${items.slice(0, shown).map(row).join('')}</div>${items.length > shown ? '<button class="btn" data-do="more" style="width:100%;margin-top:12px">Daha fazla göster</button>' : ''}` : ''
+  const part = (title, items, note) => items.length ? `<div class="section"><span class="eyebrow">${title}</span><span class="pill">${note || items.length}</span></div><div class="sentences">${items.slice(0, shown).map(row).join('')}</div>${items.length > shown ? '<button class="btn more" data-do="more">Daha fazla göster</button>' : ''}` : ''
   root.innerHTML = `${head}${part('Okunacaklar', unread, 'kolaydan zora')}${part('Okudukların', read)}`
   on(root, { tab: change, more: () => { const y = scrollY; shown += 60; list(root, { data, store }); scrollTo(0, y) } })
 }
@@ -163,11 +165,11 @@ function reader(root, { data, store, parts, draw, actions }) {
   function wordCard() {
     if (open === null) return `<div class="word" aria-hidden="true"></div>`
     const t = tokens[open], w = t.w && data.word(t.w), form = w && dictionaryForm(w)
-    const facts = `${w?.meaning ? `<dt>Anlamı</dt><dd>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</dd>` : ''}${form && form !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(form)}</dd>` : ''}${phrasesAt(data, tokens, open).map((p) => `<dt>Tamlama</dt><dd><a class="phrase" data-do="leave" href="#/sozluk/${encodeURIComponent(p.id)}"><b class="latin">${esc(p.latin)}</b>${ar(p.arabic)}</a>${p.meaning ? `${esc(p.meaning)} ${p.sure === 'low' ? badge.unsure : badge.ai}` : ''}</dd>`).join('')}`
-    return `<div class="sheet-backdrop" data-do="shut" aria-hidden="true"></div><div class="word open" role="dialog" aria-modal="true" aria-label="Kelime: ${esc(t.l)}" tabindex="-1"><div class="sheet-handle" aria-hidden="true"></div><div class="head"><span class="latin">${esc(t.l)}</span>${speakButton(t.l)}${ar(t.a)}</div>
-      ${t.bad ? `<p class="meta" style="margin-top:8px">${badge.unsure} Bu kelimenin yazımı ile okunuşu kaynakta tutmuyor; dizgi hatası olabilir.</p>` : ''}
-      ${facts ? `<dl>${facts}</dl>` : ''}${w ? wordState(store.get().cards[`k:${w.id}`], w.id) : ''}
-      <div class="row">${w ? `<a class="btn quiet" data-do="leave" href="#/sozluk/${encodeURIComponent(w.id)}">Sözlükte aç</a>` : ''}<button class="btn quiet close" data-do="shut">Kapat</button></div></div>`
+    const facts = `${form && form !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(form)}</dd>` : ''}${phrasesAt(data, tokens, open).map((p) => `<dt>Tamlama</dt><dd><a class="phrase" data-do="leave" href="#/sozluk/${encodeURIComponent(p.id)}"><b class="latin">${esc(p.latin)}</b>${ar(p.arabic)}</a>${p.meaning ? `${esc(p.meaning)} ${p.sure === 'low' ? badge.unsure : badge.ai}` : ''}</dd>`).join('')}`
+    return `<div class="sheet-backdrop" data-do="shut" aria-hidden="true"></div><div class="word open" role="dialog" aria-modal="true" aria-label="Kelime: ${esc(t.l)}" tabindex="-1"><div class="sheet-handle" aria-hidden="true"></div><div class="plate">${ar(t.a)}${speakButton(t.l)}<p class="latin">${esc(t.l)}</p>${meaningLine(w)}</div>
+      ${t.bad ? `<p class="meta" style="margin-bottom:14px">${badge.unsure} Bu kelimenin yazımı ile okunuşu kaynakta tutmuyor; dizgi hatası olabilir.</p>` : ''}
+      ${facts ? `<dl class="facts">${facts}</dl>` : ''}${w ? wordState(store.get().cards[`k:${w.id}`], w.id) : ''}
+      <div class="sheet-links">${w ? `<a class="btn quiet" data-do="leave" href="#/sozluk/${encodeURIComponent(w.id)}">Sözlükte aç</a>` : ''}<button class="btn quiet close" data-do="shut">Kapat</button></div></div>`
   }
   const paint = () => { document.body.classList.toggle('sheet', open !== null); root.innerHTML = draw(ui) }
   const keep = (f) => { const y = scrollY, what = document.activeElement?.dataset?.do; f(); paint(); scrollTo(0, y); (root.querySelector(`[data-do="${what}"]:not([disabled])`) || root).focus({ preventScroll: true }) }
@@ -185,7 +187,7 @@ const back = (from = null) => backLink('#/', from)
 /** The work a sentence is from; the passages name it. */
 const workOf = (data, id) => { const text = (x) => x.replace(/_\d+$/, ''); return data.passages.find((p) => text(p.sentences[0]) === text(id))?.from }
 const source = (work) => `<p class="reader-source">${work ? `<span>${esc(work)}</span>` : ''}<a href="#/kaynaklar" data-do="leave">Kaynak ve lisans (CC BY-SA 4.0)</a></p>`
-const modernButton = (shown) => `<p style="margin-top:8px"><button class="btn quiet" data-do="modern" aria-expanded="${shown}">Bugünkü Türkçesini ${shown ? 'gizle' : 'göster'}</button></p>`
+const modernButton = (shown) => `<p class="modern-toggle"><button class="btn quiet" data-do="modern" aria-expanded="${shown}">Bugünkü Türkçesini ${shown ? 'gizle' : 'göster'}</button></p>`
 /** One line for each sentence. */
 const modernText = (lines, unsure) => `<div class="reading modern"><p class="eyebrow">Bugünkü Türkçesi</p>${lines.map((x) => `<p>${esc(x)}</p>`).join('')}<p class="meta">${unsure}</p></div>`
 
@@ -200,7 +202,7 @@ export function sentence(root, { data, store, id }) {
     draw: (ui) => `${bar(at >= 0 ? `${at + 1} / ${order.length}` : 'Cümle', { h1: false, left: back(/^#\/(sozluk|metnim)/), right: ui.modeButton() })}
       <div class="reader"><article class="reader-page">${ui.text()}
         ${s.same ? '<p class="reading meta">Bugünkü Türkçesi de aynı.</p>' : ''}${s.modern ? `${ui.modern ? modernText([s.modern], s.sure === 'low' ? badge.unsure : badge.ai) : ''}${modernButton(ui.modern)}` : ''}
-        ${ui.doubt()}</article>${source(workOf(data, id))}
+        ${ui.doubt()}${star}</article>${source(workOf(data, id))}
         <div class="dock"><button class="btn primary" data-do="read">${store.get().read[id] ? 'Sonraki cümle' : 'Okudum, sonraki'}</button>
         ${(at > 0 || (at >= 0 && at < order.length - 1)) ? `<div class="dock-sub">${at > 0 ? `<a class="btn quiet" href="#/oku/${order[at - 1]}">Önceki</a>` : '<span></span>'}${at >= 0 && at < order.length - 1 ? `<a class="btn quiet" href="#/oku/${order[at + 1]}">Atla</a>` : ''}</div>` : ''}</div>${ui.word()}</div>`,
     actions: { read: () => { store.update((d) => { if (!d.read[id]) countWork(d, Date.now()); d.read[id] ||= Date.now() }); location.hash = nextId ? `#/oku/${nextId}` : '#/' } },
@@ -220,7 +222,7 @@ export function passage(root, { data, store, id }) {
     cleanup = runSession(root, { data, title: p.title, exit: '#/', steps: p.quiz.map((q) => quizExercise(q, Math.random)), onAnswer: () => store.update((d) => countWork(d, Date.now())), onDone: ({ right, asked }) => {
       store.update((d) => finishPassage(d, p, Date.now()))
       const next = passageList(data, store.get()).find((x) => !x.done)
-      root.innerHTML = `${bar(p.title, { h1: false, left: back() })}<section class="stage"><div class="card score-card"><p class="pill accent">Tamamlandı</p><h1 style="margin-top:8px">Parça bitti.</h1><p class="text" style="margin-bottom:0">${asked} sorudan ${right} tanesini bildin.</p></div>
+      root.innerHTML = `${bar(p.title, { h1: false, left: back() })}<section class="stage">${finished('Parça bitti.', `${asked} sorudan ${right} tanesini bildin.`)}
         <div class="dock"><div class="row"><a class="btn" href="#/">Metinlere dön</a>${next ? `<a class="btn primary" href="#/parca/${next.passage.id}">Sıradaki: ${esc(next.passage.title)}</a>` : ''}</div></div></section>`
       scrollTo(0, 0)
     } })
@@ -228,9 +230,9 @@ export function passage(root, { data, store, id }) {
   }
   cleanup = reader(root, { data, store, parts,
     draw: (ui) => `${bar('Parça', { h1: false, left: back(), right: ui.modeButton() })}
-      <div class="reader"><article class="reader-page"><h1>${esc(p.title)}</h1><p class="meta" style="margin-top:4px">${esc(p.from)}</p><p class="intro">${esc(p.intro)}</p>${ui.text(gaps)}
+      <div class="reader"><article class="reader-page"><h1>${esc(p.title)}</h1><p class="meta">${esc(p.from)}</p><p class="intro">${esc(p.intro)}</p>${ui.text(gaps)}
         ${ui.modern ? modernText(parts.map((s) => (gaps.has(s.id) ? '… ' : '') + (s.modern || s.latin)), `${badge.ai}${parts.some((s) => s.sure === 'low') ? ` ${badge.unsure}` : ''}`) : ''}${modernButton(ui.modern)}
-        ${ui.doubt()}</article>${source()}
+        ${ui.doubt()}${star}</article>${source()}
         <div class="dock"><button class="btn primary" data-do="quiz">Okudum, soruları çöz</button></div>${ui.word()}</div>`,
     actions: { quiz },
   })
