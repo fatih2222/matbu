@@ -26,7 +26,7 @@ export const LETTERS = [
   ['خ', 'hı', true, 'h', 'Üstünde bir nokta.'],
   ['ق', 'kaf', true, 'k', 'Yuvarlak baş, üstünde iki nokta. Kalın k.'],
   ['ف', 'fe', true, 'f', 'Yuvarlak baş, üstünde bir nokta.'],
-  ['ع', 'ayın', true, 'a, ı, u ya da sessiz', 'Türkçede ayrı bir sesi yok; yanındaki ünlüyle okunur.'],
+  ['ع', 'ayın', true, 'yanındaki ünlü ya da sessiz', 'Türkçede ayrı bir sesi yok; yanındaki ünlüyle okunur.'],
   ['غ', 'gayın', true, 'ğ, g', 'Ayının noktalısı.'],
   ['ص', 'sad', true, 's', 'Uzun, yatık bir göz. Kalın s.'],
   ['ض', 'dad', true, 'z, d', 'Sadın noktalısı.'],
@@ -55,7 +55,7 @@ export const LESSONS = [
 
   { id: 'be-ye', title: 'Be ve ye', letters: ['ب', 'ى'], cards: [
     card('Noktalar harfi belirler', '[[ن]] ile [[ب]] başta ve ortada aynı dişe döner. Ayıran tek şey nokta: üstte bir nokta n, altta bir nokta b, altta iki nokta y.', 'نـ بـ يـ'),
-    card('Ye', 'Başta ve ortada [[يـ]] altında iki nokta taşır. Sonda [[ى]] çoğu baskıda noktasızdır ve ı ya da i okunur: [[بنى]] “beni”.', 'ير بنى'),
+    card('Ye', 'Başta ve ortada [[يـ]] altında iki nokta taşır. Sonda [[ى]] çoğu baskıda noktasızdır ve çoğunlukla ı ya da i okunur: [[بنى]] “beni”. Bazen y de olur: [[آى]] “ay”.', 'ير بنى'),
     card('Yazılmayan ünlüler', '[[بر]] kelimesinde yalnız b ve r var, ama “bir” okunur. Osmanlıcada kısa ünlüler sık sık yazılmaz. Kelimeyi Türkçeden tanırsın.', 'بر بن'),
   ], quiz: [ask('Altında iki nokta olan diş hangi harftir?', ['ye', 'be', 'nun'], 'Altta bir nokta be, altta iki nokta ye, üstte bir nokta nundur.')] },
 
@@ -78,7 +78,7 @@ export const LESSONS = [
 
   { id: 'te-pe', title: 'Te ve pe', letters: ['ت', 'پ'], cards: [
     card('Aynı çanak, başka nokta', '[[ب]] altta bir, [[پ]] altta üç, [[ت]] üstte iki nokta. Gövdeleri aynıdır, önce noktaya bak.', 'ب پ ت'),
-    card('Yazı ile söyleyiş her zaman tutmaz', 'Bugün p dediğimiz yerde bazen [[ب]] yazar, t dediğimiz yerde [[د]] yazar: [[دوروب]] “durup”, [[درت]] “dört”.', 'دوروب درت'),
+    card('Yazı ile söyleyiş her zaman tutmaz', 'Bugün p dediğimiz yerde bazen [[ب]] yazar, t dediğimiz yerde [[د]] yazar: [[دوروب]] “durup”, [[ايتدى]] “etti”.', 'دوروب ايتدى'),
   ], quiz: [ask('Altında üç nokta olan harf hangisi?', ['پ', 'ب', 'ت'], 'Üç nokta altta: pe.')] },
 
   { id: 'ekler-1', title: 'Ekler: çoğul ve hâl', letters: [], pick: { latin: '(l[ae]r|l[ae]r[ıi]|[dt][ae]|[dt][ae]n|[ıiuü]n)$', min: 3, minLatin: 4, suffixed: true }, cards: [
@@ -111,7 +111,7 @@ export const LESSONS = [
 
   { id: 'kaf-fe', title: 'Kaf ve fe', letters: ['ق', 'ف'], cards: [
     card('Yuvarlak baş', '[[ف]] bir nokta, [[ق]] iki nokta. Sonda fe düz uzar, kafın kuyruğu aşağı iner.', 'ف ق فـ قـ'),
-    card('Kalın k, ince k', 'Kalın ünlülerin yanında [[ق]], ince ünlülerin yanında [[ك]] yazılır. Bu sana ipucu verir: kaf görürsen a, ı, o, u bekle: [[چوق]] “çok”.', 'چوق يوق'),
+    card('Kalın k, ince k', 'Türkçe kelimelerde kalın ünlülerin yanında [[ق]], ince ünlülerin yanında [[ك]] yazılır. Bu sana ipucu verir: kaf görürsen önce a, ı, o, u dene: [[چوق]] “çok”. Arapçadan gelen kelimelerde kaf ince ünlüyle de okunabilir.', 'چوق يوق'),
     card('Mastar', '“-mak” [[مق]], “-mek” [[مك]] yazılır.', 'اولمق كورمك'),
   ], quiz: [ask('Bir kelimede [[ق]] görürsen hangi ünlüleri beklersin?', ['a, ı, o, u', 'e, i, ö, ü', 'Hiçbirini'], 'Kaf kalın kdır, kalın ünlülerle gider.')] },
 

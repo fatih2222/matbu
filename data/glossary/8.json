@@ -534,7 +534,7 @@
  {
   "lemma": "cereyân",
   "pos": "NOUN",
-  "meaning": "akış, akma",
+  "meaning": "akış; olup bitme",
   "confidence": "high",
   "source": "model"
  },
@@ -1248,7 +1248,7 @@
  {
   "lemma": "girdbâd",
   "pos": "NOUN",
-  "meaning": "girdap, burgaç",
+  "meaning": "kasırga, hortum",
   "confidence": "high",
   "source": "model"
  },
@@ -1752,7 +1752,7 @@
  {
   "lemma": "iftirâs",
   "pos": "NOUN",
-  "meaning": "iftira: asılsız suçlama",
+  "meaning": "yırtıcılık, parçalama",
   "confidence": "high",
   "source": "model"
  },
@@ -2291,14 +2291,14 @@
  {
   "lemma": "latife",
   "pos": "NOUN",
-  "meaning": "hoş; şaka",
+  "meaning": "hoş, güzel",
   "confidence": "high",
   "source": "model"
  },
  {
   "lemma": "latife",
   "pos": "ADJ",
-  "meaning": "hoş; şaka",
+  "meaning": "hoş, güzel",
   "confidence": "high",
   "source": "model"
  },
@@ -4153,7 +4153,7 @@
  {
   "lemma": "tahrir",
   "pos": "NOUN",
-  "meaning": "yazma, yazı",
+  "meaning": "yazıyla ilgili",
   "confidence": "high",
   "source": "model"
  },
@@ -4860,7 +4860,7 @@
  {
   "lemma": "atf-ı nazar",
   "pos": "PHRASE",
-  "meaning": "bakma, göz atma",
+  "meaning": "göz atma, bakma",
   "confidence": "high",
   "source": "model"
  },
@@ -4881,7 +4881,7 @@
  {
   "lemma": "Nesl-i Cedid",
   "pos": "PHRASE",
-  "meaning": "yeni kuşak",
+  "meaning": "yeni nesil",
   "confidence": "high",
   "source": "model"
  },
@@ -4895,14 +4895,14 @@
  {
   "lemma": "hukuk-ı milliye",
   "pos": "PHRASE",
-  "meaning": "ulusal haklar",
+  "meaning": "millî haklar",
   "confidence": "high",
   "source": "model"
  },
  {
   "lemma": "alûde-i hata",
   "pos": "PHRASE",
-  "meaning": "hatayla dolu",
+  "meaning": "hataya bulaşmış, hatalı",
   "confidence": "high",
   "source": "model"
  },
@@ -4930,7 +4930,7 @@
  {
   "lemma": "âsar-ı edebiye",
   "pos": "PHRASE",
-  "meaning": "edebiyat eserleri",
+  "meaning": "edebî eserler",
   "confidence": "high",
   "source": "model"
  },

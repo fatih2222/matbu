@@ -27,6 +27,7 @@ export function mergeStates(a, b) {
   const s = structuredClone(a)
   for (const [id, c] of Object.entries(b.cards)) if (!s.cards[id] || c.last > s.cards[id].last) s.cards[id] = c
   for (const k of ['lessons', 'read', 'days', 'exams']) for (const [id, x] of Object.entries(b[k])) s[k][id] = Math.max(x, s[k][id] || 0)
+  if (!Object.keys(a.cards).length && !Object.keys(a.read).length) s.settings = structuredClone(b.settings) // a new phone
   return s
 }
 
@@ -50,7 +51,7 @@ export function createStore(storage, initial) {
       const old = storage.getItem(KEY)
       if (old && parseState(old)) storage.setItem(BACKUP, old)
       storage.setItem(KEY, JSON.stringify(state)); if (problem === 'full') problem = null
-    } catch { problem = 'full' }
+    } catch { if (problem !== 'blocked') problem = 'full' }
   }
   return {
     get: () => state,

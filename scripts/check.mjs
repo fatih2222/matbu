@@ -1,6 +1,7 @@
 // Quick checks: syntax, unit tests, data, content rules. Prints "ok" or the problems.
 import { spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { letters, plausible } from '../js/engine/text.js'
@@ -47,8 +48,16 @@ for (const f of [...walk('css'), ...walk('js'), ...walk('icons'), 'index.html', 
   for (const m of t.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)) { const x = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1]; const h = hue(...[0, 2, 4].map((i) => parseInt(x.slice(i, i + 2), 16))); if (h >= 75 && h <= 175) bad(`${f}: green colour ${m[0]}`) }
   if (/:\s*(green|lime|teal|olive|seagreen)\b/i.test(t)) bad(`${f}: green colour name`)
 }
-// Offline list of the service worker: every file it names must exist.
-if (existsSync('sw.js')) for (const m of readFileSync('sw.js', 'utf8').matchAll(/['"]\.?\/?((?:js|css|data|icons|fonts)\/[^'"]+)['"]/g)) if (!existsSync(m[1])) bad(`sw.js: ${m[1]} does not exist`)
+// The service worker: its list must be complete, and its cache name must change with every change of a listed file.
+{
+  const sw = readFileSync('sw.js', 'utf8'), list = [...sw.match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((f) => f !== './')
+  for (const f of list) if (!existsSync(f)) bad(`sw.js: ${f} does not exist`)
+  for (const f of [...walk('js'), ...walk('css'), ...walk('data/app'), ...walk('fonts').filter((f) => f.endsWith('.ttf'))].map((f) => f.replaceAll('\\', '/'))) if (!list.includes(f)) bad(`sw.js: ${f} is missing from FILES`)
+  const hash = createHash('sha256')
+  for (const f of ['sw.js', ...list].filter((f) => existsSync(f))) hash.update(f).update(/\.(ttf|png)$/.test(f) ? readFileSync(f) : readFileSync(f, 'utf8').replace(/\r/g, '').replace(/const CACHE = .*/, ''))
+  const name = `matbu-${hash.digest('hex').slice(0, 10)}`, line = `const CACHE = '${name}'`
+  if (!sw.includes(line)) { if (process.argv.includes('--stamp')) writeFileSync('sw.js', sw.replace(/const CACHE = '[^']*'/, line)); else bad('sw.js: files changed; run node scripts/check.mjs --stamp') }
+}
 
 const tests = existsSync('tests') ? walk('tests').filter((f) => f.endsWith('.test.mjs')) : []
 const r = tests.length ? spawnSync(process.execPath, ['--test', ...tests], { encoding: 'utf8' }) : { status: 1, stdout: 'Error: no tests' }
