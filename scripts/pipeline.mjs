@@ -9,16 +9,36 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 process.chdir(root)
-const OPUS = 'claude-opus-5-5-high', SONNET = 'claude-sonnet-5-5-high', NEON = 'gemini-4-neon-high', NEONX = 'gemini-4-neon-xhigh'
+const OPUS = 'claude-opus-5-5-high', SONNET = 'claude-sonnet-5-5-high', NEON = 'gemini-4-neon-high', NEONX = 'gemini-4-neon-xhigh', HYDRO = 'gemini-4-hydrogen-high'
+const LIMIT = 10 // workers at once; each takes about 300 MB of memory
+const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1))
+// job: [task file, model, fallback model, file that must exist afterwards]. Jobs of one stage run at the same time.
 const stages = [
-  { id: '1', jobs: [['1a-sources', NEON, NEONX, 'docs/arastirma-kaynaklar.md'], ['1b-orthography', NEONX, NEON, 'docs/arastirma-yazim.md']] },
-  { id: '2', jobs: [['2-plan', OPUS, NEONX, 'docs/PLAN.md']] },
-  { id: '3', check: true, jobs: [['3-core', NEONX, SONNET, 'scripts/check.mjs']] },
-  { id: '4', check: true, shots: true, jobs: [['4-ui', OPUS, NEONX, 'index.html']] },
-  { id: '5', jobs: [['5a-visual', NEON, NEONX, 'docs/inceleme-gorsel.md'], ['5b-content', SONNET, NEONX, 'docs/inceleme-icerik.md']] },
+  { id: '1', jobs: [
+    ...range(4, (i) => [`w-sentences-${i}`, NEONX, NEON, `data/sentences/${i}.json`]),
+    ...range(6, (i) => [`w-glossary-${i}`, NEON, HYDRO, `data/glossary/${i}.json`]),
+    ['w-pedagogy', NEON, HYDRO, 'docs/arastirma-ogretim.md'],
+    ['w-design', OPUS, NEONX, 'docs/tasarim.md'],
+  ] },
+  { id: '2', needs: ['docs/arastirma-yazim.md', 'docs/arastirma-kaynaklar.md'], jobs: [
+    ['2-plan', OPUS, NEONX, 'docs/PLAN.md'], ['2b-plan', NEONX, NEON, 'docs/PLAN-B.md'],
+    ...range(6, (i) => [`x-glossary-${i}`, NEONX, NEON, `data/glossary/${i}.json`]),
+    ...range(4, (i) => [`x-sentences-${i}`, NEON, NEONX, `data/sentences/${i}.json`]),
+  ] },
+  { id: '2.5', jobs: [['2c-merge', OPUS, NEONX, 'docs/PLAN.md']] },
+  { id: '3', jobs: [['3a-data', NEONX, SONNET, 'scripts/check.mjs'], ['3b-engine', NEONX, SONNET, 'tests'], ['3c-curriculum', OPUS, NEONX, 'docs/PLAN.md'], ['3d-shell', OPUS, NEONX, 'index.html']] },
+  { id: '4', jobs: [['4a-lessons', NEONX, SONNET, 'index.html'], ['4b-reader', SONNET, NEONX, 'index.html']] },
+  { id: '4.5', check: true, shots: true, jobs: [['4c-integrate', OPUS, NEONX, 'index.html']] },
+  { id: '5', jobs: [['5a-phone', NEONX, NEON, 'docs/inceleme-telefon.md'], ['5b-tablet', NEON, NEONX, 'docs/inceleme-tablet.md'], ['5c-content', SONNET, NEONX, 'docs/inceleme-icerik.md'], ['5d-code', NEONX, SONNET, 'docs/inceleme-kod.md'], ['5e-learner', NEONX, NEON, 'docs/inceleme-ogrenci.md']] },
   { id: '6', check: true, shots: true, jobs: [['6-fix', OPUS, NEONX, 'index.html']] },
   { id: '7', check: true, shots: true, jobs: [['7-final', NEONX, SONNET, 'docs/durum.md']] },
 ]
+let running = 0
+const waiting = []
+const slot = async (work) => {
+  if (running >= LIMIT) await new Promise((r) => waiting.push(r)); else running++
+  try { return await work() } finally { const next = waiting.shift(); if (next) next(); else running-- }
+}
 mkdirSync('.agy/reports', { recursive: true })
 const say = (s) => { const l = `${new Date().toTimeString().slice(0, 8)} ${s}`; console.log(l); appendFileSync('.agy/status.txt', l + '\n') }
 
@@ -81,15 +101,24 @@ const commit = (msg) => { // local only
   execFileSync('git', ['add', '-A']); const r = spawnSync('git', ['commit', '-qm', msg]); say(`commit: ${r.status === 0 ? msg : 'nothing new'}`)
 }
 
+// An older run of this script (its process id is the second argument) is replaced once its research is finished.
+let oldRun = Number(process.argv[3]) || 0
+const watchOld = oldRun && setInterval(() => {
+  if (!/commit: Stage 1: sources|commit: nothing new|STOPPED/.test(readFileSync('.agy/status.txt', 'utf8'))) return
+  clearInterval(watchOld)
+  spawnSync('taskkill', ['/PID', String(oldRun), '/T', '/F']); say(`old run ${oldRun} replaced`); oldRun = 0
+}, 2000)
 rmSync('.agy/DONE', { force: true })
 const from = process.argv[2] || '1'
 let result = 'ok'
 try {
   for (const s of stages) {
     if (Number(s.id) < Number(from)) continue
+    // Files another run is still writing: wait up to an hour.
+    for (let i = 0; i < 360 && (s.needs || []).some((f) => oldRun || !existsSync(f)); i++) await new Promise((r) => setTimeout(r, 10e3))
     say(`== stage ${s.id}`)
-    const res = await Promise.all(s.jobs.map(async ([name, model, fallback, must]) =>
-      ((await agy(name, model, `.agy/tasks/${name}.md`)) && existsSync(must)) || ((await agy(name, fallback, `.agy/tasks/${name}.md`)) && existsSync(must))))
+    const res = await Promise.all(s.jobs.map(([name, model, fallback, must]) => slot(async () =>
+      ((await agy(name, model, `.agy/tasks/${name}.md`)) && existsSync(must)) || ((await agy(name, fallback, `.agy/tasks/${name}.md`)) && existsSync(must)))))
     if (s.check) {
       let c = check()
       if (!c.ok) {
@@ -108,3 +137,4 @@ try {
 } catch (e) { result = e.message; say(`STOPPED ${e.message}`) }
 writeFileSync('.agy/DONE', result)
 say('finished')
+process.exit(0)

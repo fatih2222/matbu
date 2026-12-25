@@ -7,3 +7,8 @@ Read `CLAUDE.md` first; its rules apply to you. Then read the docs in `docs/` th
 - Never invent Ottoman spellings, sources or URLs. If you could not verify something, write that.
 - UI text: plain, natural Turkish. Code and comments: English. No green anywhere. No dependencies.
 - Finish with the checks passing, then write your report to the path your prompt gives: what you did, what you did not do, what is unverified.
+
+## Working in parallel
+Several workers run at the same time in this folder. Write **only the files your task names**; if you need a change elsewhere, put it in your report.
+Another worker's half-written file is not your problem: never fix, revert or delete it. `check.mjs` may fail because of others; make sure your own files are right.
+Never start other agents or background processes.

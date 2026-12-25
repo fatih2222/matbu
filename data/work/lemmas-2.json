@@ -1,0 +1,5694 @@
+[
+ {
+  "lemma": "ve",
+  "pos": "CCONJ",
+  "count": 172,
+  "forms": {
+   "ve": "و",
+   "Ve": "و"
+  },
+  "sentences": [
+   "nut_mk_24",
+   "nut_mk_4",
+   "kad_am_14"
+  ]
+ },
+ {
+  "lemma": "o",
+  "pos": "DET",
+  "count": 44,
+  "forms": {
+   "o": "او",
+   "O": "او"
+  },
+  "sentences": [
+   "nes_tn_33",
+   "meh_ah_63",
+   "jan_ae_126"
+  ]
+ },
+ {
+  "lemma": "kendi",
+  "pos": "PRON",
+  "count": 35,
+  "forms": {
+   "kendi": "كندى",
+   "kendisiyle": "كنديسيله",
+   "Kendisi": "كنديسى",
+   "kendisini": "كنديسنى",
+   "kendisinden": "كنديسندن",
+   "kendimize": "كنديمزه‌|TokenRange=201:210"
+  },
+  "sentences": [
+   "meh_ah_119",
+   "meh_ah_67",
+   "jan_ae_50"
+  ]
+ },
+ {
+  "lemma": "gel",
+  "pos": "VERB",
+  "count": 29,
+  "forms": {
+   "gelmeyen": "كلمه‌ين",
+   "gelmiş": "كلمش",
+   "Geldi": "كلدى",
+   "Geldiler": "كلديلر",
+   "gelir": "كلير",
+   "gelmez": "كلمز"
+  },
+  "sentences": [
+   "nes_tn_33",
+   "jan_ae_126",
+   "jan_ae_39"
+  ]
+ },
+ {
+  "lemma": "iste",
+  "pos": "VERB",
+  "count": 27,
+  "forms": {
+   "istiyorum": "ايسته‌يورم",
+   "istersen": "ايسترسه‌ك",
+   "ister": "ايستر",
+   "istiyorsunuz": "ايستيورسكز",
+   "isteyen": "ايسته‌ين",
+   "istemediği": "ايسته‌مه‌ديكى"
+  },
+  "sentences": [
+   "meh_ah_35",
+   "meh_ah_25",
+   "jan_ae_115"
+  ]
+ },
+ {
+  "lemma": "başla",
+  "pos": "VERB",
+  "count": 23,
+  "forms": {
+   "başladı": "باشلادى",
+   "başladılar": "باشلاديلر",
+   "başlamıştık": "باشلامشدق|SpaceAfter=No",
+   "başlar": "باشلار",
+   "başlanmış": "باشلانمش",
+   "başlayıp": "باشلايوب|TokenRange=870:878"
+  },
+  "sentences": [
+   "meh_ah_63",
+   "meh_ah_112",
+   "ay_ah_18"
+  ]
+ },
+ {
+  "lemma": "değil",
+  "pos": "AUX",
+  "count": 22,
+  "forms": {
+   "değil": "دكل",
+   "değildir": "دكلدر|SpacesAfter=No|TokenRange=1376:1384",
+   "değiller": "_"
+  },
+  "sentences": [
+   "jan_ae_114",
+   "jan_ae_34",
+   "meh_ah_95"
+  ]
+ },
+ {
+  "lemma": "ver",
+  "pos": "VERB",
+  "count": 20,
+  "forms": {
+   "veriyor": "ويرييور",
+   "vermiyor": "ويرميور",
+   "vereceğim": "ويره‌جكم",
+   "verdim": "ويردم",
+   "veriniz": "ويريكز",
+   "veriyordu": "ويريوردى"
+  },
+  "sentences": [
+   "nut_mk_47",
+   "jan_ae_71",
+   "nes_tn_24"
+  ]
+ },
+ {
+  "lemma": "şu",
+  "pos": "DET",
+  "count": 17,
+  "forms": {
+   "şu": "شو",
+   "Şu": "شو"
+  },
+  "sentences": [
+   "jan_ae_126",
+   "bed_rn_26",
+   "nes_tn_39"
+  ]
+ },
+ {
+  "lemma": "çık",
+  "pos": "VERB",
+  "count": 16,
+  "forms": {
+   "çıkar": "چيقار",
+   "çıkmaz": "چيقماز",
+   "çıkın": "چيقك",
+   "çıkan": "چيقان",
+   "çıkmış": "چيقمش",
+   "çıktım": "چيقديم"
+  },
+  "sentences": [
+   "jan_ae_126",
+   "meh_ah_5",
+   "kad_am_20"
+  ]
+ },
+ {
+  "lemma": "taraf",
+  "pos": "NOUN",
+  "count": 14,
+  "forms": {
+   "tarafta": "طرفده",
+   "taraftan": "طرفدن",
+   "tarafında": "طرفنده",
+   "tarafından": "طرفندن",
+   "tarafına": "طرفنه",
+   "tarafa": "طرفه"
+  },
+  "sentences": [
+   "kad_am_15",
+   "nut_mk_47",
+   "meh_ah_119"
+  ]
+ },
+ {
+  "lemma": "gir",
+  "pos": "VERB",
+  "count": 13,
+  "forms": {
+   "giren": "كيرن",
+   "girildiği": "كيرلديكى",
+   "girdiği": "كيرديكى|TokenRange=1524:1531",
+   "girişi": "TokenRange=114:120كيرشى",
+   "girilir": "كيريلير",
+   "girilmez": "كيريلمز"
+  },
+  "sentences": [
+   "kad_am_14",
+   "kad_am_15",
+   "mus_ah_11"
+  ]
+ },
+ {
+  "lemma": "yavaş",
+  "pos": "ADV",
+  "count": 12,
+  "forms": {
+   "yavaş": "ياواش"
+  },
+  "sentences": [
+   "jan_ae_13",
+   "ay_ah_14",
+   "jan_ae_55"
+  ]
+ },
+ {
+  "lemma": "başka",
+  "pos": "ADJ",
+  "count": 11,
+  "forms": {
+   "başka": "باشقه",
+   "Başka": "بشقه‌|TokenRange=2875:2880"
+  },
+  "sentences": [
+   "kad_am_23",
+   "jan_ae_71",
+   "mus_ah_21"
+  ]
+ },
+ {
+  "lemma": "biz",
+  "pos": "PRON",
+  "count": 11,
+  "forms": {
+   "Bizde": "بزده",
+   "bizim": "TokenRange=4350:4355بزم",
+   "Bizim": "بزم",
+   "bizi": "بزى",
+   "bizde": "بزده",
+   "biz": "TokenRange=4467:4470بز"
+  },
+  "sentences": [
+   "nes_tn_24",
+   "mus_ah_11",
+   "nes_tn_62"
+  ]
+ },
+ {
+  "lemma": "lokanta",
+  "pos": "NOUN",
+  "count": 11,
+  "forms": {
+   "Lokantadan": "لوقنطه‌دن",
+   "Lokantaya": "لو قانطه يه",
+   "lokantadan": "لوقانطه دن",
+   "lokantada": "لوقنطه ده",
+   "lokantayı": "لوقانطه يى",
+   "Lokantada": "لوقانطه ده"
+  },
+  "sentences": [
+   "jan_ae_67",
+   "jan_ae_117",
+   "jan_ae_141"
+  ]
+ },
+ {
+  "lemma": "yan",
+  "pos": "NOUN",
+  "count": 10,
+  "forms": {
+   "yanına": "ياننه",
+   "Yanına": "ياننه",
+   "Yanından": "يانندن",
+   "yanında": "ياننده",
+   "yanındaki": "يانينده كى",
+   "yanıma": "يانمه"
+  },
+  "sentences": [
+   "jan_ae_39",
+   "jan_ae_45",
+   "meh_ah_28"
+  ]
+ },
+ {
+  "lemma": "parça",
+  "pos": "NOUN",
+  "count": 10,
+  "forms": {
+   "parçası": "پارچه سى",
+   "parçaları": "پارچه‌لرى",
+   "parça": "پارچه‌",
+   "parçalarını": "پارچه لرينى",
+   "parçasına": "پارچه سنه",
+   "parçasından": "پارچه سندن"
+  },
+  "sentences": [
+   "meh_ah_128",
+   "meh_ah_77",
+   "kad_am_9"
+  ]
+ },
+ {
+  "lemma": "biri",
+  "pos": "PRON",
+  "count": 10,
+  "forms": {
+   "biri": "برى",
+   "birinden": "برندن",
+   "birisi": "بريسى",
+   "birinin": "برينك",
+   "biridir": "بريدر"
+  },
+  "sentences": [
+   "jan_ae_50",
+   "bed_rn_17",
+   "jan_ae_42"
+  ]
+ },
+ {
+  "lemma": "yine",
+  "pos": "ADV",
+  "count": 10,
+  "forms": {
+   "yine": "ينه",
+   "Yine": "ينه"
+  },
+  "sentences": [
+   "jan_ae_56",
+   "meh_ah_53",
+   "meh_ah_59"
+  ]
+ },
+ {
+  "lemma": "toprak",
+  "pos": "NOUN",
+  "count": 9,
+  "forms": {
+   "toprak": "طوپراق",
+   "topraktan": "طوپراقدن",
+   "topraklar": "طوپراقلر",
+   "toprağın": "طوپراغك",
+   "topraklara": "طوپراقلره"
+  },
+  "sentences": [
+   "kad_am_14",
+   "meh_ah_101",
+   "nes_tn_46"
+  ]
+ },
+ {
+  "lemma": "zavallı",
+  "pos": "ADJ",
+  "count": 8,
+  "forms": {
+   "zavallı": "زواللى",
+   "Zavallı": "زواللى"
+  },
+  "sentences": [
+   "jan_ae_126",
+   "meh_ah_26",
+   "jan_ae_16"
+  ]
+ },
+ {
+  "lemma": "maksat",
+  "pos": "NOUN",
+  "count": 8,
+  "forms": {
+   "maksadın": "مقصدك",
+   "maksat": "مقصد",
+   "maksatlarının": "مقصدلرينك",
+   "maksadını": "مقصدينى",
+   "maksatla": "مقصدله"
+  },
+  "sentences": [
+   "nut_mk_34",
+   "nut_mk_29",
+   "nut_mk_15"
+  ]
+ },
+ {
+  "lemma": "ne",
+  "pos": "ADV",
+  "count": 8,
+  "forms": {
+   "ne": "نه",
+   "Ne": "نه"
+  },
+  "sentences": [
+   "jan_ae_37",
+   "nes_tn_1",
+   "jan_ae_38"
+  ]
+ },
+ {
+  "lemma": "mehtap",
+  "pos": "NOUN",
+  "count": 7,
+  "forms": {
+   "mehtabı": "مهتابى",
+   "Mehtabın": "مهتابك",
+   "mehtabım": "مهتابم",
+   "mehtaba": "مهتابه",
+   "mehtabın": "مهتابك"
+  },
+  "sentences": [
+   "meh_ah_12",
+   "meh_ah_77",
+   "meh_ah_37"
+  ]
+ },
+ {
+  "lemma": "güneş",
+  "pos": "NOUN",
+  "count": 7,
+  "forms": {
+   "güneş": "كونش",
+   "güneşin": "كونشك|TokenRange=598:605",
+   "güneşten": "كونشدن|TokenRange=3668:3676",
+   "güneşinin": "كونشنك"
+  },
+  "sentences": [
+   "kad_am_23",
+   "mus_ah_5",
+   "ay_ah_20"
+  ]
+ },
+ {
+  "lemma": "dudak",
+  "pos": "NOUN",
+  "count": 7,
+  "forms": {
+   "dudaklarında": "دوداقلرنده",
+   "dudaklarını": "دوداقلرينى",
+   "dudaklara": "دوداقلره",
+   "Dudaklarında": "دوداقلرنده",
+   "dudaklarının": "دوداقلرينك"
+  },
+  "sentences": [
+   "jan_ae_12",
+   "kad_am_1",
+   "meh_ah_92"
+  ]
+ },
+ {
+  "lemma": "biraz",
+  "pos": "ADV",
+  "count": 7,
+  "forms": {
+   "Biraz": "بر اًز",
+   "biraz": "بر اَز"
+  },
+  "sentences": [
+   "bed_rn_17",
+   "nes_tn_49",
+   "bed_rn_1"
+  ]
+ },
+ {
+  "lemma": "sev",
+  "pos": "VERB",
+  "count": 7,
+  "forms": {
+   "sevmeğe": "سومكه",
+   "sevdiği": "سوديكى",
+   "sevdi": "سودى",
+   "sevmiş": "سومش"
+  },
+  "sentences": [
+   "jan_ae_121",
+   "meh_ah_64",
+   "jan_ae_19"
+  ]
+ },
+ {
+  "lemma": "unut",
+  "pos": "VERB",
+  "count": 7,
+  "forms": {
+   "unutuverdi": "اونوتيويردى",
+   "unutarak": "اونوته رق",
+   "unutulmaz": "اونوتولماز",
+   "unutulacak": "اونوتوله جق",
+   "Unutulan": "TokenRange=2183:2191اونوتولان",
+   "unutacak": "اونوته جق"
+  },
+  "sentences": [
+   "jan_ae_84",
+   "nes_tn_2",
+   "bed_rn_11"
+  ]
+ },
+ {
+  "lemma": "uzun",
+  "pos": "ADJ",
+  "count": 6,
+  "forms": {
+   "uzun": "اوزون",
+   "Uzun": "اوزون"
+  },
+  "sentences": [
+   "nut_mk_4",
+   "kad_am_23",
+   "mus_ah_14"
+  ]
+ },
+ {
+  "lemma": "ön",
+  "pos": "NOUN",
+  "count": 6,
+  "forms": {
+   "önünde": "اوكنده",
+   "önüne": "اوكنه",
+   "önünden": "اوكندن",
+   "Önüne": "اوكنه"
+  },
+  "sentences": [
+   "meh_ah_25",
+   "jan_ae_43",
+   "meh_ah_39"
+  ]
+ },
+ {
+  "lemma": "beyaz",
+  "pos": "ADJ",
+  "count": 6,
+  "forms": {
+   "Beyaz": "بياض",
+   "beyaz": "بياض"
+  },
+  "sentences": [
+   "jan_ae_12",
+   "meh_ah_74",
+   "nes_tn_7"
+  ]
+ },
+ {
+  "lemma": "göğüs",
+  "pos": "NOUN",
+  "count": 6,
+  "forms": {
+   "göğüs": "كوكس",
+   "göğsüne": "كوكسنه",
+   "göğsünün": "كوكسنك",
+   "Göğsünün": "كوكسنك",
+   "göğsünü": "كوكسنى"
+  },
+  "sentences": [
+   "jan_ae_20",
+   "kad_am_8",
+   "meh_ah_108"
+  ]
+ },
+ {
+  "lemma": "otur",
+  "pos": "VERB",
+  "count": 6,
+  "forms": {
+   "oturmuş": "اوطورمش",
+   "oturdu": "اوطوردى",
+   "oturduğu": "اوطورديغى",
+   "otursak": "وطورسه ق"
+  },
+  "sentences": [
+   "bed_rn_17",
+   "ay_ah_9",
+   "meh_ah_50"
+  ]
+ },
+ {
+  "lemma": "göre",
+  "pos": "ADP",
+  "count": 6,
+  "forms": {
+   "göre": "كوره|TokenRange=1673:1677"
+  },
+  "sentences": [
+   "jan_ae_35",
+   "mus_ah_3",
+   "mus_ah_9"
+  ]
+ },
+ {
+  "lemma": "hemen",
+  "pos": "ADV",
+  "count": 6,
+  "forms": {
+   "hemen": "همان"
+  },
+  "sentences": [
+   "jan_ae_121",
+   "jan_ae_84",
+   "jan_ae_2"
+  ]
+ },
+ {
+  "lemma": "son",
+  "pos": "ADJ",
+  "count": 5,
+  "forms": {
+   "son": "صوك"
+  },
+  "sentences": [
+   "meh_ah_12",
+   "bed_rn_17",
+   "meh_ah_13"
+  ]
+ },
+ {
+  "lemma": "sıra",
+  "pos": "NOUN",
+  "count": 5,
+  "forms": {
+   "sıra": "صيره‌",
+   "sırada": "صيراده"
+  },
+  "sentences": [
+   "kad_am_23",
+   "jan_ae_31",
+   "meh_ah_115"
+  ]
+ },
+ {
+  "lemma": "çam",
+  "pos": "NOUN",
+  "count": 5,
+  "forms": {
+   "çamların": "چاملرك",
+   "çam": "چام",
+   "Çamlar": "چاملر"
+  },
+  "sentences": [
+   "meh_ah_81",
+   "meh_ah_75",
+   "meh_ah_50"
+  ]
+ },
+ {
+  "lemma": "deniz",
+  "pos": "NOUN",
+  "count": 5,
+  "forms": {
+   "denize": "دكيزه",
+   "Denizin": "دكزك",
+   "denizin": "دكزك",
+   "deniz": "دكز"
+  },
+  "sentences": [
+   "meh_ah_54",
+   "ay_ah_17",
+   "ay_ah_3"
+  ]
+ },
+ {
+  "lemma": "uç",
+  "pos": "VERB",
+  "count": 5,
+  "forms": {
+   "uçuyor": "اوچويور",
+   "uçmaktan": "اوچمقدن",
+   "uçuyordu": "اوچويوردى"
+  },
+  "sentences": [
+   "meh_ah_77",
+   "jan_ae_37",
+   "meh_ah_80"
+  ]
+ },
+ {
+  "lemma": "fırla",
+  "pos": "VERB",
+  "count": 5,
+  "forms": {
+   "fırlamış": "فيرلامش",
+   "fırlatıyor": "فيرلاتيور",
+   "fırlayan": "فيرلايان",
+   "fırlatılmış": "فيرلاتيلمش"
+  },
+  "sentences": [
+   "kad_am_9",
+   "jan_ae_58",
+   "meh_ah_62"
+  ]
+ },
+ {
+  "lemma": "ses",
+  "pos": "NOUN",
+  "count": 5,
+  "forms": {
+   "seslerimizi": "سسلرمزى",
+   "sesler": "سسلر",
+   "sesleri": "TokenRange=3303:3310سسلرى",
+   "sesle": "سسله",
+   "sesiyle": "سسيله"
+  },
+  "sentences": [
+   "ay_ah_9",
+   "bed_rn_4",
+   "mus_ah_24"
+  ]
+ },
+ {
+  "lemma": "yeni",
+  "pos": "ADJ",
+  "count": 5,
+  "forms": {
+   "yeni": "يكى|TokenRange=4078:4082",
+   "Yeni": "TokenRange=2705:2709"
+  },
+  "sentences": [
+   "mus_ah_30",
+   "mus_ah_14",
+   "mus_ah_32"
+  ]
+ },
+ {
+  "lemma": "hiç",
+  "pos": "ADV",
+  "count": 5,
+  "forms": {
+   "hiç": "هيچ"
+  },
+  "sentences": [
+   "meh_ah_28",
+   "ay_ah_2",
+   "meh_ah_61"
+  ]
+ },
+ {
+  "lemma": "hususiyet",
+  "pos": "NOUN",
+  "count": 5,
+  "forms": {
+   "hususiyeti": "خصوصيتى",
+   "hususiyet": "خصوصيت",
+   "hususiyet-i": "خصوصيت"
+  },
+  "sentences": [
+   "nes_tn_47",
+   "nes_tn_61",
+   "nes_tn_48"
+  ]
+ },
+ {
+  "lemma": "dal",
+  "pos": "VERB",
+  "count": 5,
+  "forms": {
+   "daldığı": "دالديغى",
+   "dalmıştı": "دالمشيدى",
+   "dalmak": "طالمق",
+   "dalıp": "طالوب",
+   "daldılar": "دالديلر"
+  },
+  "sentences": [
+   "jan_ae_23",
+   "kad_am_7",
+   "jan_ae_29"
+  ]
+ },
+ {
+  "lemma": "Rum",
+  "pos": "PROPN",
+  "count": 5,
+  "forms": {
+   "Rum": "روم",
+   "Rumların": "روملرك"
+  },
+  "sentences": [
+   "nut_mk_16",
+   "nut_mk_20",
+   "nut_mk_52"
+  ]
+ },
+ {
+  "lemma": "çek",
+  "pos": "VERB",
+  "count": 4,
+  "forms": {
+   "çekiyordu": "چكيوردى",
+   "çekerek": "چكه‌رك",
+   "Çekmek": "چكمك",
+   "çekilerek": "چكيله رك"
+  },
+  "sentences": [
+   "meh_ah_49",
+   "kad_am_14",
+   "meh_ah_119"
+  ]
+ },
+ {
+  "lemma": "sanki",
+  "pos": "ADV",
+  "count": 4,
+  "forms": {
+   "sanki": "صانكه",
+   "Sanki": "صانكه"
+  },
+  "sentences": [
+   "ay_ah_11",
+   "bed_rn_10",
+   "bed_rn_26"
+  ]
+ },
+ {
+  "lemma": "hava",
+  "pos": "NOUN",
+  "count": 4,
+  "forms": {
+   "havalarda": "هوالرده‌|TokenRange=3751:3760",
+   "hava": "هوا"
+  },
+  "sentences": [
+   "mus_ah_28",
+   "kad_am_19",
+   "jan_ae_4"
+  ]
+ },
+ {
+  "lemma": "arkadaş",
+  "pos": "NOUN",
+  "count": 4,
+  "forms": {
+   "arkadaşları": "اَرقداشلرى",
+   "arkadaştır": "SpaceAfter=No|آرقداشدر",
+   "Arkadaşları": "اَرقاداشلرى",
+   "arkadaşlarımdan": "ارقداشلرمدن"
+  },
+  "sentences": [
+   "meh_ah_112",
+   "ay_ah_5",
+   "meh_ah_88"
+  ]
+ },
+ {
+  "lemma": "karşı",
+  "pos": "ADP",
+  "count": 4,
+  "forms": {
+   "karşı": "قارشى"
+  },
+  "sentences": [
+   "jan_ae_20",
+   "meh_ah_31",
+   "mus_ah_18"
+  ]
+ },
+ {
+  "lemma": "nokta",
+  "pos": "NOUN",
+  "count": 4,
+  "forms": {
+   "noktadır": "نقطه‌در|SpaceAfter=No|TokenRange=2694:2702",
+   "noktalar": "نقطه لر",
+   "noktalarını": "نقطه لرينى",
+   "noktaya": "نقطه"
+  },
+  "sentences": [
+   "mus_ah_19",
+   "nes_tn_73",
+   "nes_tn_3"
+  ]
+ },
+ {
+  "lemma": "hazin",
+  "pos": "ADJ",
+  "count": 4,
+  "forms": {
+   "hazin": "حزين"
+  },
+  "sentences": [
+   "kad_am_1",
+   "jan_ae_58",
+   "jan_ae_142"
+  ]
+ },
+ {
+  "lemma": "hem",
+  "pos": "CCONJ",
+  "count": 4,
+  "forms": {
+   "Hem": "هم",
+   "hem": "هم"
+  },
+  "sentences": [
+   "meh_ah_95",
+   "jan_ae_103"
+  ]
+ },
+ {
+  "lemma": "şimdi",
+  "pos": "NOUN",
+  "count": 4,
+  "forms": {
+   "Şimdiye": "شمدیيه",
+   "şimdiye": "شمدیيه"
+  },
+  "sentences": [
+   "nes_tn_15",
+   "nes_tn_70",
+   "meh_ah_17"
+  ]
+ },
+ {
+  "lemma": "istiklal",
+  "pos": "NOUN",
+  "count": 4,
+  "forms": {
+   "istiklal": "استقلال",
+   "istiklalini": "SpaceAfter=No|استقلالينى",
+   "İstiklal": "استقلال"
+  },
+  "sentences": [
+   "gen_mk_14",
+   "gen_mk_2",
+   "gen_mk_8"
+  ]
+ },
+ {
+  "lemma": "nihayet",
+  "pos": "ADV",
+  "count": 4,
+  "forms": {
+   "nihayet": "نهايت",
+   "Nihayet": "نهايت"
+  },
+  "sentences": [
+   "nes_tn_76",
+   "jan_ae_83",
+   "ay_ah_7"
+  ]
+ },
+ {
+  "lemma": "mümtaz",
+  "pos": "ADJ",
+  "count": 4,
+  "forms": {
+   "mümtaz": "ممتاز"
+  },
+  "sentences": [
+   "nes_tn_6",
+   "nes_tn_57",
+   "nes_tn_53"
+  ]
+ },
+ {
+  "lemma": "çağır",
+  "pos": "VERB",
+  "count": 4,
+  "forms": {
+   "çağırmıştı": "چاغرمتدى",
+   "çağıralım": "چاغيره لم",
+   "çağırmalarına": "چاغرملرينه",
+   "çağırdı": "چاغردى"
+  },
+  "sentences": [
+   "jan_ae_131",
+   "jan_ae_75",
+   "jan_ae_93"
+  ]
+ },
+ {
+  "lemma": "ev",
+  "pos": "NOUN",
+  "count": 4,
+  "forms": {
+   "evinde": "أونده كى",
+   "eve": "أوه",
+   "evin": "اوك"
+  },
+  "sentences": [
+   "mus_ah_34",
+   "ay_ah_4",
+   "meh_ah_131"
+  ]
+ },
+ {
+  "lemma": "isabet",
+  "pos": "NOUN",
+  "count": 4,
+  "forms": {
+   "isabetiyle": "اصابتيله",
+   "isabet": "اصابت",
+   "İsabet": "اصابت"
+  },
+  "sentences": [
+   "jan_ae_84",
+   "jan_ae_16",
+   "jan_ae_67"
+  ]
+ },
+ {
+  "lemma": "bazı",
+  "pos": "DET",
+  "count": 4,
+  "forms": {
+   "bazı": "بعض"
+  },
+  "sentences": [
+   "nut_mk_35",
+   "nes_tn_3",
+   "nut_mk_28"
+  ]
+ },
+ {
+  "lemma": "dolaş",
+  "pos": "VERB",
+  "count": 4,
+  "forms": {
+   "dolaşan": "طولاشان",
+   "dolaşıyor": "طولاشيور",
+   "dolaştık": "SpaceAfter=No|دولاشدق"
+  },
+  "sentences": [
+   "kad_am_5",
+   "jan_ae_11",
+   "ay_ah_1"
+  ]
+ },
+ {
+  "lemma": "yani",
+  "pos": "CCONJ",
+  "count": 3,
+  "forms": {
+   "yani": "يعنى",
+   "Yani": "يعنى"
+  },
+  "sentences": [
+   "nes_tn_33",
+   "nes_tn_16",
+   "nes_tn_30"
+  ]
+ },
+ {
+  "lemma": "yarı",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "yarıları": "ياريلرى",
+   "yarılarının": "ياريلرينك|TokenRange=2594:2605",
+   "yarısını": "ياريسنى"
+  },
+  "sentences": [
+   "kad_am_23",
+   "mus_ah_19",
+   "jan_ae_56"
+  ]
+ },
+ {
+  "lemma": "yat",
+  "pos": "VERB",
+  "count": 3,
+  "forms": {
+   "yatmasına": "ياتمسنه‌",
+   "yattığı": "ياتديغى",
+   "Yattığı": "ياتديغى"
+  },
+  "sentences": [
+   "kad_am_14",
+   "kad_am_15",
+   "kad_am_11"
+  ]
+ },
+ {
+  "lemma": "yatak",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "yatak": "ياتاق",
+   "yatağı": "ياتاغى",
+   "yatağından": "ياتاغندن"
+  },
+  "sentences": [
+   "kad_am_15",
+   "kad_am_9",
+   "kad_am_19"
+  ]
+ },
+ {
+  "lemma": "sema",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "sema": "TokenRange=2301:2305سما",
+   "semalarının": "سمالرينك"
+  },
+  "sentences": [
+   "mus_ah_5",
+   "jan_ae_37",
+   "mus_ah_18"
+  ]
+ },
+ {
+  "lemma": "lokma",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "lokma": "لقمه",
+   "lokmasını": "لقمه سنى"
+  },
+  "sentences": [
+   "jan_ae_91",
+   "jan_ae_95",
+   "jan_ae_55"
+  ]
+ },
+ {
+  "lemma": "ak",
+  "pos": "VERB",
+  "count": 3,
+  "forms": {
+   "akıyor": "اَقييور",
+   "akan": "اَفان"
+  },
+  "sentences": [
+   "meh_ah_77",
+   "ay_ah_19",
+   "meh_ah_71"
+  ]
+ },
+ {
+  "lemma": "tebessüm",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "tebessüm": "تبسم",
+   "tebessüme": "تبسمه"
+  },
+  "sentences": [
+   "kad_am_1",
+   "jan_ae_121",
+   "kad_am_5"
+  ]
+ },
+ {
+  "lemma": "hakikat",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "hakikatleri": "حقيقتلرى",
+   "hakikat": "حقيقت",
+   "hakikatten": "حقيقتدن"
+  },
+  "sentences": [
+   "nes_tn_18",
+   "nut_mk_50",
+   "bed_rn_7"
+  ]
+ },
+ {
+  "lemma": "türlü",
+  "pos": "ADJ",
+  "count": 3,
+  "forms": {
+   "türlü": "درلو"
+  },
+  "sentences": [
+   "nes_tn_15",
+   "nes_tn_34",
+   "nes_tn_31"
+  ]
+ },
+ {
+  "lemma": "tasavvur",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "tasavvur": "تصور"
+  },
+  "sentences": [
+   "jan_ae_35",
+   "jan_ae_37",
+   "jan_ae_38"
+  ]
+ },
+ {
+  "lemma": "asuman",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "asumanlar": "اسمانلر"
+  },
+  "sentences": [
+   "jan_ae_37",
+   "jan_ae_107",
+   "jan_ae_38"
+  ]
+ },
+ {
+  "lemma": "zevk",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "zevkimiz": "ذوقمز|TokenRange=310:318",
+   "zevk": "ذوق",
+   "zevkı": "ذوقى"
+  },
+  "sentences": [
+   "mus_ah_3",
+   "jan_ae_104",
+   "jan_ae_98"
+  ]
+ },
+ {
+  "lemma": "siyasiyat",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "siyasiyata": "سياسياته"
+  },
+  "sentences": [
+   "nes_tn_32",
+   "nes_tn_36",
+   "nes_tn_30"
+  ]
+ },
+ {
+  "lemma": "levha-i",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "levha-i": "لوحة"
+  },
+  "sentences": [
+   "jan_ae_89",
+   "jan_ae_17",
+   "jan_ae_67"
+  ]
+ },
+ {
+  "lemma": "koş",
+  "pos": "VERB",
+  "count": 3,
+  "forms": {
+   "Koşan": "قوشان",
+   "koşuyordu": "قوشويوردى",
+   "koşan": "قوشان"
+  },
+  "sentences": [
+   "meh_ah_76",
+   "meh_ah_59",
+   "meh_ah_71"
+  ]
+ },
+ {
+  "lemma": "kırık",
+  "pos": "ADJ",
+  "count": 3,
+  "forms": {
+   "kırık": "قيريق"
+  },
+  "sentences": [
+   "kad_am_17",
+   "kad_am_22",
+   "kad_am_6"
+  ]
+ },
+ {
+  "lemma": "medeniyet",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "medeniyetlerin": "مدنيتلرك",
+   "medeniyet": "مدنيت",
+   "medeniyete": "مدنيته"
+  },
+  "sentences": [
+   "mus_ah_15",
+   "nes_tn_84",
+   "nes_tn_17"
+  ]
+ },
+ {
+  "lemma": "bahset",
+  "pos": "VERB",
+  "count": 3,
+  "forms": {
+   "bahsetmeye": "بحث ايتمكه",
+   "Bahsetmek": "بحث ايتمك",
+   "bahsedecek": "بحث ايده جك"
+  },
+  "sentences": [
+   "nes_tn_56",
+   "nes_tn_1",
+   "meh_ah_106"
+  ]
+ },
+ {
+  "lemma": "ancak",
+  "pos": "ADV",
+  "count": 3,
+  "forms": {
+   "ancak": "اًنجق"
+  },
+  "sentences": [
+   "jan_ae_84",
+   "nes_tn_45",
+   "bed_rn_20"
+  ]
+ },
+ {
+  "lemma": "mayıs",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "Mayıs": "مايس",
+   "Mayıs'ının": "مايسنك",
+   "Mayıs'ın": "مايسك"
+  },
+  "sentences": [
+   "nut_mk_14",
+   "nut_mk_1",
+   "nut_mk_28"
+  ]
+ },
+ {
+  "lemma": "hazırla",
+  "pos": "VERB",
+  "count": 3,
+  "forms": {
+   "hazırlamak": "حاضرلامق",
+   "hazırlamalı": "حاضرلامالى",
+   "hazırlamış": "حاضرلامش"
+  },
+  "sentences": [
+   "nes_tn_34",
+   "jan_ae_52",
+   "nes_tn_85"
+  ]
+ },
+ {
+  "lemma": "semai",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "semaisini": "سماعيسنى",
+   "semai": "سماعى"
+  },
+  "sentences": [
+   "meh_ah_62",
+   "meh_ah_69",
+   "meh_ah_68"
+  ]
+ },
+ {
+  "lemma": "yabancı",
+  "pos": "ADJ",
+  "count": 3,
+  "forms": {
+   "yabancı": "يبانجى|TokenRange=2797:2804",
+   "yabancılar": "يبانجيلر|TokenRange=1618:1628"
+  },
+  "sentences": [
+   "mus_ah_1",
+   "mus_ah_20",
+   "mus_ah_13"
+  ]
+ },
+ {
+  "lemma": "imza",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "imza": "امضا",
+   "imzasına": "امضاسنه",
+   "imzası": "امضاس"
+  },
+  "sentences": [
+   "nes_tn_57",
+   "nes_tn_75",
+   "nes_tn_63"
+  ]
+ },
+ {
+  "lemma": "ziyâde",
+  "pos": "ADV",
+  "count": 3,
+  "forms": {
+   "ziyâde": "زياده"
+  },
+  "sentences": [
+   "jan_ae_113",
+   "jan_ae_110",
+   "jan_ae_57"
+  ]
+ },
+ {
+  "lemma": "Trakya",
+  "pos": "PROPN",
+  "count": 3,
+  "forms": {
+   "Trakya": "تراكيا",
+   "Trakya'yı": "تراكيايى"
+  },
+  "sentences": [
+   "nut_mk_36",
+   "nut_mk_33"
+  ]
+ },
+ {
+  "lemma": "hak",
+  "pos": "NOUN",
+  "count": 3,
+  "forms": {
+   "hakkındaki": "حقنده كى",
+   "hakkında": "حقنده"
+  },
+  "sentences": [
+   "nes_tn_75",
+   "nes_tn_14",
+   "nut_mk_28"
+  ]
+ },
+ {
+  "lemma": "haydi",
+  "pos": "INTJ",
+  "count": 3,
+  "forms": {
+   "Haydi": "هايدى"
+  },
+  "sentences": [
+   "meh_ah_79",
+   "bed_rn_19"
+  ]
+ },
+ {
+  "lemma": "istical",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "istical": "استعجال"
+  },
+  "sentences": [
+   "nes_tn_33",
+   "nes_tn_53"
+  ]
+ },
+ {
+  "lemma": "sükûn",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "sükûn": "سكون",
+   "sükûn-ı": "سكون"
+  },
+  "sentences": [
+   "meh_ah_103",
+   "bed_rn_3"
+  ]
+ },
+ {
+  "lemma": "oda",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "odasında": "اطه‌سنده‌",
+   "odadaki": "اوطه‌ده‌كى"
+  },
+  "sentences": [
+   "kad_am_23",
+   "meh_ah_62"
+  ]
+ },
+ {
+  "lemma": "vaka",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "vakayini": "وقايعنى|TokenRange=1014:1022",
+   "vaka": "وقعه"
+  },
+  "sentences": [
+   "mus_ah_8",
+   "nes_tn_49"
+  ]
+ },
+ {
+  "lemma": "hırsız",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "hırsız": "خيرسز",
+   "Hırsızları": "خرسزلرى"
+  },
+  "sentences": [
+   "kad_am_14",
+   "mus_ah_15"
+  ]
+ },
+ {
+  "lemma": "hırka",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "hırkayı": "خرقه‌يى",
+   "hırkadan": "خرقه‌دن"
+  },
+  "sentences": [
+   "kad_am_14",
+   "kad_am_9"
+  ]
+ },
+ {
+  "lemma": "İtilâf",
+  "pos": "PROPN",
+  "count": 2,
+  "forms": {
+   "İtilâf": "ائتلاف"
+  },
+  "sentences": [
+   "nut_mk_47",
+   "nut_mk_14"
+  ]
+ },
+ {
+  "lemma": "veya",
+  "pos": "CCONJ",
+  "count": 2,
+  "forms": {
+   "veya": "ويا"
+  },
+  "sentences": [
+   "nes_tn_9",
+   "nes_tn_48"
+  ]
+ },
+ {
+  "lemma": "mezar",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "Mezarın": "مزارك",
+   "mezarı": "مزارى"
+  },
+  "sentences": [
+   "jan_ae_115",
+   "meh_ah_129"
+  ]
+ },
+ {
+  "lemma": "eski",
+  "pos": "ADV",
+  "count": 2,
+  "forms": {
+   "eskiden": "اسكيدن"
+  },
+  "sentences": [
+   "meh_ah_119"
+  ]
+ },
+ {
+  "lemma": "seyir",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "seyri": "سيری|TokenRange=622:627",
+   "seyre": "سيره"
+  },
+  "sentences": [
+   "mus_ah_5",
+   "kad_am_7"
+  ]
+ },
+ {
+  "lemma": "hattâ",
+  "pos": "ADV",
+  "count": 2,
+  "forms": {
+   "hattâ": "حتى"
+  },
+  "sentences": [
+   "meh_ah_112",
+   "jan_ae_1"
+  ]
+ },
+ {
+  "lemma": "yakın",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "yakında": "ياقينده"
+  },
+  "sentences": [
+   "jan_ae_91",
+   "meh_ah_86"
+  ]
+ },
+ {
+  "lemma": "müsaade",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "müsaade": "مساعده"
+  },
+  "sentences": [
+   "nes_tn_24",
+   "ay_ah_2"
+  ]
+ },
+ {
+  "lemma": "meyve",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "meyve": "ميوه‌|TokenRange=2930:2935",
+   "meyveleri": "ميوه لرى"
+  },
+  "sentences": [
+   "mus_ah_21",
+   "jan_ae_3"
+  ]
+ },
+ {
+  "lemma": "parıl",
+  "pos": "ADV",
+  "count": 2,
+  "forms": {
+   "parıl": "پاريل"
+  },
+  "sentences": [
+   "meh_ah_77"
+  ]
+ },
+ {
+  "lemma": "doğra",
+  "pos": "VERB",
+  "count": 2,
+  "forms": {
+   "doğramış": "طواغرامش",
+   "doğrayabilsin": "طواغرايه بيلسون"
+  },
+  "sentences": [
+   "jan_ae_50",
+   "jan_ae_51"
+  ]
+ },
+ {
+  "lemma": "mavi",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "mavi": "مائى"
+  },
+  "sentences": [
+   "bed_rn_26",
+   "kad_am_6"
+  ]
+ },
+ {
+  "lemma": "kimse",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "kimsenin": "كيمسه‌نك",
+   "kimse": "كيمسه"
+  },
+  "sentences": [
+   "nes_tn_39",
+   "nes_tn_1"
+  ]
+ },
+ {
+  "lemma": "mertebe",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "mertebe": "مرتبه",
+   "mertebe-i": "مرتبة"
+  },
+  "sentences": [
+   "jan_ae_34",
+   "nes_tn_17"
+  ]
+ },
+ {
+  "lemma": "çarp",
+  "pos": "VERB",
+  "count": 2,
+  "forms": {
+   "çarpan": "چاربان",
+   "çarpılmış": "چارپلمش|SpaceAfter=No|TokenRange=3961:3970"
+  },
+  "sentences": [
+   "bed_rn_24",
+   "mus_ah_30"
+  ]
+ },
+ {
+  "lemma": "ibare",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "ibareyi": "عباره يى"
+  },
+  "sentences": [
+   "jan_ae_73",
+   "jan_ae_74"
+  ]
+ },
+ {
+  "lemma": "kırk",
+  "pos": "NUM",
+  "count": 2,
+  "forms": {
+   "kırk": "قرق"
+  },
+  "sentences": [
+   "nes_tn_26",
+   "jan_ae_86"
+  ]
+ },
+ {
+  "lemma": "dokuzuncu",
+  "pos": "NUM",
+  "count": 2,
+  "forms": {
+   "dokuzuncu": "_"
+  },
+  "sentences": [
+   "nes_tn_18",
+   "nut_mk_1"
+  ]
+ },
+ {
+  "lemma": "miting",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "miting": "متينغ",
+   "mitingler": "متينغلر"
+  },
+  "sentences": [
+   "nut_mk_29",
+   "nut_mk_16"
+  ]
+ },
+ {
+  "lemma": "parıltı",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "parıltıları": "SpaceAfter=No|TokenRange=3071:3082|پارلتيلرى"
+  },
+  "sentences": [
+   "mus_ah_4",
+   "mus_ah_22"
+  ]
+ },
+ {
+  "lemma": "sırma",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "sırma": "صيرما",
+   "sırmadan": "سيرمه دن"
+  },
+  "sentences": [
+   "meh_ah_74",
+   "kad_am_2"
+  ]
+ },
+ {
+  "lemma": "birçokları",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "Birçoklarımız": "بر چوقلرمز|TokenRange=3835:3848",
+   "birçoklarımızı": "بر چوقلرمزى|TokenRange=3878:3892"
+  },
+  "sentences": [
+   "mus_ah_30"
+  ]
+ },
+ {
+  "lemma": "hangi",
+  "pos": "DET",
+  "count": 2,
+  "forms": {
+   "hangi": "هانكى"
+  },
+  "sentences": [
+   "meh_ah_8",
+   "nes_tn_32"
+  ]
+ },
+ {
+  "lemma": "nev'",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "nev-i": "نوع",
+   "nev'-i": "نوع"
+  },
+  "sentences": [
+   "jan_ae_37",
+   "jan_ae_38"
+  ]
+ },
+ {
+  "lemma": "istihsal",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "istihsaline": "استحصالنه‌",
+   "istihsal": "استحصال"
+  },
+  "sentences": [
+   "nut_mk_15",
+   "jan_ae_84"
+  ]
+ },
+ {
+  "lemma": "bas",
+  "pos": "VERB",
+  "count": 2,
+  "forms": {
+   "bastı": "باصدى|SpaceAfter=No",
+   "bastırdığı": "باصديرديغى"
+  },
+  "sentences": [
+   "ay_ah_8",
+   "jan_ae_141"
+  ]
+ },
+ {
+  "lemma": "maraz",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "maraz": "مرض",
+   "marazın": "مرضك"
+  },
+  "sentences": [
+   "jan_ae_107",
+   "jan_ae_53"
+  ]
+ },
+ {
+  "lemma": "kere",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "kere": "كره"
+  },
+  "sentences": [
+   "jan_ae_121",
+   "meh_ah_10"
+  ]
+ },
+ {
+  "lemma": "meşgul",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "meşgul": "مشغول"
+  },
+  "sentences": [
+   "nes_tn_46",
+   "jan_ae_112"
+  ]
+ },
+ {
+  "lemma": "inkılabat",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "inkılabat": "انقلابات",
+   "İnkılabatın": "انقلاباتك"
+  },
+  "sentences": [
+   "nes_tn_32",
+   "nes_tn_29"
+  ]
+ },
+ {
+  "lemma": "levha",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "levhalarından": "لوحه لرندن",
+   "levhaya": "لوحه يه"
+  },
+  "sentences": [
+   "jan_ae_105",
+   "jan_ae_124"
+  ]
+ },
+ {
+  "lemma": "peynir",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "peynir": "پينر",
+   "Peynirleri": "پينرلرى"
+  },
+  "sentences": [
+   "jan_ae_102",
+   "jan_ae_3"
+  ]
+ },
+ {
+  "lemma": "kîn",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "kîn": "كين"
+  },
+  "sentences": [
+   "bed_rn_8",
+   "bed_rn_25"
+  ]
+ },
+ {
+  "lemma": "elbette",
+  "pos": "ADV",
+  "count": 2,
+  "forms": {
+   "Elbette": "البته",
+   "elbette": "البته"
+  },
+  "sentences": [
+   "jan_ae_23",
+   "nes_tn_36"
+  ]
+ },
+ {
+  "lemma": "mevki",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "mevkiini": "موقعنى",
+   "mevki'de": "موقعنده"
+  },
+  "sentences": [
+   "nut_mk_6",
+   "jan_ae_10"
+  ]
+ },
+ {
+  "lemma": "vesâik",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "vesâikle": "وثائقله",
+   "vesâik": "وثايق"
+  },
+  "sentences": [
+   "nut_mk_50",
+   "nut_mk_16"
+  ]
+ },
+ {
+  "lemma": "bulanık",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "bulanık": "TokenRange=1925:1932بولانيق"
+  },
+  "sentences": [
+   "ay_ah_17",
+   "mus_ah_14"
+  ]
+ },
+ {
+  "lemma": "Nevare",
+  "pos": "PROPN",
+  "count": 2,
+  "forms": {
+   "Nevare": "نواره"
+  },
+  "sentences": [
+   "nes_tn_56"
+  ]
+ },
+ {
+  "lemma": "yan",
+  "pos": "VERB",
+  "count": 2,
+  "forms": {
+   "yanan": "يانان",
+   "yandığı": "SpaceAfter=No|TokenRange=2422:2429يانديغى"
+  },
+  "sentences": [
+   "meh_ah_104",
+   "mus_ah_18"
+  ]
+ },
+ {
+  "lemma": "süslü",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "süslü": "_"
+  },
+  "sentences": [
+   "meh_ah_13",
+   "bed_rn_25"
+  ]
+ },
+ {
+  "lemma": "nüzûl",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "nüzûl": "نزول"
+  },
+  "sentences": [
+   "jan_ae_16",
+   "jan_ae_75"
+  ]
+ },
+ {
+  "lemma": "harap",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "harap": "خراب",
+   "harabını": "حرابنى"
+  },
+  "sentences": [
+   "gen_mk_12",
+   "nes_tn_74"
+  ]
+ },
+ {
+  "lemma": "hain",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "hain": "خائن"
+  },
+  "sentences": [
+   "nes_tn_34",
+   "meh_ah_130"
+  ]
+ },
+ {
+  "lemma": "hasıl",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "hasıl": "حاصل"
+  },
+  "sentences": [
+   "kad_am_7",
+   "nes_tn_44"
+  ]
+ },
+ {
+  "lemma": "gönül",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "gönlüme": "كوكلمه",
+   "gönül": "كوكل"
+  },
+  "sentences": [
+   "jan_ae_17",
+   "meh_ah_115"
+  ]
+ },
+ {
+  "lemma": "hayât",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "hayâtın": "حياتك",
+   "hayât": "حيات"
+  },
+  "sentences": [
+   "jan_ae_67",
+   "bed_rn_16"
+  ]
+ },
+ {
+  "lemma": "hümayun",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "hümayun": "همايون"
+  },
+  "sentences": [
+   "meh_ah_62",
+   "meh_ah_68"
+  ]
+ },
+ {
+  "lemma": "dil",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "dili": "دلى"
+  },
+  "sentences": [
+   "jan_ae_48",
+   "meh_ah_115"
+  ]
+ },
+ {
+  "lemma": "Paşa",
+  "pos": "PROPN",
+  "count": 2,
+  "forms": {
+   "Paşa'nın": "پاشانك"
+  },
+  "sentences": [
+   "nut_mk_7",
+   "meh_ah_39"
+  ]
+ },
+ {
+  "lemma": "çal",
+  "pos": "VERB",
+  "count": 2,
+  "forms": {
+   "çalacaklar": "چاله جقلر",
+   "çalacak": "چاله جق"
+  },
+  "sentences": [
+   "meh_ah_69",
+   "meh_ah_68"
+  ]
+ },
+ {
+  "lemma": "vilâyât",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "vilâyât-ı": "ولايات"
+  },
+  "sentences": [
+   "nut_mk_42",
+   "nut_mk_49"
+  ]
+ },
+ {
+  "lemma": "bahçe",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "bahçe": "TokenRange=779:784باغچه",
+   "bahçeye": "باغچه يه"
+  },
+  "sentences": [
+   "mus_ah_6",
+   "jan_ae_4"
+  ]
+ },
+ {
+  "lemma": "umumiye",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "umumiye": "عموميه",
+   "umumiyeyi": "عموميه يى"
+  },
+  "sentences": [
+   "nut_mk_2",
+   "nes_tn_57"
+  ]
+ },
+ {
+  "lemma": "şakak",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "Şakaklarını": "شقاقلرينى",
+   "şakaklarını": "شقاقلرنى"
+  },
+  "sentences": [
+   "meh_ah_51",
+   "meh_ah_52"
+  ]
+ },
+ {
+  "lemma": "tane",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "tanesi": "_"
+  },
+  "sentences": [
+   "kad_am_5",
+   "kad_am_18"
+  ]
+ },
+ {
+  "lemma": "emin",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "emin": "امين"
+  },
+  "sentences": [
+   "jan_ae_10",
+   "bed_rn_20"
+  ]
+ },
+ {
+  "lemma": "örtü",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "örtüsünü": "اورتوسنى",
+   "örtülerinin": "اورتولريتك"
+  },
+  "sentences": [
+   "jan_ae_40",
+   "meh_ah_79"
+  ]
+ },
+ {
+  "lemma": "evvela",
+  "pos": "ADV",
+  "count": 2,
+  "forms": {
+   "evvela": "اولا"
+  },
+  "sentences": [
+   "nes_tn_27",
+   "nes_tn_17"
+  ]
+ },
+ {
+  "lemma": "hedef",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "Hedeflerinin": "هدفلرينك",
+   "hedef-i": "هدف"
+  },
+  "sentences": [
+   "nut_mk_36",
+   "nut_mk_54"
+  ]
+ },
+ {
+  "lemma": "Pontus",
+  "pos": "PROPN",
+  "count": 2,
+  "forms": {
+   "Pontus": "پونتوس"
+  },
+  "sentences": [
+   "nut_mk_21",
+   "nut_mk_52"
+  ]
+ },
+ {
+  "lemma": "idâre",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "idâre": "ادراه"
+  },
+  "sentences": [
+   "nut_mk_16",
+   "nut_mk_18"
+  ]
+ },
+ {
+  "lemma": "yetiş",
+  "pos": "VERB",
+  "count": 2,
+  "forms": {
+   "yetiştiği": "يتشديكى",
+   "yetişmiş": "يتشمش"
+  },
+  "sentences": [
+   "nes_tn_5",
+   "nes_tn_17"
+  ]
+ },
+ {
+  "lemma": "tavsiye",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "tavsiye": "توصيه"
+  },
+  "sentences": [
+   "nes_tn_53"
+  ]
+ },
+ {
+  "lemma": "nefise",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "nefiseyi": "نفيسه يى",
+   "nefise": "نفسيه"
+  },
+  "sentences": [
+   "nes_tn_85",
+   "nes_tn_83"
+  ]
+ },
+ {
+  "lemma": "hazırlık",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "hazırlığı": "حاضرلغى"
+  },
+  "sentences": [
+   "nut_mk_20"
+  ]
+ },
+ {
+  "lemma": "nice",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "nice": "بنجه"
+  },
+  "sentences": [
+   "jan_ae_25",
+   "nes_tn_64"
+  ]
+ },
+ {
+  "lemma": "Vilâyât",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "Vilâyât-ı": "ولايات"
+  },
+  "sentences": [
+   "nut_mk_49",
+   "nut_mk_25"
+  ]
+ },
+ {
+  "lemma": "kemik",
+  "pos": "NOUN",
+  "count": 2,
+  "forms": {
+   "kemik": "كيمك"
+  },
+  "sentences": [
+   "meh_ah_130",
+   "meh_ah_121"
+  ]
+ },
+ {
+  "lemma": "mahzûn",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "mahzûnu": "محزونى",
+   "mahzûn": "محزون"
+  },
+  "sentences": [
+   "meh_ah_82",
+   "meh_ah_71"
+  ]
+ },
+ {
+  "lemma": "edil",
+  "pos": "VERB",
+  "count": 2,
+  "forms": {
+   "edilmiş": "ايدلمش",
+   "edilmişti": "ايدلمشدى"
+  },
+  "sentences": [
+   "gen_mk_9",
+   "nut_mk_25"
+  ]
+ },
+ {
+  "lemma": "müfid",
+  "pos": "ADJ",
+  "count": 2,
+  "forms": {
+   "müfid": "مفيد"
+  },
+  "sentences": [
+   "nes_tn_30",
+   "nes_tn_51"
+  ]
+ },
+ {
+  "lemma": "Sahaif",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Sahaif-i": "صحائف"
+  },
+  "sentences": [
+   "nes_tn_33"
+  ]
+ },
+ {
+  "lemma": "reva",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "reva": "روا"
+  },
+  "sentences": [
+   "nes_tn_33"
+  ]
+ },
+ {
+  "lemma": "uzan",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "uzanmış": "اوزانمش"
+  },
+  "sentences": [
+   "meh_ah_103"
+  ]
+ },
+ {
+  "lemma": "rekâket",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "rekâket": "ركا كت"
+  },
+  "sentences": [
+   "jan_ae_126"
+  ]
+ },
+ {
+  "lemma": "hıçkırık",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hıçkırık": "خنجقريق"
+  },
+  "sentences": [
+   "kad_am_23"
+  ]
+ },
+ {
+  "lemma": "imtiyâz",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "imtiyâzını": "امتيازينى"
+  },
+  "sentences": [
+   "nut_mk_46"
+  ]
+ },
+ {
+  "lemma": "şerefli",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "şerefli": "شرفلى|TokenRange=997:1004"
+  },
+  "sentences": [
+   "mus_ah_8"
+  ]
+ },
+ {
+  "lemma": "Cenab",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Cenab-ı": "جناب"
+  },
+  "sentences": [
+   "kad_am_14"
+  ]
+ },
+ {
+  "lemma": "talihsiz",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "talihsiz": "طالعسز"
+  },
+  "sentences": [
+   "kad_am_14"
+  ]
+ },
+ {
+  "lemma": "Düvel",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Düvel-i": "دول"
+  },
+  "sentences": [
+   "nut_mk_47"
+  ]
+ },
+ {
+  "lemma": "ıslık",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ıslıklarıyla": "ايصليقلريله"
+  },
+  "sentences": [
+   "bed_rn_9"
+  ]
+ },
+ {
+  "lemma": "oturt",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "oturtmuşlar": "اوطورتمشلر"
+  },
+  "sentences": [
+   "jan_ae_92"
+  ]
+ },
+ {
+  "lemma": "Yvonne",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Yvonne": "_"
+  },
+  "sentences": [
+   "nes_tn_9"
+  ]
+ },
+ {
+  "lemma": "fısılda",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "fısıldadı": "فيصيلدادى"
+  },
+  "sentences": [
+   "meh_ah_45"
+  ]
+ },
+ {
+  "lemma": "gerek",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "gerek": "كرك"
+  },
+  "sentences": [
+   "jan_ae_115"
+  ]
+ },
+ {
+  "lemma": "şefkatli",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "şefkatli": "شفقتلى"
+  },
+  "sentences": [
+   "meh_ah_119"
+  ]
+ },
+ {
+  "lemma": "tefessüh",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tefessüh": "تفسخ"
+  },
+  "sentences": [
+   "meh_ah_119"
+  ]
+ },
+ {
+  "lemma": "yelkovan",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "yelkovanları": "يلقوانلرى|TokenRange=554:566"
+  },
+  "sentences": [
+   "mus_ah_5"
+  ]
+ },
+ {
+  "lemma": "zaman",
+  "pos": "DET",
+  "count": 1,
+  "forms": {
+   "zamandan": "زماندن"
+  },
+  "sentences": [
+   "mus_ah_5"
+  ]
+ },
+ {
+  "lemma": "seyrekleş",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "seyrekleştirmeğe": "سيركلشديرمكه"
+  },
+  "sentences": [
+   "meh_ah_112"
+  ]
+ },
+ {
+  "lemma": "ihata",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ihata": "احاطه‌"
+  },
+  "sentences": [
+   "kad_am_20"
+  ]
+ },
+ {
+  "lemma": "esliha",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "esliha": "اسلحه‌"
+  },
+  "sentences": [
+   "nut_mk_8"
+  ]
+ },
+ {
+  "lemma": "âmâl",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "âmâl": "اَمال"
+  },
+  "sentences": [
+   "jan_ae_20"
+  ]
+ },
+ {
+  "lemma": "yağmur",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "yağmur": "ياغمور"
+  },
+  "sentences": [
+   "meh_ah_101"
+  ]
+ },
+ {
+  "lemma": "ile",
+  "pos": "PART",
+  "count": 1,
+  "forms": {
+   "yle": "TokenRange=3573:3576"
+  },
+  "sentences": [
+   "mus_ah_21"
+  ]
+ },
+ {
+  "lemma": "teşkilat",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "teşkilat": "تشكيلات"
+  },
+  "sentences": [
+   "nes_tn_82"
+  ]
+ },
+ {
+  "lemma": "ada",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "adaya": "اَطه‌يه"
+  },
+  "sentences": [
+   "meh_ah_77"
+  ]
+ },
+ {
+  "lemma": "şi’r",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "şi’rler": "شعرلر"
+  },
+  "sentences": [
+   "bed_rn_10"
+  ]
+ },
+ {
+  "lemma": "mevhum",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mevhum": "موهوم|TokenRange=2619:2625"
+  },
+  "sentences": [
+   "mus_ah_19"
+  ]
+ },
+ {
+  "lemma": "yar",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "yararak": "يارارق"
+  },
+  "sentences": [
+   "bed_rn_26"
+  ]
+ },
+ {
+  "lemma": "hissî",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "hissî": "حس"
+  },
+  "sentences": [
+   "bed_rn_26"
+  ]
+ },
+ {
+  "lemma": "yekûn",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "yekûn": "يكون"
+  },
+  "sentences": [
+   "nes_tn_39"
+  ]
+ },
+ {
+  "lemma": "mesâip",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mesâibi": "مصائبى"
+  },
+  "sentences": [
+   "jan_ae_34"
+  ]
+ },
+ {
+  "lemma": "cereyân",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "cereyân": "جريان"
+  },
+  "sentences": [
+   "jan_ae_34"
+  ]
+ },
+ {
+  "lemma": "yorgan",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "yorganı": "يورغانى"
+  },
+  "sentences": [
+   "kad_am_9"
+  ]
+ },
+ {
+  "lemma": "etvâr",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "etvârından": "اطوارندن"
+  },
+  "sentences": [
+   "bed_rn_17"
+  ]
+ },
+ {
+  "lemma": "meşru",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "meşru": "مشروع"
+  },
+  "sentences": [
+   "bed_rn_17"
+  ]
+ },
+ {
+  "lemma": "medeniye",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "medeniye": "مدنيه‌سيله"
+  },
+  "sentences": [
+   "bed_rn_17"
+  ]
+ },
+ {
+  "lemma": "anlaş",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "anlaşılmaz": "اكلاشلماز"
+  },
+  "sentences": [
+   "jan_ae_73"
+  ]
+ },
+ {
+  "lemma": "memnuniyet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "memnuniyetle": "ممنونيتله"
+  },
+  "sentences": [
+   "nes_tn_26"
+  ]
+ },
+ {
+  "lemma": "milli",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "milliye": "مليه‌"
+  },
+  "sentences": [
+   "nut_mk_51"
+  ]
+ },
+ {
+  "lemma": "donan",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "donanmaları": "دونانمالرى"
+  },
+  "sentences": [
+   "nut_mk_10"
+  ]
+ },
+ {
+  "lemma": "Pastor",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Pastor": "پاستور"
+  },
+  "sentences": [
+   "nes_tn_18"
+  ]
+ },
+ {
+  "lemma": "geç",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "geç": "كچ|TokenRange=4036:4039"
+  },
+  "sentences": [
+   "mus_ah_31"
+  ]
+ },
+ {
+  "lemma": "rıhtım",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "rıhtımda": "ريختيمده‌"
+  },
+  "sentences": [
+   "nut_mk_29"
+  ]
+ },
+ {
+  "lemma": "maal’teşekkür",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "maal’teşekkür": "مع التشكر"
+  },
+  "sentences": [
+   "nes_tn_62"
+  ]
+ },
+ {
+  "lemma": "murahhas",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "murahhaslarla": "مرخصلرله‌"
+  },
+  "sentences": [
+   "nut_mk_27"
+  ]
+ },
+ {
+  "lemma": "şube",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "şubeler": "شعبه‌لر"
+  },
+  "sentences": [
+   "nut_mk_27"
+  ]
+ },
+ {
+  "lemma": "roman",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "roman": "رومان"
+  },
+  "sentences": [
+   "jan_ae_35"
+  ]
+ },
+ {
+  "lemma": "kafile",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kafilesi": "قافله‌سي"
+  },
+  "sentences": [
+   "meh_ah_74"
+  ]
+ },
+ {
+  "lemma": "kilitli",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "kilitli": "كليدلى|SpaceAfter=No|TokenRange=3947:3954"
+  },
+  "sentences": [
+   "mus_ah_30"
+  ]
+ },
+ {
+  "lemma": "teşekkür",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "teşekkür": "تشكر"
+  },
+  "sentences": [
+   "jan_ae_129"
+  ]
+ },
+ {
+  "lemma": "incecik",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "incecik": "اينجه‌جك"
+  },
+  "sentences": [
+   "meh_ah_78"
+  ]
+ },
+ {
+  "lemma": "dalga",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "dalgaları": "دالغه لرى"
+  },
+  "sentences": [
+   "jan_ae_37"
+  ]
+ },
+ {
+  "lemma": "şimşek",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "şimşekleriyle": "شمشكلريله"
+  },
+  "sentences": [
+   "jan_ae_37"
+  ]
+ },
+ {
+  "lemma": "ihtiyacat",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ihtiyacatını": "احتياجاتنى"
+  },
+  "sentences": [
+   "jan_ae_37"
+  ]
+ },
+ {
+  "lemma": "afak",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "afak-ı": "اًفاق"
+  },
+  "sentences": [
+   "jan_ae_37"
+  ]
+ },
+ {
+  "lemma": "an",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "an": "آن"
+  },
+  "sentences": [
+   "nut_mk_15"
+  ]
+ },
+ {
+  "lemma": "fenalık",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "fenalık": "فنالقمى"
+  },
+  "sentences": [
+   "jan_ae_118"
+  ]
+ },
+ {
+  "lemma": "bedia",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Bedia’sını": "بديعه‌سنى"
+  },
+  "sentences": [
+   "meh_ah_28"
+  ]
+ },
+ {
+  "lemma": "nûrânûr",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "nûrânûr-ı": "نورانور"
+  },
+  "sentences": [
+   "jan_ae_107"
+  ]
+ },
+ {
+  "lemma": "eski",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Eskiden": "اسكيدن|TokenRange=193:200"
+  },
+  "sentences": [
+   "mus_ah_3"
+  ]
+ },
+ {
+  "lemma": "müsterih",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "müsterih": "مستريح"
+  },
+  "sentences": [
+   "jan_ae_121"
+  ]
+ },
+ {
+  "lemma": "itminân-bahşâ",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "itminân-bahşâ-yı": "اطمئنان بخشاى"
+  },
+  "sentences": [
+   "jan_ae_121"
+  ]
+ },
+ {
+  "lemma": "peydâ",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "peydâ": "پيدا"
+  },
+  "sentences": [
+   "jan_ae_121"
+  ]
+ },
+ {
+  "lemma": "Cedid",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Cedid": "جديد"
+  },
+  "sentences": [
+   "nes_tn_38"
+  ]
+ },
+ {
+  "lemma": "ay",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "aydan": "اَيدن"
+  },
+  "sentences": [
+   "meh_ah_122"
+  ]
+ },
+ {
+  "lemma": "semaviye",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "semaviye": "سماويه"
+  },
+  "sentences": [
+   "nes_tn_46"
+  ]
+ },
+ {
+  "lemma": "zekâ",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Zekâdan": "ذكادن"
+  },
+  "sentences": [
+   "ay_ah_20"
+  ]
+ },
+ {
+  "lemma": "kıymet-i",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kıymet-i": "قيمت"
+  },
+  "sentences": [
+   "nes_tn_25"
+  ]
+ },
+ {
+  "lemma": "edebiyen",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "edebiyenin": "ادبيه نك"
+  },
+  "sentences": [
+   "nes_tn_25"
+  ]
+ },
+ {
+  "lemma": "esasen",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "Esasen": "اساساً"
+  },
+  "sentences": [
+   "nes_tn_32"
+  ]
+ },
+ {
+  "lemma": "Zuhûr",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Zuhûr": "ظهور"
+  },
+  "sentences": [
+   "jan_ae_105"
+  ]
+ },
+ {
+  "lemma": "aman",
+  "pos": "INTJ",
+  "count": 1,
+  "forms": {
+   "Aman": "امان"
+  },
+  "sentences": [
+   "jan_ae_89"
+  ]
+ },
+ {
+  "lemma": "letâfet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "letâfet": "لطافت"
+  },
+  "sentences": [
+   "jan_ae_89"
+  ]
+ },
+ {
+  "lemma": "irkil",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "irkildiğini": "ايركيلديكنى"
+  },
+  "sentences": [
+   "meh_ah_85"
+  ]
+ },
+ {
+  "lemma": "müstear",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "müstearıyla": "مستعاريله"
+  },
+  "sentences": [
+   "nes_tn_78"
+  ]
+ },
+ {
+  "lemma": "suâl",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "suâller": "سؤاللر"
+  },
+  "sentences": [
+   "jan_ae_83"
+  ]
+ },
+ {
+  "lemma": "kardeş",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kardeş": "قارده ش"
+  },
+  "sentences": [
+   "meh_ah_76"
+  ]
+ },
+ {
+  "lemma": "celb-i",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "celb-i": "جلب"
+  },
+  "sentences": [
+   "jan_ae_58"
+  ]
+ },
+ {
+  "lemma": "uza",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "uzadı": "اوزادى"
+  },
+  "sentences": [
+   "jan_ae_102"
+  ]
+ },
+ {
+  "lemma": "parlaklık,",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "parlaklık,": "پارلاقلق"
+  },
+  "sentences": [
+   "meh_ah_75"
+  ]
+ },
+ {
+  "lemma": "sual",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "suale": "سؤاله"
+  },
+  "sentences": [
+   "nes_tn_80"
+  ]
+ },
+ {
+  "lemma": "ibadet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ibadet": "SpaceAfter=No|TokenRange=3245:3251|عبادت"
+  },
+  "sentences": [
+   "mus_ah_23"
+  ]
+ },
+ {
+  "lemma": "riyâ",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "riyâ": "_"
+  },
+  "sentences": [
+   "bed_rn_8"
+  ]
+ },
+ {
+  "lemma": "azim",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "azim": "عظيم"
+  },
+  "sentences": [
+   "bed_rn_4"
+  ]
+ },
+ {
+  "lemma": "mer'î",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mer'î": "مرئي"
+  },
+  "sentences": [
+   "bed_rn_4"
+  ]
+ },
+ {
+  "lemma": "illet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "illet": "علت"
+  },
+  "sentences": [
+   "meh_ah_26"
+  ]
+ },
+ {
+  "lemma": "güverte",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Güvertede": "كوكرته ده"
+  },
+  "sentences": [
+   "bed_rn_6"
+  ]
+ },
+ {
+  "lemma": "va'z",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "va'z-ı": "وعظ"
+  },
+  "sentences": [
+   "bed_rn_6"
+  ]
+ },
+ {
+  "lemma": "katil",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "katilleri": "قاتللرى"
+  },
+  "sentences": [
+   "mus_ah_15"
+  ]
+ },
+ {
+  "lemma": "garip",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "garip": "غريب"
+  },
+  "sentences": [
+   "ay_ah_10"
+  ]
+ },
+ {
+  "lemma": "mütered",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mütereddi": "متردى"
+  },
+  "sentences": [
+   "nut_mk_6"
+  ]
+ },
+ {
+  "lemma": "hâiz-i",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hâiz-i": "حائز"
+  },
+  "sentences": [
+   "nut_mk_50"
+  ]
+ },
+ {
+  "lemma": "çalışan",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "çalışanların": "چاليشانلرك"
+  },
+  "sentences": [
+   "nut_mk_50"
+  ]
+ },
+ {
+  "lemma": "katliâm",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "katliâm": "قتل عام"
+  },
+  "sentences": [
+   "nut_mk_50"
+  ]
+ },
+ {
+  "lemma": "takip",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "takip": "تعقيب"
+  },
+  "sentences": [
+   "nut_mk_55"
+  ]
+ },
+ {
+  "lemma": "Le",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Le": "Le"
+  },
+  "sentences": [
+   "nut_mk_45"
+  ]
+ },
+ {
+  "lemma": "emsal",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "emsali": "امثالى"
+  },
+  "sentences": [
+   "gen_mk_8"
+  ]
+ },
+ {
+  "lemma": "Avrupa'ya",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Avrupa'ya": "آوروپايه"
+  },
+  "sentences": [
+   "nut_mk_48"
+  ]
+ },
+ {
+  "lemma": "nazır",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "nazır": "ناظر"
+  },
+  "sentences": [
+   "meh_ah_50"
+  ]
+ },
+ {
+  "lemma": "tegaddî",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tegaddî": "تغدى"
+  },
+  "sentences": [
+   "jan_ae_104"
+  ]
+ },
+ {
+  "lemma": "cidden",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "cidden": "جدا"
+  },
+  "sentences": [
+   "jan_ae_104"
+  ]
+ },
+ {
+  "lemma": "“saat",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "“saat": "SpaceAfter=No|TokenRange=3791:3796|\" ساعت \""
+  },
+  "sentences": [
+   "mus_ah_29"
+  ]
+ },
+ {
+  "lemma": "Hotel",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Hotel": "اوتل"
+  },
+  "sentences": [
+   "nes_tn_22"
+  ]
+ },
+ {
+  "lemma": "Marquise",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Marquise": "ماركيز"
+  },
+  "sentences": [
+   "nes_tn_22"
+  ]
+ },
+ {
+  "lemma": "y",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "dö": "دو"
+  },
+  "sentences": [
+   "nes_tn_22"
+  ]
+ },
+ {
+  "lemma": "diğer",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "diğerine": "يكديكرينه"
+  },
+  "sentences": [
+   "nes_tn_22"
+  ]
+ },
+ {
+  "lemma": "günah",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Günah": "كناه"
+  },
+  "sentences": [
+   "meh_ah_14"
+  ]
+ },
+ {
+  "lemma": "yasemin",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "yasemin": "ياسمين"
+  },
+  "sentences": [
+   "meh_ah_80"
+  ]
+ },
+ {
+  "lemma": "hedef-i",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hedef-i": "هدف"
+  },
+  "sentences": [
+   "nut_mk_30"
+  ]
+ },
+ {
+  "lemma": "Nüzûl",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Nüzûl": "نزول"
+  },
+  "sentences": [
+   "jan_ae_84"
+  ]
+ },
+ {
+  "lemma": "bu",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "bu": "بو"
+  },
+  "sentences": [
+   "jan_ae_84"
+  ]
+ },
+ {
+  "lemma": "olabildik",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "olabildiğini": "اوله بيلديكنى"
+  },
+  "sentences": [
+   "jan_ae_84"
+  ]
+ },
+ {
+  "lemma": "şuûn",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "şuûnun": "شئونك"
+  },
+  "sentences": [
+   "bed_rn_5"
+  ]
+ },
+ {
+  "lemma": "tahlil-i",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tahlil-i": "تحليل"
+  },
+  "sentences": [
+   "nes_tn_8"
+  ]
+ },
+ {
+  "lemma": "fakruzaruret",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "fakruzaruret": "فقر و ضرورت"
+  },
+  "sentences": [
+   "gen_mk_12"
+  ]
+ },
+ {
+  "lemma": "ihraç",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ihraç": "اخراج"
+  },
+  "sentences": [
+   "nut_mk_14"
+  ]
+ },
+ {
+  "lemma": "nezahet-i",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "nezahet-i": "نزاهت"
+  },
+  "sentences": [
+   "nes_tn_2"
+  ]
+ },
+ {
+  "lemma": "aç",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "aç": "آچ"
+  },
+  "sentences": [
+   "kad_am_8"
+  ]
+ },
+ {
+  "lemma": "icma",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "icma-ı": "اجماع"
+  },
+  "sentences": [
+   "nes_tn_34"
+  ]
+ },
+ {
+  "lemma": "kadar",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kadarıyla": "قدريله"
+  },
+  "sentences": [
+   "nes_tn_34"
+  ]
+ },
+ {
+  "lemma": "beraber",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "beraberinde": "برابرنده"
+  },
+  "sentences": [
+   "jan_ae_135"
+  ]
+ },
+ {
+  "lemma": "hitap",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hitap": "TokenRange=2356:2361خطاب"
+  },
+  "sentences": [
+   "mus_ah_18"
+  ]
+ },
+ {
+  "lemma": "mahzen",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mahzenlerden": "TokenRange=2466:2478مخزنلردن"
+  },
+  "sentences": [
+   "mus_ah_18"
+  ]
+ },
+ {
+  "lemma": "edebiye",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "edebiyesi": "ادبيه سي"
+  },
+  "sentences": [
+   "nes_tn_1"
+  ]
+ },
+ {
+  "lemma": "cüretkârane",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "cüretkârane": "جرأتكارانه"
+  },
+  "sentences": [
+   "nes_tn_1"
+  ]
+ },
+ {
+  "lemma": "karga",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "karga": "قارغه"
+  },
+  "sentences": [
+   "meh_ah_87"
+  ]
+ },
+ {
+  "lemma": "cam",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "cam": "جام"
+  },
+  "sentences": [
+   "kad_am_7"
+  ]
+ },
+ {
+  "lemma": "dip",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "dibinde": "ديبنده"
+  },
+  "sentences": [
+   "kad_am_22"
+  ]
+ },
+ {
+  "lemma": "dahi",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "dahiler": "داهلير"
+  },
+  "sentences": [
+   "nes_tn_20"
+  ]
+ },
+ {
+  "lemma": "fünûnda",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "fünûnda": "فنونده"
+  },
+  "sentences": [
+   "nes_tn_20"
+  ]
+ },
+ {
+  "lemma": "bari",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "Bari": "بارى"
+  },
+  "sentences": [
+   "meh_ah_93"
+  ]
+ },
+ {
+  "lemma": "ricâl",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ricâl": "رجال"
+  },
+  "sentences": [
+   "nut_mk_35"
+  ]
+ },
+ {
+  "lemma": "koşuş",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "koşuştular": "قوشوشديلر"
+  },
+  "sentences": [
+   "jan_ae_67"
+  ]
+ },
+ {
+  "lemma": "piyano",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "piyanodan": "پيانودن"
+  },
+  "sentences": [
+   "meh_ah_62"
+  ]
+ },
+ {
+  "lemma": "gizli",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "gizli": "كيزلى"
+  },
+  "sentences": [
+   "meh_ah_62"
+  ]
+ },
+ {
+  "lemma": "tutuk",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "tutuk": "طوتوق"
+  },
+  "sentences": [
+   "jan_ae_48"
+  ]
+ },
+ {
+  "lemma": "grup",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "grup": "غروب"
+  },
+  "sentences": [
+   "nut_mk_3"
+  ]
+ },
+ {
+  "lemma": "mütarekenâ",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mütarekenâme": "متاركه‌نامه"
+  },
+  "sentences": [
+   "nut_mk_3"
+  ]
+ },
+ {
+  "lemma": "emvâc",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "emvâc-ı": "امواج"
+  },
+  "sentences": [
+   "jan_ae_38"
+  ]
+ },
+ {
+  "lemma": "âfâk",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "âfâk-ı": "اًفاق"
+  },
+  "sentences": [
+   "jan_ae_38"
+  ]
+ },
+ {
+  "lemma": "kış",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Kışın": "قيشين"
+  },
+  "sentences": [
+   "jan_ae_5"
+  ]
+ },
+ {
+  "lemma": "bira",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "birayı": "بيرايى"
+  },
+  "sentences": [
+   "jan_ae_3"
+  ]
+ },
+ {
+  "lemma": "İstanbul'",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "İstanbul'": "استانبول"
+  },
+  "sentences": [
+   "nut_mk_31"
+  ]
+ },
+ {
+  "lemma": "kabin",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kabine": "قابينه"
+  },
+  "sentences": [
+   "nut_mk_7"
+  ]
+ },
+ {
+  "lemma": "tâbi",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "tâbi": "تابع"
+  },
+  "sentences": [
+   "nut_mk_7"
+  ]
+ },
+ {
+  "lemma": "müteakib",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "müteakib": "متعاقب"
+  },
+  "sentences": [
+   "meh_ah_84"
+  ]
+ },
+ {
+  "lemma": "izdivaç",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "izdivaçlarının": "ازدواجلرينك"
+  },
+  "sentences": [
+   "meh_ah_69"
+  ]
+ },
+ {
+  "lemma": "ilmek",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ilmeğini": "TokenRange=3135:3143|ايلمكنى"
+  },
+  "sentences": [
+   "mus_ah_22"
+  ]
+ },
+ {
+  "lemma": "havali",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Havalisi": "حواليسى"
+  },
+  "sentences": [
+   "nut_mk_26"
+  ]
+ },
+ {
+  "lemma": "giriş",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "girişerek": "كيريشه رك"
+  },
+  "sentences": [
+   "nes_tn_7"
+  ]
+ },
+ {
+  "lemma": "mahrum",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mahrum": "محروم"
+  },
+  "sentences": [
+   "gen_mk_5"
+  ]
+ },
+ {
+  "lemma": "şaşırt",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "şaşırtan": "TokenRange=37:45شاشرتان"
+  },
+  "sentences": [
+   "mus_ah_1"
+  ]
+ },
+ {
+  "lemma": "vefat",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "vefat": "وفات"
+  },
+  "sentences": [
+   "jan_ae_136"
+  ]
+ },
+ {
+  "lemma": "me'yûs",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "me'yûs": "مأيوس"
+  },
+  "sentences": [
+   "jan_ae_106"
+  ]
+ },
+ {
+  "lemma": "telafi",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "telafisi": "تلافيسى"
+  },
+  "sentences": [
+   "nes_tn_13"
+  ]
+ },
+ {
+  "lemma": "rengarenk",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "rengarenk": "TokenRange=839:848رنكاريك"
+  },
+  "sentences": [
+   "mus_ah_6"
+  ]
+ },
+ {
+  "lemma": "tutuş",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "tutuşturduğu": "طوتوشديرديغى"
+  },
+  "sentences": [
+   "kad_am_19"
+  ]
+ },
+ {
+  "lemma": "civar",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "civara": "جواره"
+  },
+  "sentences": [
+   "meh_ah_55"
+  ]
+ },
+ {
+  "lemma": "zelzele",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "zelzele": "TokenRange=1769:1776زلزله"
+  },
+  "sentences": [
+   "mus_ah_14"
+  ]
+ },
+ {
+  "lemma": "ecel",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ecelin": "اجلك"
+  },
+  "sentences": [
+   "jan_ae_141"
+  ]
+ },
+ {
+  "lemma": "kabil",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kabil-i": "قابل"
+  },
+  "sentences": [
+   "jan_ae_2"
+  ]
+ },
+ {
+  "lemma": "menzû",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "menzûlün": "منزولك"
+  },
+  "sentences": [
+   "jan_ae_75"
+  ]
+ },
+ {
+  "lemma": "mazhar",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mazhar": "مظهر"
+  },
+  "sentences": [
+   "jan_ae_87"
+  ]
+ },
+ {
+  "lemma": "beşeriyyet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "beşeriyyet": "بشريت"
+  },
+  "sentences": [
+   "jan_ae_36"
+  ]
+ },
+ {
+  "lemma": "elvâh",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "elvâh-ı": "الواح"
+  },
+  "sentences": [
+   "jan_ae_36"
+  ]
+ },
+ {
+  "lemma": "teferruât",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "teferruât": "تفرعات"
+  },
+  "sentences": [
+   "jan_ae_36"
+  ]
+ },
+ {
+  "lemma": "nâ-mütenâhî",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "nâ-mütenâhî": "نامتناهى"
+  },
+  "sentences": [
+   "jan_ae_36"
+  ]
+ },
+ {
+  "lemma": "bîinsâf",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "bîinsâf": "بى انصاف"
+  },
+  "sentences": [
+   "bed_rn_16"
+  ]
+ },
+ {
+  "lemma": "yalnız",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "Yalnız": "يالكز"
+  },
+  "sentences": [
+   "nes_tn_12"
+  ]
+ },
+ {
+  "lemma": "_",
+  "pos": "CCONJ",
+  "count": 1,
+  "forms": {
+   "ü": "و"
+  },
+  "sentences": [
+   "jan_ae_55"
+  ]
+ },
+ {
+  "lemma": "tabîiyye",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tabîiyyesinden": "طبيعيه سندن"
+  },
+  "sentences": [
+   "jan_ae_53"
+  ]
+ },
+ {
+  "lemma": "vehn",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "vehn": "وهن"
+  },
+  "sentences": [
+   "jan_ae_53"
+  ]
+ },
+ {
+  "lemma": "birahane",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "birahanemize": "بيراخانه مزه"
+  },
+  "sentences": [
+   "jan_ae_134"
+  ]
+ },
+ {
+  "lemma": "mürg",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mürg-i": "مرغ"
+  },
+  "sentences": [
+   "meh_ah_115"
+  ]
+ },
+ {
+  "lemma": "iri",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "irileşmiş": "_"
+  },
+  "sentences": [
+   "meh_ah_115"
+  ]
+ },
+ {
+  "lemma": "gözyaşı",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "gözyaşı": "كوزياشى"
+  },
+  "sentences": [
+   "kad_am_5"
+  ]
+ },
+ {
+  "lemma": "vad",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "vadi": "وادئ"
+  },
+  "sentences": [
+   "nes_tn_65"
+  ]
+ },
+ {
+  "lemma": "dâhil",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "dâhilinde": "داخلنده"
+  },
+  "sentences": [
+   "gen_mk_10"
+  ]
+ },
+ {
+  "lemma": "de",
+  "pos": "CCONJ",
+  "count": 1,
+  "forms": {
+   "de": "ده"
+  },
+  "sentences": [
+   "nes_tn_58"
+  ]
+ },
+ {
+  "lemma": "paslı",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "paslı": "پاصلى"
+  },
+  "sentences": [
+   "ay_ah_3"
+  ]
+ },
+ {
+  "lemma": "kesel",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kesel": "كسل"
+  },
+  "sentences": [
+   "ay_ah_3"
+  ]
+ },
+ {
+  "lemma": "fevkaladelik",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "fevkaladelikler": "فوق العاده لكلر"
+  },
+  "sentences": [
+   "nes_tn_49"
+  ]
+ },
+ {
+  "lemma": "külbastı",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "külbastı": "كولباصدى"
+  },
+  "sentences": [
+   "jan_ae_10"
+  ]
+ },
+ {
+  "lemma": "iyice",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "iyice": "اپيجه"
+  },
+  "sentences": [
+   "jan_ae_56"
+  ]
+ },
+ {
+  "lemma": "esmer",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "Esmer": "TokenRange=3505:3510اسمر"
+  },
+  "sentences": [
+   "mus_ah_26"
+  ]
+ },
+ {
+  "lemma": "İslam",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "İslam": "TokenRange=3589:3594اسلام"
+  },
+  "sentences": [
+   "mus_ah_26"
+  ]
+ },
+ {
+  "lemma": "tehâlük",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tehâlük-i": "تهالك"
+  },
+  "sentences": [
+   "jan_ae_40"
+  ]
+ },
+ {
+  "lemma": "mest",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mest": "مست"
+  },
+  "sentences": [
+   "bed_rn_2"
+  ]
+ },
+ {
+  "lemma": "enîn",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "enîn-i": "_"
+  },
+  "sentences": [
+   "bed_rn_23"
+  ]
+ },
+ {
+  "lemma": "iktisadî",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "iktisadî": "اقتصادى"
+  },
+  "sentences": [
+   "nut_mk_41"
+  ]
+ },
+ {
+  "lemma": "şairane",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "şairanenin": "شعرانك"
+  },
+  "sentences": [
+   "nes_tn_61"
+  ]
+ },
+ {
+  "lemma": "müşahede",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "müşahede": "مشاهده"
+  },
+  "sentences": [
+   "nes_tn_27"
+  ]
+ },
+ {
+  "lemma": "mağrur",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mağrur": "TokenRange=4248:4254مغرور"
+  },
+  "sentences": [
+   "mus_ah_33"
+  ]
+ },
+ {
+  "lemma": "bî-tâb",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "bî-tâb-ı": "بى تاب"
+  },
+  "sentences": [
+   "bed_rn_3"
+  ]
+ },
+ {
+  "lemma": "muhrik",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "muhrik": "محرق"
+  },
+  "sentences": [
+   "jan_ae_125"
+  ]
+ },
+ {
+  "lemma": "delalet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "delalet": "دلالت"
+  },
+  "sentences": [
+   "kad_am_3"
+  ]
+ },
+ {
+  "lemma": "çevirmek",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "çevirmeğe": "چويرمكه"
+  },
+  "sentences": [
+   "jan_ae_62"
+  ]
+ },
+ {
+  "lemma": "mecburiyet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mecburiyetine": "مجبوريتنه"
+  },
+  "sentences": [
+   "gen_mk_6"
+  ]
+ },
+ {
+  "lemma": "art",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ardından": "اَرديندن"
+  },
+  "sentences": [
+   "meh_ah_59"
+  ]
+ },
+ {
+  "lemma": "kimse",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "kimseleriz": "SpaceAfter=No|TokenRange=4500:4510كيمسه لرز"
+  },
+  "sentences": [
+   "mus_ah_35"
+  ]
+ },
+ {
+  "lemma": "bedbaht",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "bedbaht": "بدبخت"
+  },
+  "sentences": [
+   "bed_rn_1"
+  ]
+ },
+ {
+  "lemma": "levhai",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "levhai": "لوحة"
+  },
+  "sentences": [
+   "jan_ae_109"
+  ]
+ },
+ {
+  "lemma": "Ahmer",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Ahmer'i": "احمرى"
+  },
+  "sentences": [
+   "nut_mk_17"
+  ]
+ },
+ {
+  "lemma": "mesâis",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mesâisine": "مساعيسنه"
+  },
+  "sentences": [
+   "nut_mk_17"
+  ]
+ },
+ {
+  "lemma": "Feminizm",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Feminizm": "فه مينيزم"
+  },
+  "sentences": [
+   "nes_tn_31"
+  ]
+ },
+ {
+  "lemma": "çete",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "çeteler": "چته‌لر"
+  },
+  "sentences": [
+   "nut_mk_16"
+  ]
+ },
+ {
+  "lemma": "yazık",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "yazık": "يازيق"
+  },
+  "sentences": [
+   "meh_ah_15"
+  ]
+ },
+ {
+  "lemma": "patrik",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Patriği": "پطريق"
+  },
+  "sentences": [
+   "nut_mk_19"
+  ]
+ },
+ {
+  "lemma": "ak",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "ak": "اَق"
+  },
+  "sentences": [
+   "jan_ae_11"
+  ]
+ },
+ {
+  "lemma": "cephe",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "cephesinde": "جبهه سنده"
+  },
+  "sentences": [
+   "jan_ae_11"
+  ]
+ },
+ {
+  "lemma": "Katol",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Katol": "قاتول"
+  },
+  "sentences": [
+   "nes_tn_69"
+  ]
+ },
+ {
+  "lemma": "istibdat",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "istibdadın": "استبدادك"
+  },
+  "sentences": [
+   "nes_tn_5"
+  ]
+ },
+ {
+  "lemma": "Hâsseten",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "Hâsseten": "حاصة"
+  },
+  "sentences": [
+   "nes_tn_52"
+  ]
+ },
+ {
+  "lemma": "Zekiye",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Zekiye": "ذكيه"
+  },
+  "sentences": [
+   "nes_tn_52"
+  ]
+ },
+ {
+  "lemma": "güneşli",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "Güneşli": "كونشلى"
+  },
+  "sentences": [
+   "ay_ah_4"
+  ]
+ },
+ {
+  "lemma": "vicdâniye",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "vicdâniye": "وجدانيه"
+  },
+  "sentences": [
+   "jan_ae_124"
+  ]
+ },
+ {
+  "lemma": "sana-i",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "sana-i": "صنايع"
+  },
+  "sentences": [
+   "nes_tn_84"
+  ]
+ },
+ {
+  "lemma": "İsmet",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "İsmet": "عصمت"
+  },
+  "sentences": [
+   "nes_tn_53"
+  ]
+ },
+ {
+  "lemma": "zulmet-âlûd",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "zulmet-âlûd": "ظلمت اَلود"
+  },
+  "sentences": [
+   "nes_tn_53"
+  ]
+ },
+ {
+  "lemma": "terkip",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "terkip": "تركيب"
+  },
+  "sentences": [
+   "nes_tn_48"
+  ]
+ },
+ {
+  "lemma": "alış",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "alışılamadığı": "اَليشيلماديغى"
+  },
+  "sentences": [
+   "nes_tn_48"
+  ]
+ },
+ {
+  "lemma": "ahlâk",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Ahlâkını": "اخلاقنى"
+  },
+  "sentences": [
+   "meh_ah_27"
+  ]
+ },
+ {
+  "lemma": "feleki",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "feleki": "فلكى|TokenRange=1053:1059"
+  },
+  "sentences": [
+   "mus_ah_9"
+  ]
+ },
+ {
+  "lemma": "hissiyat",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hissiyat-ı": "حساسيت"
+  },
+  "sentences": [
+   "nes_tn_79"
+  ]
+ },
+ {
+  "lemma": "mütezâyid",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mütezâyid": "متزايد"
+  },
+  "sentences": [
+   "jan_ae_98"
+  ]
+ },
+ {
+  "lemma": "kubbe",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Kubbe": "قبه|TokenRange=3371:3376"
+  },
+  "sentences": [
+   "mus_ah_25"
+  ]
+ },
+ {
+  "lemma": "mimari",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mimariyi": "معمارى يى|TokenRange=3474:3482"
+  },
+  "sentences": [
+   "mus_ah_25"
+  ]
+ },
+ {
+  "lemma": "familya",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "familya": "فامليا"
+  },
+  "sentences": [
+   "jan_ae_86"
+  ]
+ },
+ {
+  "lemma": "kemikli",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "kemikli": "كمكلى"
+  },
+  "sentences": [
+   "jan_ae_86"
+  ]
+ },
+ {
+  "lemma": "defîne-i",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "defîne-i": "دفينه"
+  },
+  "sentences": [
+   "jan_ae_86"
+  ]
+ },
+ {
+  "lemma": "husul",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "husule": "حصوله"
+  },
+  "sentences": [
+   "nes_tn_35"
+  ]
+ },
+ {
+  "lemma": "mani",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mani": "مانع"
+  },
+  "sentences": [
+   "nes_tn_75"
+  ]
+ },
+ {
+  "lemma": "hırs",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hırs": "حرص|TokenRange=4127:4131"
+  },
+  "sentences": [
+   "mus_ah_32"
+  ]
+ },
+ {
+  "lemma": "ittikâ'",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ittikâ'": "اتكا"
+  },
+  "sentences": [
+   "jan_ae_15"
+  ]
+ },
+ {
+  "lemma": "Kat'iyen",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "Kat'iyen": "قطعيا"
+  },
+  "sentences": [
+   "nut_mk_40"
+  ]
+ },
+ {
+  "lemma": "sabâvet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Sabâvet": "صباوت"
+  },
+  "sentences": [
+   "jan_ae_25"
+  ]
+ },
+ {
+  "lemma": "icrâ",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "icrâ-yı": "اجر اى"
+  },
+  "sentences": [
+   "jan_ae_25"
+  ]
+ },
+ {
+  "lemma": "visâl",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "visâl": "وصال"
+  },
+  "sentences": [
+   "jan_ae_25"
+  ]
+ },
+ {
+  "lemma": "demokrasi",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "demokrasiden": "ده موقراسیدن"
+  },
+  "sentences": [
+   "bed_rn_25"
+  ]
+ },
+ {
+  "lemma": "gayz",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "gayz": "غيظ"
+  },
+  "sentences": [
+   "bed_rn_25"
+  ]
+ },
+ {
+  "lemma": "binaenaleyh",
+  "pos": "CCONJ",
+  "count": 1,
+  "forms": {
+   "Binaenaleyh": "بناءَ عليه"
+  },
+  "sentences": [
+   "nes_tn_28"
+  ]
+ },
+ {
+  "lemma": "doğru",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "doğrusu": "طوغروسى"
+  },
+  "sentences": [
+   "jan_ae_8"
+  ]
+ },
+ {
+  "lemma": "şarkiye",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "şarkiyenin": "شرقيه نك"
+  },
+  "sentences": [
+   "nut_mk_49"
+  ]
+ },
+ {
+  "lemma": "müteessif",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "müteessifim": "متأسفم"
+  },
+  "sentences": [
+   "nes_tn_3"
+  ]
+ },
+ {
+  "lemma": "mehcur",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mehcur": "مهجور|TokenRange=2858:2864"
+  },
+  "sentences": [
+   "mus_ah_20"
+  ]
+ },
+ {
+  "lemma": "soyul",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "soyulmuş": "صويولمش"
+  },
+  "sentences": [
+   "jan_ae_49"
+  ]
+ },
+ {
+  "lemma": "tecdîd",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tecdîd-i": "تجديد"
+  },
+  "sentences": [
+   "bed_rn_20"
+  ]
+ },
+ {
+  "lemma": "mevzu",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Mevzuu": "موضوع"
+  },
+  "sentences": [
+   "nes_tn_14"
+  ]
+ },
+ {
+  "lemma": "denil",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "Denilebilir": "دينه بيلير"
+  },
+  "sentences": [
+   "nes_tn_66"
+  ]
+ },
+ {
+  "lemma": "çekil",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "çekilmiş": "چكلمش"
+  },
+  "sentences": [
+   "jan_ae_127"
+  ]
+ },
+ {
+  "lemma": "yuvarlan",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "yuvarlandı": "يووارلاندى"
+  },
+  "sentences": [
+   "jan_ae_127"
+  ]
+ },
+ {
+  "lemma": "Alicik",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Aliciğim": "عليجكم"
+  },
+  "sentences": [
+   "meh_ah_32"
+  ]
+ },
+ {
+  "lemma": "suhûlet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "suhûlet-i": "سهولت"
+  },
+  "sentences": [
+   "nes_tn_16"
+  ]
+ },
+ {
+  "lemma": "mezc",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "mezc": "مزج"
+  },
+  "sentences": [
+   "nes_tn_83"
+  ]
+ },
+ {
+  "lemma": "cedid",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "cedid": "جديد"
+  },
+  "sentences": [
+   "nes_tn_77"
+  ]
+ },
+ {
+  "lemma": "nara",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "naralarla": "نعره لرله"
+  },
+  "sentences": [
+   "meh_ah_131"
+  ]
+ },
+ {
+  "lemma": "tersane",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tersanelerine": "ترسانه لرينه"
+  },
+  "sentences": [
+   "gen_mk_9"
+  ]
+ },
+ {
+  "lemma": "sâhip",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Sâhib-i": "صاحب"
+  },
+  "sentences": [
+   "jan_ae_93"
+  ]
+ },
+ {
+  "lemma": "kalıp",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kalıbı": "قالبى"
+  },
+  "sentences": [
+   "meh_ah_105"
+  ]
+ },
+ {
+  "lemma": "müdâvele",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "müdâvele-i": "مداوله ء"
+  },
+  "sentences": [
+   "nut_mk_28"
+  ]
+ },
+ {
+  "lemma": "müttefik",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "müttefik": "متفق"
+  },
+  "sentences": [
+   "nut_mk_28"
+  ]
+ },
+ {
+  "lemma": "Melek",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Melek": "ملك"
+  },
+  "sentences": [
+   "nes_tn_63"
+  ]
+ },
+ {
+  "lemma": "canlı",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "canlı": "جانلى"
+  },
+  "sentences": [
+   "nes_tn_63"
+  ]
+ },
+ {
+  "lemma": "neş'e",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "neş'eli": "نشئه لى"
+  },
+  "sentences": [
+   "meh_ah_79"
+  ]
+ },
+ {
+  "lemma": "eşekçi",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "eşekçilerin": "اشكجيلرك"
+  },
+  "sentences": [
+   "meh_ah_79"
+  ]
+ },
+ {
+  "lemma": "tezâd",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "tezâd-ı": "تضاد"
+  },
+  "sentences": [
+   "meh_ah_79"
+  ]
+ },
+ {
+  "lemma": "zevali",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "Zevali": "زوالى|TokenRange=1150:1156"
+  },
+  "sentences": [
+   "mus_ah_10"
+  ]
+ },
+ {
+  "lemma": "muvakkithane",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "muvakkithanelere": "موقتخانه لره|TokenRange=1248:1264"
+  },
+  "sentences": [
+   "mus_ah_10"
+  ]
+ },
+ {
+  "lemma": "mütecâviz",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mütecâviz": "متجاوز"
+  },
+  "sentences": [
+   "nut_mk_18"
+  ]
+ },
+ {
+  "lemma": "hiç",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hiç": "هيچ"
+  },
+  "sentences": [
+   "meh_ah_99"
+  ]
+ },
+ {
+  "lemma": "sâkıt",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "sâkıt": "ساقط"
+  },
+  "sentences": [
+   "jan_ae_14"
+  ]
+ },
+ {
+  "lemma": "hız",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "hızla": "خيزله"
+  },
+  "sentences": [
+   "meh_ah_117"
+  ]
+ },
+ {
+  "lemma": "mebzul",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "mebzul": "مبذول"
+  },
+  "sentences": [
+   "nes_tn_74"
+  ]
+ },
+ {
+  "lemma": "hayatbahşa",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "hayatbahşalarını": "حيات بخشالرينى"
+  },
+  "sentences": [
+   "nes_tn_30"
+  ]
+ },
+ {
+  "lemma": "kraliye",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "kraliyeden": "قراليدن"
+  },
+  "sentences": [
+   "nes_tn_23"
+  ]
+ },
+ {
+  "lemma": "belir",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "beliren": "بليرن"
+  },
+  "sentences": [
+   "jan_ae_108"
+  ]
+ },
+ {
+  "lemma": "sütun",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "sütunlar": "ستونلر"
+  },
+  "sentences": [
+   "nes_tn_40"
+  ]
+ },
+ {
+  "lemma": "münteşir",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "münteşir": "منتشر"
+  },
+  "sentences": [
+   "nes_tn_51"
+  ]
+ },
+ {
+  "lemma": "şâmme",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "şâmmesini": "شامه سنى"
+  },
+  "sentences": [
+   "jan_ae_6"
+  ]
+ },
+ {
+  "lemma": "Garbî",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Garbî": "غربى"
+  },
+  "sentences": [
+   "nut_mk_33"
+  ]
+ },
+ {
+  "lemma": "ahâli",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "ahâliyi": "اهالیيى"
+  },
+  "sentences": [
+   "nut_mk_53"
+  ]
+ },
+ {
+  "lemma": "kıymetli",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "kıymetli": "قيمتلى"
+  },
+  "sentences": [
+   "gen_mk_4"
+  ]
+ },
+ {
+  "lemma": "çiz",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "çizdiği": "چيزديكى"
+  },
+  "sentences": [
+   "ay_ah_12"
+  ]
+ },
+ {
+  "lemma": "okşat",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "okşatırdı": "اوقشاتيردى"
+  },
+  "sentences": [
+   "meh_ah_52"
+  ]
+ },
+ {
+  "lemma": "ufak",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "ufak": "اوفاق"
+  },
+  "sentences": [
+   "meh_ah_96"
+  ]
+ },
+ {
+  "lemma": "yetiştir",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "yetiştiren": "يتشديرن"
+  },
+  "sentences": [
+   "nes_tn_21"
+  ]
+ },
+ {
+  "lemma": "memeat",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "memeat": "ممات"
+  },
+  "sentences": [
+   "kad_am_10"
+  ]
+ },
+ {
+  "lemma": "nağme",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "nağmeleri": "نغمه لرى"
+  },
+  "sentences": [
+   "meh_ah_64"
+  ]
+ },
+ {
+  "lemma": "sakla",
+  "pos": "VERB",
+  "count": 1,
+  "forms": {
+   "saklıyordu": "صاقلايوردى"
+  },
+  "sentences": [
+   "meh_ah_64"
+  ]
+ },
+ {
+  "lemma": "merkeziyet",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "Merkeziyet": "مركزيت"
+  },
+  "sentences": [
+   "nut_mk_54"
+  ]
+ },
+ {
+  "lemma": "Celal",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Celal": "جلال"
+  },
+  "sentences": [
+   "nes_tn_55"
+  ]
+ },
+ {
+  "lemma": "gece",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "gece": "كيجه"
+  },
+  "sentences": [
+   "meh_ah_109"
+  ]
+ },
+ {
+  "lemma": "yırtık",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "yırtıklarından": "يرتيقلرندن"
+  },
+  "sentences": [
+   "kad_am_2"
+  ]
+ },
+ {
+  "lemma": "nisbeten",
+  "pos": "ADV",
+  "count": 1,
+  "forms": {
+   "Nisbeten": "نسبتاً"
+  },
+  "sentences": [
+   "nes_tn_10"
+  ]
+ },
+ {
+  "lemma": "vücûd",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "vücûd": "وجود"
+  },
+  "sentences": [
+   "jan_ae_18"
+  ]
+ },
+ {
+  "lemma": "eczâ",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "eczâ-yı": "اجزاى"
+  },
+  "sentences": [
+   "jan_ae_27"
+  ]
+ },
+ {
+  "lemma": "güçlük",
+  "pos": "NOUN",
+  "count": 1,
+  "forms": {
+   "güçlükle": "كوجلكله"
+  },
+  "sentences": [
+   "jan_ae_85"
+  ]
+ },
+ {
+  "lemma": "garplı",
+  "pos": "ADJ",
+  "count": 1,
+  "forms": {
+   "garplılardan": "غربليلردن"
+  },
+  "sentences": [
+   "nes_tn_17"
+  ]
+ },
+ {
+  "lemma": "Voltaire",
+  "pos": "PROPN",
+  "count": 1,
+  "forms": {
+   "Voltaire": "وولتر"
+  },
+  "sentences": [
+   "nes_tn_17"
+  ]
+ }
+]

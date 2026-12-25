@@ -1,0 +1,578 @@
+[
+ {
+  "lemma": "kadar",
+  "pos": "ADP",
+  "arabic": "قدر",
+  "arabicSource": "corpus",
+  "meaning": "ölçüde, dek, değin",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "o",
+  "pos": "PRON",
+  "arabic": "او",
+  "arabicSource": "corpus",
+  "meaning": "üçüncü tekil kişi veya işaret zamiri",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iki",
+  "pos": "NUM",
+  "arabic": "ايكى",
+  "arabicSource": "corpus",
+  "meaning": "2 sayısı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "saat",
+  "pos": "NOUN",
+  "arabic": "ساعت",
+  "arabicSource": "corpus",
+  "meaning": "vakit, zaman ölçüsü veya zaman gösteren alet",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bütün",
+  "pos": "DET",
+  "arabic": "بتون",
+  "arabicSource": "corpus",
+  "meaning": "tüm, hep, eksiksiz",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bulun",
+  "pos": "VERB",
+  "arabic": "بولنمق",
+  "arabicSource": "model",
+  "meaning": "bir yerde olmak, yer almak, var olmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemdeki 'بولتان' yazımı 'بولنان' için dizgi hatasıdır."
+ },
+ {
+  "lemma": "ol",
+  "pos": "AUX",
+  "arabic": "اولمق",
+  "arabicSource": "corpus",
+  "meaning": "yardımcı fiil: durum veya oluş bildirir",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yemek",
+  "pos": "NOUN",
+  "arabic": "يمك",
+  "arabicSource": "corpus",
+  "meaning": "beslenmek için yenilen aş, öğün",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "var",
+  "pos": "NOUN",
+  "arabic": "وار",
+  "arabicSource": "corpus",
+  "meaning": "mevcut, bulunan",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birkaç",
+  "pos": "DET",
+  "arabic": "بر قاچ",
+  "arabicSource": "corpus",
+  "meaning": "az sayıda, üç beş",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "büyük",
+  "pos": "ADJ",
+  "arabic": "بيوك",
+  "arabicSource": "corpus",
+  "meaning": "iri, geniş veya önemce üstün",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "adam",
+  "pos": "NOUN",
+  "arabic": "آدم",
+  "arabicSource": "model",
+  "meaning": "insan, erkek kişi veya hizmetli",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde sıkça 'اَدم' veya 'اًدم' biçiminde yazılmıştır; bazı cümlelerde uşak anlamındadır."
+ },
+ {
+  "lemma": "yaşa",
+  "pos": "VERB",
+  "arabic": "ياشامق",
+  "arabicSource": "corpus",
+  "meaning": "hayatta olmak, ömür sürmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gül",
+  "pos": "VERB",
+  "arabic": "كولمك",
+  "arabicSource": "model",
+  "meaning": "sevinçle yüzü açılmak, kahkaha atmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "söyle",
+  "pos": "VERB",
+  "arabic": "سويله مك",
+  "arabicSource": "corpus",
+  "meaning": "dile getirmek, konuşmak, anlatmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "cemiyet",
+  "pos": "NOUN",
+  "arabic": "جمعيت",
+  "arabicSource": "corpus",
+  "meaning": "dernek, örgüt veya toplum",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "üst",
+  "pos": "NOUN",
+  "arabic": "اوست",
+  "arabicSource": "model",
+  "meaning": "yukarı yüz, üzeri",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "al",
+  "pos": "VERB",
+  "arabic": "آلمق",
+  "arabicSource": "model",
+  "meaning": "eline geçirmek, edinmek, toplamak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde 'اَلمق' biçiminde med işaretsiz yazılmıştır."
+ },
+ {
+  "lemma": "ki",
+  "pos": "PART",
+  "arabic": "كه",
+  "arabicSource": "corpus",
+  "meaning": "bağlama veya pekiştirme sözcüğü",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şey",
+  "pos": "NOUN",
+  "arabic": "شى",
+  "arabicSource": "corpus",
+  "meaning": "nesne, konu veya durum",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemdeki 'شنى' yazımı 'شى' için dizgi hatasıdır."
+ },
+ {
+  "lemma": "üç",
+  "pos": "NUM",
+  "arabic": "اوچ",
+  "arabicSource": "corpus",
+  "meaning": "3 sayısı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nisvan",
+  "pos": "NOUN",
+  "arabic": "نسوان",
+  "arabicSource": "corpus",
+  "meaning": "kadınlar",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hikâye",
+  "pos": "NOUN",
+  "arabic": "حكايه",
+  "arabicSource": "corpus",
+  "meaning": "öykü, anlatı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "güzel",
+  "pos": "ADJ",
+  "arabic": "كوزل",
+  "arabicSource": "corpus",
+  "meaning": "hoş, beğenilen, estetik",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "beri",
+  "pos": "ADP",
+  "arabic": "برى",
+  "arabicSource": "corpus",
+  "meaning": "belli bir zamandan bu yana",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "pencere",
+  "pos": "NOUN",
+  "arabic": "پنجره",
+  "arabicSource": "model",
+  "meaning": "yapıdaki ışık ve hava açıklığı",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "manzara",
+  "pos": "NOUN",
+  "arabic": "منظره",
+  "arabicSource": "corpus",
+  "meaning": "görünüm, bakıldığında görülen yer",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yok",
+  "pos": "NOUN",
+  "arabic": "يوق",
+  "arabicSource": "corpus",
+  "meaning": "bulunmayan, mevcut değil",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nazar",
+  "pos": "NOUN",
+  "arabic": "نظر",
+  "arabicSource": "corpus",
+  "meaning": "bakış, görüş veya değerlendirme açısı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "suret",
+  "pos": "NOUN",
+  "arabic": "صورت",
+  "arabicSource": "model",
+  "meaning": "biçim, yol, tarz",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kapı",
+  "pos": "NOUN",
+  "arabic": "قاپى",
+  "arabicSource": "corpus",
+  "meaning": "giriş çıkış açıklığı ve kanadı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tarz",
+  "pos": "NOUN",
+  "arabic": "طرز",
+  "arabicSource": "corpus",
+  "meaning": "biçim, üslup, yol",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mümkün",
+  "pos": "ADJ",
+  "arabic": "ممكن",
+  "arabicSource": "corpus",
+  "meaning": "olabilir, olası",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "eser",
+  "pos": "NOUN",
+  "arabic": "اثر",
+  "arabicSource": "corpus",
+  "meaning": "yazılı yapıt, ürün veya iz",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yap",
+  "pos": "VERB",
+  "arabic": "ياپمق",
+  "arabicSource": "corpus",
+  "meaning": "etmek, oluşturmak, gerçekleştirmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Türk",
+  "pos": "PROPN",
+  "arabic": "تورك",
+  "arabicSource": "corpus",
+  "meaning": "Türk ulusu veya Türk olan",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "üzere",
+  "pos": "ADP",
+  "arabic": "اوزره",
+  "arabicSource": "corpus",
+  "meaning": "amacıyla, koşuluyla veya yakın olmak üzere",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yaz",
+  "pos": "VERB",
+  "arabic": "يازمق",
+  "arabicSource": "model",
+  "meaning": "yazıya dökmek, kaleme almak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hizmetçi",
+  "pos": "NOUN",
+  "arabic": "خدمتجى",
+  "arabicSource": "corpus",
+  "meaning": "evde veya lokantada çalışan görevli",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "Arapça 'hizmet' kökünden Türkçe '-çi' ekiyle türetilmiştir."
+ },
+ {
+  "lemma": "muharrir",
+  "pos": "NOUN",
+  "arabic": "محرر",
+  "arabicSource": "model",
+  "meaning": "yazar, gazete veya dergi yazarı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde dişil 'محرره' (muharrire, kadın yazar) biçimleri de bu maddede yer alır."
+ },
+ {
+  "lemma": "dahil",
+  "pos": "NOUN",
+  "arabic": "داخل",
+  "arabicSource": "corpus",
+  "meaning": "iç kısım, sınırlar içi",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "para",
+  "pos": "NOUN",
+  "arabic": "پاره",
+  "arabicSource": "corpus",
+  "meaning": "ödeme aracı, kuruşun kırkta biri",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "aynı",
+  "pos": "ADJ",
+  "arabic": "عينى",
+  "arabicSource": "corpus",
+  "meaning": "başka değil, tıpkısı, eş",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "acı",
+  "pos": "ADJ",
+  "arabic": "آجى",
+  "arabicSource": "corpus",
+  "meaning": "üzüntü veren, sert, kırıcı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "adeta",
+  "pos": "ADV",
+  "arabic": "عادتا",
+  "arabicSource": "corpus",
+  "meaning": "neredeyse, sanki, bayağı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nam",
+  "pos": "NOUN",
+  "arabic": "نام",
+  "arabicSource": "corpus",
+  "meaning": "ad, san, ün",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lüzum",
+  "pos": "NOUN",
+  "arabic": "لزوم",
+  "arabicSource": "corpus",
+  "meaning": "gerek, gereklilik, ihtiyaç",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Trabzon",
+  "pos": "PROPN",
+  "arabic": "طربزون",
+  "arabicSource": "corpus",
+  "meaning": "Doğu Karadeniz'de kıyı şehri",
+  "origin": "other",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bugün",
+  "pos": "NOUN",
+  "arabic": "بوكون",
+  "arabicSource": "corpus",
+  "meaning": "içinde bulunulan gün veya çağ",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "derin",
+  "pos": "ADJ",
+  "arabic": "درين",
+  "arabicSource": "corpus",
+  "meaning": "dibi uzak veya yoğun, içten",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birden",
+  "pos": "ADV",
+  "arabic": "بردن",
+  "arabicSource": "corpus",
+  "meaning": "ansızın, beklenmedik biçimde",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dokun",
+  "pos": "VERB",
+  "arabic": "طوقونمق",
+  "arabicSource": "model",
+  "meaning": "değmek, temas etmek veya duygusal etkilemek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yegâne",
+  "pos": "ADJ",
+  "arabic": "يكانه",
+  "arabicSource": "corpus",
+  "meaning": "biricik, tek",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vur",
+  "pos": "VERB",
+  "arabic": "وورمق",
+  "arabicSource": "model",
+  "meaning": "çarpmak, dokunmak veya ışık düşmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde 'اورمق' (urmak) biçimiyle de yazılmıştır."
+ },
+ {
+  "lemma": "vicdan",
+  "pos": "NOUN",
+  "arabic": "وجدان",
+  "arabicSource": "corpus",
+  "meaning": "kişinin içsel ahlak ve adalet duygusu",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fikir",
+  "pos": "NOUN",
+  "arabic": "فكر",
+  "arabicSource": "corpus",
+  "meaning": "düşünce, görüş",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çatal",
+  "pos": "NOUN",
+  "arabic": "چتال",
+  "arabicSource": "corpus",
+  "meaning": "yemek yerken kullanılan dişli araç",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },

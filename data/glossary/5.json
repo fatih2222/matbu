@@ -1,0 +1,538 @@
+[
+ {
+  "lemma": "bu",
+  "pos": "DET",
+  "arabic": "بو",
+  "arabicSource": "corpus",
+  "meaning": "yakındakini gösteren işaret sıfatı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ile",
+  "pos": "CCONJ",
+  "arabic": "ايله",
+  "arabicSource": "corpus",
+  "meaning": "birliktelik veya araç bildiren bağlaç, edat",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Bitişik '-le' eki de bu maddede yer alır (ör. şiirle: شعريله)."
+ },
+ {
+  "lemma": "pek",
+  "pos": "ADV",
+  "arabic": "پك",
+  "arabicSource": "corpus",
+  "meaning": "çok, epey, fazlasıyla",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gün",
+  "pos": "NOUN",
+  "arabic": "كون",
+  "arabicSource": "corpus",
+  "meaning": "yirmi dört saatlik süre, gündüz",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ki",
+  "pos": "SCONJ",
+  "arabic": "كه",
+  "arabicSource": "corpus",
+  "meaning": "cümleleri birbirine bağlayan bağlaç",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "göz",
+  "pos": "NOUN",
+  "arabic": "كوز",
+  "arabicSource": "corpus",
+  "meaning": "görme organı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bu",
+  "pos": "PRON",
+  "arabic": "بو",
+  "arabicSource": "corpus",
+  "meaning": "yakındakini gösteren işaret zamiri",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "el",
+  "pos": "NOUN",
+  "arabic": "ال",
+  "arabicSource": "corpus",
+  "meaning": "kolun ucundaki tutma organı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şimdi",
+  "pos": "ADV",
+  "arabic": "شمدى",
+  "arabicSource": "corpus",
+  "meaning": "şu anda, içinde bulunulan zamanda",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "on",
+  "pos": "NUM",
+  "arabic": "اون",
+  "arabicSource": "corpus",
+  "meaning": "on sayısı (10)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "etraf",
+  "pos": "NOUN",
+  "arabic": "اطراف",
+  "arabicSource": "corpus",
+  "meaning": "çevre, yan yöre, dört yan",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "evvel",
+  "pos": "ADP",
+  "arabic": "اول",
+  "arabicSource": "corpus",
+  "meaning": "önce",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "git",
+  "pos": "VERB",
+  "arabic": "كيتمك",
+  "arabicSource": "corpus",
+  "meaning": "bir yere doğru ilerlemek, ayrılmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bile",
+  "pos": "ADV",
+  "arabic": "بيله",
+  "arabicSource": "corpus",
+  "meaning": "dahi, üstelik, hatta",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ne",
+  "pos": "CCONJ",
+  "arabic": "نه",
+  "arabicSource": "corpus",
+  "meaning": "'ne... ne...' olumsuzluk bağlacı; pekiştirme sözü",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dakika",
+  "pos": "NOUN",
+  "arabic": "دقيقه",
+  "arabicSource": "corpus",
+  "meaning": "saatin altmışta biri, kısa an",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "eski",
+  "pos": "ADJ",
+  "arabic": "اسكى",
+  "arabicSource": "corpus",
+  "meaning": "geçmişten kalma, yıpranmış, önceki",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ziyade",
+  "pos": "ADJ",
+  "arabic": "زياده",
+  "arabicSource": "corpus",
+  "meaning": "fazla, çok, daha çok",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "eşek",
+  "pos": "NOUN",
+  "arabic": "اشك",
+  "arabicSource": "corpus",
+  "meaning": "uzun kulaklı binek ve yük hayvanı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde 'eşeğe' biçimi yanlışlıkla اكشه yazılmıştır."
+ },
+ {
+  "lemma": "sene",
+  "pos": "NOUN",
+  "arabic": "سنه",
+  "arabicSource": "corpus",
+  "meaning": "yıl",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fakat",
+  "pos": "CCONJ",
+  "arabic": "فقط",
+  "arabicSource": "corpus",
+  "meaning": "ama, ancak, lakin",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sonra",
+  "pos": "ADV",
+  "arabic": "صوكره",
+  "arabicSource": "corpus",
+  "meaning": "ardından, daha ileri bir zamanda",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "renk",
+  "pos": "NOUN",
+  "arabic": "رنك",
+  "arabicSource": "corpus",
+  "meaning": "ışığın nesnelerde oluşturduğu görsel nitelik",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kahkaha",
+  "pos": "NOUN",
+  "arabic": "قهقهه",
+  "arabicSource": "corpus",
+  "meaning": "yüksek sesle gülme",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "beş",
+  "pos": "NUM",
+  "arabic": "بش",
+  "arabicSource": "corpus",
+  "meaning": "beş sayısı (5)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vakit",
+  "pos": "NOUN",
+  "arabic": "وقت",
+  "arabicSource": "corpus",
+  "meaning": "zaman, çağ, an",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ekmek",
+  "pos": "NOUN",
+  "arabic": "اكمك",
+  "arabicSource": "corpus",
+  "meaning": "hamurdan pişirilen temel yiyecek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "halk",
+  "pos": "NOUN",
+  "arabic": "خلق",
+  "arabicSource": "corpus",
+  "meaning": "topluluk, ahali, bir yerin sakinleri",
+  "origin": "ar",
+  "confidence": "medium",
+  "source": "model",
+  "note": "Derlemde 'halka' (حلقه: çember) sözcüğü de yanlışlıkla bu köke bağlanmıştır."
+ },
+ {
+  "lemma": "yol",
+  "pos": "NOUN",
+  "arabic": "يول",
+  "arabicSource": "corpus",
+  "meaning": "gidiş geliş yeri, geçit; yöntem",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kalk",
+  "pos": "VERB",
+  "arabic": "قالقمق",
+  "arabicSource": "corpus",
+  "meaning": "ayağa doğrulmak, yerinden ayrılmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iş",
+  "pos": "ADV",
+  "arabic": "ايشته",
+  "arabicSource": "corpus",
+  "meaning": "işte, bak, nitekim",
+  "origin": "tr",
+  "confidence": "medium",
+  "source": "model",
+  "note": "Derlemde 'işte' sözcüğü yanlışlıkla 'iş' köküne bağlanmıştır."
+ },
+ {
+  "lemma": "bit",
+  "pos": "VERB",
+  "arabic": "بيتمك",
+  "arabicSource": "corpus",
+  "meaning": "sona ermek, tükenmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde 'bitirmiş' (bitirmek) biçimi de bu köke bağlanmıştır."
+ },
+ {
+  "lemma": "temîn",
+  "pos": "NOUN",
+  "arabic": "تأمين",
+  "arabicSource": "corpus",
+  "meaning": "sağlama, elde etme, güvenceye alma",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "felsefe",
+  "pos": "NOUN",
+  "arabic": "فلسفه",
+  "arabicSource": "corpus",
+  "meaning": "varlık ve bilgi üzerine düşünce bilimi",
+  "origin": "ar",
+  "confidence": "medium",
+  "source": "model",
+  "note": "nes_tn_17 cümlesinde Arapça metindeki فلاسفه (filozoflar) 'felsefe' diye okunmuştur."
+ },
+ {
+  "lemma": "his",
+  "pos": "NOUN",
+  "arabic": "حس",
+  "arabicSource": "corpus",
+  "meaning": "duygu, sezgi",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kabil",
+  "pos": "ADJ",
+  "arabic": "قابل",
+  "arabicSource": "corpus",
+  "meaning": "mümkün, olası, elverişli",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çok",
+  "pos": "ADV",
+  "arabic": "چوق",
+  "arabicSource": "corpus",
+  "meaning": "fazla, pek, epeyce",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "damla",
+  "pos": "NOUN",
+  "arabic": "طامله",
+  "arabicSource": "corpus",
+  "meaning": "yuvarlak küçük sıvı tanesi",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nur",
+  "pos": "NOUN",
+  "arabic": "نور",
+  "arabicSource": "corpus",
+  "meaning": "ışık, parıltı, aydınlık",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "aşağı",
+  "pos": "ADJ",
+  "arabic": "اشاغى",
+  "arabicSource": "corpus",
+  "meaning": "alttaki, alt taraftaki; daha az",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kulübe",
+  "pos": "NOUN",
+  "arabic": "قولوبه",
+  "arabicSource": "corpus",
+  "meaning": "küçük, derme çatma barınak",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "teselli",
+  "pos": "NOUN",
+  "arabic": "تسلى",
+  "arabicSource": "corpus",
+  "meaning": "avunma, avuntu, gönül ferahlığı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lâkin",
+  "pos": "CCONJ",
+  "arabic": "لكن",
+  "arabicSource": "corpus",
+  "meaning": "ama, fakat, ancak",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "merkez",
+  "pos": "NOUN",
+  "arabic": "مركز",
+  "arabicSource": "corpus",
+  "meaning": "orta nokta, ana yönetim yeri",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "başka",
+  "pos": "ADP",
+  "arabic": "باشقه",
+  "arabicSource": "corpus",
+  "meaning": "dışında, hariç, özge",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "istikbal",
+  "pos": "NOUN",
+  "arabic": "استقبال",
+  "arabicSource": "corpus",
+  "meaning": "gelecek, gelecek zaman",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mevcudiyet",
+  "pos": "NOUN",
+  "arabic": "موجوديت",
+  "arabicSource": "corpus",
+  "meaning": "varlık, var olma durumu",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ziyade",
+  "pos": "ADV",
+  "arabic": "زياده",
+  "arabicSource": "corpus",
+  "meaning": "çok, fazla, daha çok",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "olun",
+  "pos": "VERB",
+  "arabic": "اولونمق",
+  "arabicSource": "corpus",
+  "meaning": "edilmek, yapılmak (edilgen yardımcı fiil)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ara",
+  "pos": "VERB",
+  "arabic": "آرامق",
+  "arabicSource": "corpus",
+  "meaning": "bulmaya çalışmak, araştırmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "devlet",
+  "pos": "PROPN",
+  "arabic": "دولت",
+  "arabicSource": "corpus",
+  "meaning": "Osmanlı Devleti ve İtilaf Devletleri adının parçası",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "usan",
+  "pos": "VERB",
+  "arabic": "اوصانمق",
+  "arabicSource": "corpus",
+  "meaning": "bıkmak, bezmek, sıkılmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "in",
+  "pos": "VERB",
+  "arabic": "اينمك",
+  "arabicSource": "corpus",
+  "meaning": "yukarıdan aşağıya doğru gelmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Ettirgen 'indirmek' biçimleri de derlemde bu köke bağlanmıştır."
+ },
