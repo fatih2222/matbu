@@ -6,7 +6,7 @@ import { dictionaryForm, phrasesAt } from '../engine/dictionary.js'
 import { quizExercise } from '../engine/exercises.js'
 import { runSession } from './session.js'
 import { hush, speakButton } from './speak.js'
-import { isKnown } from '../engine/srs.js'
+import { NEVER, isKnown } from '../engine/srs.js'
 
 export const arabicText = (s) => s.tokens.map((t) => (t.p ? { ',': '،', '?': '؟', ';': '؛', '...': '…' }[t.p] || t.p : t.a)).join(' ').replace(/ ([.!،؟؛:…»”)])/g, '$1')
 
@@ -33,7 +33,7 @@ export function returnMark() {
 /** State of the word in the repetition and the two things that can be done with it. */
 export function wordState(card, id) {
   const known = isKnown(card), b = (act, label) => `<button class="btn" data-do="${act}" data-id="${esc(id)}">${label}</button>`
-  return `<div class="word-state">${card ? `<p>${known ? `${icon('check')} Biliyorsun. Arada bir yine sorulur.` : `${icon('review')} Tekrar listende.`}</p>` : ''}<div class="row">${known ? b('again', 'Yeniden çalış') : b('know', 'Biliyorum')}${card ? b('drop', 'Tekrardan çıkar') : b('learn', 'Tekrara ekle')}</div></div>`
+  return `<div class="word-state">${card ? `<p>${known ? `${icon('check')} Biliyorsun. ${card.due >= NEVER ? 'Bir daha sorulmaz.' : 'Arada bir yine sorulur.'}` : `${icon('review')} Tekrar listende.`}</p>` : ''}<div class="row">${known ? b('again', 'Yeniden çalış') : b('know', 'Biliyorum')}${card ? b('drop', 'Tekrardan çıkar') : b('learn', 'Tekrara ekle')}</div></div>`
 }
 /** Handlers for wordState(). keep(f) runs f and draws the screen again; the focus stays on the buttons of the word. */
 export function wordActions(root, store, keep) {
