@@ -1,6 +1,7 @@
-// Runs the Antigravity workers one stage after another. Start it in the user's own terminal:
-//   node scripts/pipeline.mjs [first-stage]
-// A fixed list of stages with at most one fallback and one repair each; it never loops.
+// Runs the Antigravity workers, up to 10 at once, each as soon as the jobs it depends on are done.
+// Start or resume it in the user's own terminal: node scripts/pipeline.mjs
+// Finished jobs are kept in .agy/state.json and never repeated. A fixed job list: one fallback run per job, no loops.
+// When a quota runs out, a job moves to its other model or waits for the reset that agy reports.
 import { spawn, execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync, rmSync, readdirSync, statSync } from 'node:fs'
 import http from 'node:http'
@@ -11,28 +12,41 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 process.chdir(root)
 const OPUS = 'claude-opus-5-5-high', SONNET = 'claude-sonnet-5-5-high', NEON = 'gemini-4-neon-high', NEONX = 'gemini-4-neon-xhigh', HYDRO = 'gemini-4-hydrogen-high'
 const LIMIT = 10 // workers at once; each takes about 300 MB of memory
+const HYDROX = 'gemini-4-hydrogen-xhigh'
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1))
-// job: [task file, model, fallback model, file that must exist afterwards]. Jobs of one stage run at the same time.
-const stages = [
-  { id: '1', jobs: [
-    ...range(4, (i) => [`w-sentences-${i}`, NEONX, NEON, `data/sentences/${i}.json`]),
-    ...range(6, (i) => [`w-glossary-${i}`, NEON, HYDRO, `data/glossary/${i}.json`]),
-    ['w-pedagogy', NEON, HYDRO, 'docs/arastirma-ogretim.md'],
-    ['w-design', OPUS, NEONX, 'docs/tasarim.md'],
-  ] },
-  { id: '2', needs: ['docs/arastirma-yazim.md', 'docs/arastirma-kaynaklar.md'], jobs: [
-    ['2-plan', OPUS, NEONX, 'docs/PLAN.md'], ['2b-plan', NEONX, NEON, 'docs/PLAN-B.md'],
-    ...range(6, (i) => [`x-glossary-${i}`, NEONX, NEON, `data/glossary/${i}.json`]),
-    ...range(4, (i) => [`x-sentences-${i}`, NEON, NEONX, `data/sentences/${i}.json`]),
-  ] },
-  { id: '2.5', jobs: [['2c-merge', OPUS, NEONX, 'docs/PLAN.md']] },
-  { id: '3', jobs: [['3a-data', NEONX, SONNET, 'scripts/check.mjs'], ['3b-engine', NEONX, SONNET, 'tests'], ['3c-curriculum', OPUS, NEONX, 'docs/PLAN.md'], ['3d-shell', OPUS, NEONX, 'index.html']] },
-  { id: '4', jobs: [['4a-lessons', NEONX, SONNET, 'index.html'], ['4b-reader', SONNET, NEONX, 'index.html']] },
-  { id: '4.5', check: true, shots: true, jobs: [['4c-integrate', OPUS, NEONX, 'index.html']] },
-  { id: '5', jobs: [['5a-phone', NEONX, NEON, 'docs/inceleme-telefon.md'], ['5b-tablet', NEON, NEONX, 'docs/inceleme-tablet.md'], ['5c-content', SONNET, NEONX, 'docs/inceleme-icerik.md'], ['5d-code', NEONX, SONNET, 'docs/inceleme-kod.md'], ['5e-learner', NEONX, NEON, 'docs/inceleme-ogrenci.md']] },
-  { id: '6', check: true, shots: true, jobs: [['6-fix', OPUS, NEONX, 'index.html']] },
-  { id: '7', check: true, shots: true, jobs: [['7-final', NEONX, SONNET, 'docs/durum.md']] },
+const words = [...range(6, (i) => `glossary-${i}`), ...range(4, (i) => `sentences-${i}`)]
+const file = (w) => `data/${w.replace('-', '/')}.json`
+const job = (name, model, alt, must, deps = [], more = {}) => ({ name, model, alt, must, deps, ...more })
+const build = ['3a-data', '3b-engine', '3c-curriculum', '3d-shell']
+const reviews = ['5a-phone', '5b-tablet', '5c-content', '5d-code', '5e-learner']
+const jobs = [
+  job('1a-sources', NEON, SONNET, 'docs/arastirma-kaynaklar.md'),
+  job('1b-orthography', NEONX, OPUS, 'docs/arastirma-yazim.md'),
+  job('w-pedagogy', NEON, SONNET, 'docs/arastirma-ogretim.md'),
+  job('w-design', OPUS, NEONX, 'docs/tasarim.md', [], { old: true }),
+  // Many small word jobs: Gemini only, so the Claude quota is left for planning and building.
+  ...words.map((w) => job(`w-${w}`, w[0] === 's' ? NEONX : NEON, HYDRO, file(w), [], { old: true, json: true })),
+  ...words.map((w) => job(`x-${w}`, HYDROX, NEONX, file(w), [`w-${w}`], { json: true })),
+  job('2-plan', OPUS, NEONX, 'docs/PLAN.md', ['1a-sources', '1b-orthography', 'w-pedagogy', 'w-design']),
+  job('2b-plan', NEONX, SONNET, 'docs/PLAN-B.md', ['1a-sources', '1b-orthography', 'w-pedagogy', 'w-design']),
+  job('2c-merge', OPUS, NEONX, 'docs/PLAN.md', ['2-plan', '2b-plan']),
+  job('3a-data', NEONX, SONNET, 'scripts/check.mjs', ['2c-merge']),
+  job('3b-engine', NEONX, SONNET, 'tests', ['2c-merge']),
+  job('3c-curriculum', OPUS, NEONX, 'docs/PLAN.md', ['2c-merge']),
+  job('3d-shell', OPUS, NEONX, 'index.html', ['2c-merge']),
+  job('4a-lessons', NEONX, SONNET, 'index.html', build),
+  job('4b-reader', SONNET, NEONX, 'index.html', build),
+  job('4c-integrate', OPUS, NEONX, 'index.html', ['4a-lessons', '4b-reader', ...words.map((w) => `x-${w}`)], { check: true }),
+  job('5a-phone', NEONX, SONNET, 'docs/inceleme-telefon.md', ['4c-integrate']),
+  job('5b-tablet', NEON, SONNET, 'docs/inceleme-tablet.md', ['4c-integrate']),
+  job('5c-content', SONNET, NEONX, 'docs/inceleme-icerik.md', ['4c-integrate']),
+  job('5d-code', NEONX, SONNET, 'docs/inceleme-kod.md', ['4c-integrate']),
+  job('5e-learner', NEONX, SONNET, 'docs/inceleme-ogrenci.md', ['4c-integrate']),
+  job('6-fix', OPUS, NEONX, 'index.html', reviews, { check: true }),
+  job('7-final', NEONX, SONNET, 'docs/durum.md', ['6-fix'], { check: true }),
 ]
+const pool = (m) => (m.startsWith('gemini') ? 'gemini' : 'claude')
+const blocked = { gemini: 0, claude: 0 }
 let running = 0
 const waiting = []
 const slot = async (work) => {
@@ -57,8 +71,10 @@ function agy(name, model, task) {
       clearTimeout(timer)
       writeFileSync(`.agy/reports/${name}.${model}.log`, out)
       const done = code === 0 && existsSync(report)
-      say(`${name} ${model}: ${done ? 'done' : 'FAILED'} code=${code} ${Math.round((Date.now() - t0) / 60e3)} min`)
-      ok(done)
+      const reset = !done && /RESOURCE_EXHAUSTED|quota reached/i.test(out.slice(-3000)) && (out.slice(-3000).match(/Resets in (?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/) || [0, 0, 30, 0])
+      if (reset) blocked[pool(model)] = Math.max(blocked[pool(model)], Date.now() + ((+reset[1] || 0) * 3600 + (+reset[2] || 0) * 60 + (+reset[3] || 0) + 60) * 1000)
+      say(`${name} ${model}: ${done ? 'done' : reset ? `quota, back at ${new Date(blocked[pool(model)]).toTimeString().slice(0, 5)}` : 'FAILED'} code=${code} ${Math.round((Date.now() - t0) / 60e3)} min`)
+      ok(done ? 'done' : reset ? 'quota' : 'failed')
     })
   })
 }
@@ -101,40 +117,63 @@ const commit = (msg) => { // local only
   execFileSync('git', ['add', '-A']); const r = spawnSync('git', ['commit', '-qm', msg]); say(`commit: ${r.status === 0 ? msg : 'nothing new'}`)
 }
 
-// An older run of this script (its process id is the second argument) is replaced once its research is finished.
-let oldRun = Number(process.argv[3]) || 0
-const watchOld = oldRun && setInterval(() => {
-  if (!/commit: Stage 1: sources|commit: nothing new|STOPPED/.test(readFileSync('.agy/status.txt', 'utf8'))) return
-  clearInterval(watchOld)
-  spawnSync('taskkill', ['/PID', String(oldRun), '/T', '/F']); say(`old run ${oldRun} replaced`); oldRun = 0
-}, 2000)
-rmSync('.agy/DONE', { force: true })
-const from = process.argv[2] || '1'
-let result = 'ok'
-try {
-  for (const s of stages) {
-    if (Number(s.id) < Number(from)) continue
-    // Files another run is still writing: wait up to an hour.
-    for (let i = 0; i < 360 && (s.needs || []).some((f) => oldRun || !existsSync(f)); i++) await new Promise((r) => setTimeout(r, 10e3))
-    say(`== stage ${s.id}`)
-    const res = await Promise.all(s.jobs.map(([name, model, fallback, must]) => slot(async () =>
-      ((await agy(name, model, `.agy/tasks/${name}.md`)) && existsSync(must)) || ((await agy(name, fallback, `.agy/tasks/${name}.md`)) && existsSync(must)))))
-    if (s.check) {
-      let c = check()
-      if (!c.ok) {
-        say('check failed, one repair run')
-        writeFileSync('.agy/tasks/repair.md', `\`node scripts/check.mjs\` fails. Fix the cause (never weaken the check) until it passes. Output:\n\n${c.text}`)
-        await agy(`${s.id}-repair`, NEONX, '.agy/tasks/repair.md')
-        c = check()
-      }
-      say(`check: ${c.ok ? 'ok' : 'STILL FAILING'}`)
-      if (!c.ok) { commit(`Stage ${s.id} (checks failing)`); throw new Error(`stage ${s.id}: check fails\n${c.text.slice(-1500)}`) }
+const oldRun = Number(process.argv[2]) || 0 // an older run still finishing its workers; its jobs wait for it
+const alive = () => { try { process.kill(oldRun, 0); return true } catch { return false } }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+let state = {}
+try { state = JSON.parse(readFileSync('.agy/state.json', 'utf8')) } catch {}
+const finish = (name) => { state[name] = new Date().toISOString(); writeFileSync('.agy/state.json', JSON.stringify(state, null, 1)) }
+const valid = (j) => {
+  if (!existsSync(j.must)) return false
+  if (!j.json) return true
+  try {
+    const [, kind, n] = j.must.match(/data\/(\w+)\/(\d)/), want = JSON.parse(readFileSync(`data/work/${kind === 'glossary' ? 'lemmas' : kind}-${n}.json`, 'utf8')).length
+    const got = JSON.parse(readFileSync(j.must, 'utf8')).length
+    if (got !== want) say(`${j.name}: ${got} of ${want} entries`)
+    return got === want
+  } catch (e) { say(`${j.name}: ${e.message}`); return false }
+}
+async function run(j) {
+  if (j.old && oldRun) { while (alive()) await sleep(5e3); if (existsSync(`.agy/reports/${j.name}.md`) && valid(j)) return true }
+  let model = j.model, failures = 0
+  for (let waits = 0; failures < 2 && waits < 8;) {
+    const other = model === j.model ? j.alt : j.model
+    if (blocked[pool(model)] > Date.now()) {
+      if (blocked[pool(other)] <= Date.now()) model = other
+      else { waits++; await sleep(Math.min(blocked[pool(model)], blocked[pool(other)]) - Date.now()); continue }
     }
-    if (s.shots) await shots()
-    commit(`Stage ${s.id}: ${s.jobs.map((j) => j[0].slice(j[0].indexOf('-') + 1)).join(', ')}`)
-    if (res.includes(false)) throw new Error(`stage ${s.id}: a worker failed twice`)
+    const r = await slot(async () => blocked[pool(model)] > Date.now() ? 'quota' : agy(j.name, model, `.agy/tasks/${j.name}.md`))
+    if (r === 'done' && valid(j)) return true
+    if (r === 'quota') waits++
+    else { failures++; model = other }
   }
-} catch (e) { result = e.message; say(`STOPPED ${e.message}`) }
-writeFileSync('.agy/DONE', result)
+  return false
+}
+async function verify(j) {
+  let c = check()
+  if (!c.ok) {
+    say(`${j.name}: check failed, one repair run`)
+    writeFileSync('.agy/tasks/repair.md', `\`node scripts/check.mjs\` fails. Fix the cause (never weaken the check) until it passes. Output:\n\n${c.text}`)
+    await run({ name: 'repair', model: NEONX, alt: SONNET, must: 'index.html' })
+    c = check()
+  }
+  say(`check: ${c.ok ? 'ok' : 'STILL FAILING'}`)
+  if (c.ok) await shots()
+  return c.ok
+}
+rmSync('.agy/FINISHED', { force: true })
+say('== run started')
+const problems = []
+const promises = {}
+for (const j of jobs) promises[j.name] = (async () => { // dependencies always stand earlier in the list
+  if (state[j.name]) return true
+  if ((await Promise.all(j.deps.map((d) => promises[d]))).includes(false)) return false
+  const good = (await run(j)) && (!j.check || (await verify(j)))
+  if (good) finish(j.name); else { problems.push(j.name); say(`${j.name}: GAVE UP`) }
+  commit(`${j.name}${good ? '' : ' (incomplete)'}`)
+  return good
+})().catch((e) => { problems.push(`${j.name}: ${e.message}`); say(`${j.name}: ${e.message}`); return false })
+await Promise.all(Object.values(promises))
+writeFileSync('.agy/FINISHED', problems.length ? `problems: ${problems.join(', ')}` : 'ok')
 say('finished')
 process.exit(0)
