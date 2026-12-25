@@ -1,0 +1,14 @@
+# Osmanlıca (çalışma adı "Matbu") — proje notları
+
+Kullanıcının **matbu (basılı) Osmanlıca metin okumayı** sıfırdan öğreneceği PWA. Kullanıcı Arap harflerini hiç bilmiyor, Türkçe ana dili;
+telefonda ve Android tablette Chrome'dan kullanacak. Hedef 1900-1928 basılı düzyazısı; el yazısı (rika) kapsam dışı.
+
+- Sade Türkçe konuş; kullanıcı programlamada yeni. Arayüz Türkçe; kod, adlar, yorumlar, commit'ler İngilizce.
+- Yalnız yerel git. GitHub'a koyma, yayınlama ve silme kullanıcının açık onayıyla.
+- **Doğruluk her şeyden önce:** Osmanlıca yazım derlemden (`data/source`) ya da güvenilir kaynaktan gelir. Kaynaksız ya da yapay zekâ üretimi
+  anlam/örnek veride işaretlenir ve arayüzde belli edilir. Tahmin, kesin bilgi gibi gösterilmez.
+- Metin kaynağı UD_Ottoman_Turkish-BOUN, CC BY-SA 4.0: uygulamada kaynak gösterilir, türetilen veri aynı lisansla paylaşılır.
+- Yığın: bağımlılıksız HTML/CSS/ES modülleri, derleme adımı yok; veri `scripts/build-data.mjs` ile üretilir. API anahtarı ve ücretli servis yok.
+- Yeşil renk kullanılmaz (kullanıcının tercihi). Dokunma hedefi en az 44 px.
+- Kontrol: `node scripts/check.mjs` (söz dizimi, birim testleri, veri denetimi). Ayrıntı: `docs/PLAN.md`.
+- Model: işi Antigravity yapar (`scripts/pipeline.mjs`, kullanıcının kendi terminalinde; Bash'te `agy` çalışmaz). İşçi kuralları `AGENTS.md`.
