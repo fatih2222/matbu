@@ -11,4 +11,4 @@ telefonda ve Android tablette Chrome'dan kullanacak. Hedef 1900-1928 basılı d�
 - Yapı ve kabul ölçütleri: `docs/PLAN.md`. Yığın: bağımlılıksız HTML/CSS/ES modülleri, derleme adımı yok; veri `scripts/build-data.mjs` ile üretilir. API anahtarı ve ücretli servis yok.
 - Yeşil renk kullanılmaz (kullanıcının tercihi). Dokunma hedefi en az 44 px.
 - Kontrol: `node scripts/check.mjs` (söz dizimi, birim testleri, veri denetimi). Yerel açma: `node scripts/serve.mjs` (8766), örnek ilerleme `?demo=1`.
-- Model: işi Antigravity yapar (`scripts/pipeline.mjs`, kullanıcının kendi terminalinde; Bash'te `agy` çalışmaz). İşçi kuralları `AGENTS.md`.
+- Model: küçük işler doğrudan, iyi tarif edilmiş büyük işler Antigravity'ye (kullanıcının terminalinde; Bash'te `agy` çalışmaz; işçi kuralları `AGENTS.md`). `scripts/pipeline.mjs` yeniden çalıştırılmaz: sözlüğün üstüne yazar.
