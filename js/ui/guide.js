@@ -38,17 +38,20 @@ function practice(root, { data, store }) {
   return runSession(root, {
     data, title: 'Rakamlar', steps: numberSession(seeded(Date.now() & 0x7fffffff)), exit: '#/rehber/rakamlar', onAnswer: () => store.update((d) => countWork(d, Date.now())),
     onDone({ right, asked }) {
-      root.innerHTML = `${bar('Rakamlar', { h1: false, left: `<a class="icon" href="#/rehber/rakamlar" aria-label="Kapat">${icon('close')}</a>` })}<section class="stage"><h1>Çalışma bitti.</h1><p class="text">${asked} sorudan ${right} tanesini bildin.</p><div class="row"><button class="btn primary" data-do="more">Bir daha</button><a class="btn" href="#/rehber/rakamlar">Rakamlara dön</a></div></section>`
+      root.innerHTML = `${bar('Rakamlar', { h1: false, left: `<a class="icon" href="#/rehber/rakamlar" aria-label="Kapat">${icon('close')}</a>` })}<section class="stage"><div class="card score-card"><p class="pill accent">Tamamlandı</p><h1 style="margin-top:8px">Çalışma bitti.</h1><p class="text" style="margin-bottom:0">${asked} sorudan ${right} tanesini bildin.</p></div>
+        <div class="dock"><div class="row"><a class="btn" href="#/rehber/rakamlar">Rakamlara dön</a><button class="btn primary" data-do="more">Bir daha</button></div></div></section>`
       on(root, { more: () => dispatchEvent(new HashChangeEvent('hashchange')) }); scrollTo(0, 0)
     },
   })
 }
 
+const ICONS = { ekler: 'book', izafet: 'spark', arapca: 'grid', farsca: 'lessons', kelimeler: 'dictionary', rakamlar: 'hash', noktalama: 'reader', takvim: 'calendar' }
+
 export function guide(root, { data, store, id }) {
   if (id === PRACTICE) return practice(root, { data, store })
   const t = id && TOPICS.find((x) => x.id === id)
   if (!t) {
-    root.innerHTML = `${bar('Rehber', { left: back('#/sozluk') })}<p class="text">Okurken takıldığında dönüp bakacağın kısa sayfalar.</p><div class="drills">${TOPICS.map((x) => `<a class="card drill" href="#/rehber/${x.id}"><span><b>${esc(x.title)}</b><span class="meta">${esc(x.about)}</span></span>${icon('go')}</a>`).join('')}</div>`
+    root.innerHTML = `${bar('Rehber', { left: back('#/sozluk') })}<p class="meta" style="margin-bottom:14px">Okurken takıldığında dönüp bakacağın kısa sayfalar.</p><div class="drills">${TOPICS.map((x) => `<a class="card drill" href="#/rehber/${x.id}"><span class="ic-badge">${icon(ICONS[x.id] || 'book')}</span><span class="drill-body"><b>${esc(x.title)}</b><span class="meta">${esc(x.about)}</span></span><span class="chev">${icon('go')}</span></a>`).join('')}</div>`
     return
   }
   root.innerHTML = `${bar(t.title, { left: back('#/rehber') })}<section class="stage guide">${t.digits ? digits() : ''}${t.converter ? converter() : ''}${t.parts.map(part(data)).join('')}<p class="g-foot">${badge.ai}</p></section>`

@@ -32,7 +32,7 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit, r
   const queue = [...steps], again = new Set()
 
   const frame = (body, cls = '') => {
-    root.innerHTML = `${bar(title, { h1: false, left: `<a class="icon" href="${exit}" aria-label="Kapat">${icon('close')}</a>`, right: `<span class="meta">${at + 1} / ${total}</span>` })}
+    root.innerHTML = `${bar(title, { h1: false, left: `<a class="icon" href="${exit}" aria-label="Kapat">${icon('close')}</a>`, right: `<span class="meta num">${at + 1} / ${total}</span>` })}
       <div class="steps" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${at}" aria-valuetext="${total} adımdan ${at + 1}.">${queue.map((_, i) => `<i class="${i < at ? 'on' : i === at ? 'at' : ''}"></i>`).join('')}</div>
       <section class="stage ${cls}">${body}</section>`
     scrollTo(0, 0)
@@ -52,14 +52,16 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit, r
     })
     root.querySelectorAll('.spots button').forEach((b, i) => { b.disabled = true; if (i === e.answer) b.classList.add('right'); else if (i === given) b.classList.add('wrong') })
     root.querySelectorAll('.tiles button, .type, [data-do=unknown], [data-do=submit], [data-do=undo]').forEach((b) => { b.disabled = true })
-    root.querySelector('.stage').insertAdjacentHTML('beforeend', `<div class="feedback ${good ? '' : 'wrong'}" role="status"><div class="verdict"><h2>${good ? (grade === 'near' ? 'Neredeyse.' : 'Doğru.') : 'Bu değil.'}</h2>${e.line ? speakButton(lineLatin(e.line)) : e.word ? speakButton(data.word(e.word).latin) : ''}</div><p class="text">${explain(data, e, given, grade)}</p><button class="btn primary" data-do="next">Devam et</button></div>`)
+    root.querySelector('.dock')?.setAttribute('hidden', '')
+    root.querySelector('.stage').classList.add('answered')
+    root.insertAdjacentHTML('beforeend', `<div class="feedback ${good ? '' : 'wrong'}" role="status"><div class="verdict"><h2>${icon(good ? 'check' : 'cross')}${good ? (grade === 'near' ? 'Neredeyse.' : 'Doğru.') : 'Bu değil.'}</h2>${e.line ? speakButton(lineLatin(e.line)) : e.word ? speakButton(data.word(e.word).latin) : ''}</div><p class="text">${explain(data, e, given, grade)}</p><button class="btn primary" data-do="next">Devam et</button></div>`)
     const b = root.querySelector('[data-do=next]'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' })
   }
 
   function draw() {
     const e = queue[at]; answered = false
-    if (e.kind === 'card') return frame(`<h1>${esc(e.title)}</h1>${e.show ? `<div class="show">${ar(e.show)}</div>` : ''}<p class="text">${rich(e.body)}</p><button class="btn primary" data-do="next">Devam et</button>`)
-    if (e.kind === 'letter') return frame(`${letterCard(data.letter(e.letter))}<button class="btn primary" data-do="next">Devam et</button>`)
+    if (e.kind === 'card') return frame(`<h1>${esc(e.title)}</h1>${e.show ? `<div class="show">${ar(e.show)}</div>` : ''}<p class="text">${rich(e.body)}</p><div class="dock"><button class="btn primary" data-do="next">Devam et</button></div>`)
+    if (e.kind === 'letter') return frame(`${letterCard(data.letter(e.letter))}<div class="dock"><button class="btn primary" data-do="next">Devam et</button></div>`)
     const w = e.word && data.word(e.word)
     const thing = { sound: () => ar(e.shape, 'big'), glyph: () => `<span class="latin">${esc(data.letter(e.letter).name)}</span>`, read: () => ar(w.arabic), type: () => ar(w.arabic), spell: () => `<span class="latin">${esc(w.latin)}</span>`, build: () => `<span class="latin">${esc(w.latin)}</span>`, quiz: () => `<p class="ask">${rich(e.q)}</p>`,
       line: () => ar(lineArabic(e.line), 'print'), find: () => `<span class="latin">${esc(e.latin)}</span>`, gap: () => `${ar(lineArabic(e.line), 'print')}<p class="latin gapped">${e.line.tokens.map((t, i) => i === e.at ? '<span class="hole">…</span>' : esc(t.l)).join(' ')}</p>` }[e.kind]()
@@ -67,9 +69,10 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit, r
     const label = (o) => e.kind === 'sound' ? esc(data.letter(o).name) : arabicOptions ? ar(o) : rich(o)
     const answer = e.options ? `<div class="options ${['read', 'quiz', 'line'].includes(e.kind) || (e.kind === 'spell' && e.options.some((o) => letters(o).length > 5)) ? 'one' : ''}">${e.options.map((o, i) => `<button class="opt" data-do="pick" data-i="${i}">${label(o)}</button>`).join('')}</div>`
       : e.kind === 'find' ? `<div class="spots" lang="ota" dir="rtl">${e.line.tokens.map((t, i) => `<button data-do="spot" data-i="${i}">${esc(t.a)}</button>`).join(' ')}</div>`
-      : e.kind === 'type' || e.kind === 'gap' ? `<form><label class="sr" for="typed">Okunuşu</label><input id="typed" class="type" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Latin harfleriyle"><div class="row"><button type="button" class="btn quiet" data-do="unknown">Bilmiyorum</button><button class="btn primary" data-do="submit">Kontrol et</button></div></form>`
-      : `<div class="slot" aria-live="polite"></div><div class="tiles">${e.tiles.map((t) => `<button class="ar" data-do="tile" data-key="${t.key}" lang="ota" aria-label="${esc(data.letter(t.ch === 'ي' ? 'ى' : t.ch)?.name || t.ch)}">${esc(t.ch)}</button>`).join('')}</div><div class="row"><button class="btn" data-do="undo">Geri al</button><button class="btn primary" data-do="submit" disabled>Kontrol et</button></div>`
-    frame(`${QUESTION[e.kind] ? `<p class="ask">${QUESTION[e.kind]}</p>` : ''}<div class="thing">${thing}</div><div class="answer">${answer}</div>`, 'ex')
+      : e.kind === 'type' || e.kind === 'gap' ? `<form><label class="sr" for="typed">Okunuşu</label><input id="typed" class="type" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Latin harfleriyle"><div class="dock"><div class="row"><button type="button" class="btn quiet" data-do="unknown">Bilmiyorum</button><button class="btn primary" data-do="submit">Kontrol et</button></div></div></form>`
+      : `<div class="slot" aria-live="polite"></div><div class="tiles">${e.tiles.map((t) => `<button class="ar" data-do="tile" data-key="${t.key}" lang="ota" aria-label="${esc(data.letter(t.ch === 'ي' ? 'ى' : t.ch)?.name || t.ch)}">${esc(t.ch)}</button>`).join('')}</div><div class="dock"><div class="row"><button class="btn" data-do="undo">Geri al</button><button class="btn primary" data-do="submit" disabled>Kontrol et</button></div></div>`
+    const printCls = e.kind === 'line' || e.kind === 'gap' ? ' print-strip' : ''
+    frame(`${QUESTION[e.kind] ? `<p class="ask">${QUESTION[e.kind]}</p>` : ''}<div class="thing${printCls}">${thing}</div><div class="answer">${answer}</div>`, 'ex')
     placed = []
     const input = root.querySelector('.type')
     if (input) { input.form.onsubmit = (ev) => { ev.preventDefault(); if (input.value.trim()) finish(e, input.value) }; if (matchMedia('(hover: hover)').matches) input.focus() }

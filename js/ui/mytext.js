@@ -13,13 +13,14 @@ export function mytext(root, { data, store }) {
   texts ??= loadTexts(storage())
   let open = null, asking = null, note = '', result = current === null ? null : analyse(data, current)
 
-  const saved = () => texts.length ? `<div class="section"><span class="eyebrow">Son metinlerin</span><span class="meta">${texts.length}</span></div><ul class="mytexts">${texts.map((t, i) => `<li><button class="mytext-open" data-do="again" data-i="${i}">${ar(t.text.slice(0, 120))}<span class="meta">${new Date(t.at).toLocaleDateString('tr', { day: 'numeric', month: 'long' })}</span></button><button class="mytext-delete" data-do="ask" data-i="${i}" aria-label="Metni sil">${icon('close')}</button>
-      ${asking === i ? '<div class="mytext-ask" role="alert"><p>Bu metin silinsin mi?</p><div class="row"><button class="btn" data-do="remove">Sil</button><button class="btn quiet" data-do="keep">Vazgeç</button></div></div>' : ''}</li>`).join('')}</ul>` : ''
+  const saved = () => texts.length ? `<div class="section"><span class="eyebrow">Son metinlerin</span><span class="pill">${texts.length}</span></div><ul class="mytexts">${texts.map((t, i) => `<li><button class="mytext-open" data-do="again" data-i="${i}">${ar(t.text.slice(0, 120))}<span class="meta">${new Date(t.at).toLocaleDateString('tr', { day: 'numeric', month: 'long' })}</span></button><button class="mytext-delete" data-do="ask" data-i="${i}" aria-label="Metni sil">${icon('trash')}</button>
+      ${asking === i ? '<div class="mytext-ask" role="alert"><p class="meta" style="color:var(--ink)">Bu metin silinsin mi?</p><div class="row"><button class="btn danger" data-do="remove">Sil</button><button class="btn quiet" data-do="keep">Vazgeç</button></div></div>' : ''}</li>`).join('')}</ul>` : ''
   const write = () => {
+    document.body.classList.remove('focus')
     root.innerHTML = `${bar('Kendi metnin', { left: `<a class="icon" href="#/oku" aria-label="Geri">${icon('back')}</a>` })}<section class="stage">
-      <p class="text">Arap harfli bir metni yapıştır. Uygulama tanıdığı kelimeleri gösterir, ötekilerin harflerini açar.</p>
+      <p class="text" style="margin-top:0">Arap harfli bir metni yapıştır. Uygulama tanıdığı kelimeleri gösterir, ötekilerin harflerini açar.</p>
       <label class="sr" for="mine">Arap harfli metin</label><textarea id="mine" class="mytext-input" lang="ota" dir="rtl" maxlength="${MAX_TEXT}" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="متن">${esc(draft)}</textarea>
-      <p class="meta" role="status">${note || `Metin cihazından çıkmaz. En çok ${MAX_TEXT.toLocaleString('tr')} harf.`}</p>
+      <p class="meta mytext-hint" role="status">${note || `Metin cihazından çıkmaz. En çok ${MAX_TEXT.toLocaleString('tr')} harf.`}</p>
       <div class="row"><button class="btn" data-do="sample">Örnek cümle koy</button><button class="btn primary mytext-go" data-do="read">Oku</button></div>${saved()}</section>`
     root.querySelector('textarea').oninput = (e) => { draft = e.target.value }
   }
@@ -37,7 +38,7 @@ export function mytext(root, { data, store }) {
   }
   const wordRow = (w, how) => {
     const added = !!store.get().cards[`k:${w.id}`]
-    return `<div class="mytext-entry"><p><b class="latin">${esc(w.latin)}</b> ${how === 'corpus' ? '<span class="badge">Derlemden</span>' : badgeGuess}</p>${w.meaning ? `<p>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</p>` : ''}
+    return `<div class="mytext-entry"><p><b class="latin">${esc(w.latin)}</b> ${how === 'corpus' ? '<span class="badge">Derlemden</span>' : badgeGuess}</p>${w.meaning ? `<p style="margin-top:4px">${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</p>` : ''}
       <div class="row"><a class="btn" href="#/sozluk/${encodeURIComponent(w.id)}">Sözlükte aç</a><button class="btn" data-do="learn" data-id="${esc(w.id)}" ${added ? 'disabled' : ''}>${added ? 'Tekrar listende' : 'Tekrara ekle'}</button></div></div>`
   }
   const badgeGuess = '<span class="badge unsure">Tahmin</span>'
@@ -45,18 +46,19 @@ export function mytext(root, { data, store }) {
     if (open === null) return ''
     const x = result.items[open]
     const inside = x.type === 'number' ? `<p class="text">Sayı: <b>${esc(x.value)}</b></p>`
-      : x.how === 'corpus' ? `${x.words.length > 1 ? '<p class="meta">Bu yazım birkaç türlü okunur; cümleye uyanı seç.</p>' : ''}${x.words.slice(0, 4).map((w) => wordRow(w, 'corpus')).join('')}`
-      : x.how === 'near' ? `<p class="meta">Tam bu yazım derlemde yok. Çok benzeyen bir yazım: ${ar(x.words[0].arabic)}</p>${x.words.slice(0, 3).map((w) => wordRow(w, 'near')).join('')}`
-      : x.how === 'guess' ? `${x.guesses.map((g) => `<p><b class="latin">${esc(g.latin)}</b> ${badgeGuess}</p>`).join('')}<p class="meta">Bilinen bir kelimeye ek getirerek bulundu, yanlış olabilir. Kelimenin kökü:</p>${[...new Map(x.guesses.map((g) => [g.stem.id, g.stem])).values()].map((w) => wordRow(w, 'corpus')).join('')}`
-      : `<p class="meta">Bu kelime derlemde yok. Harflerinden okumayı dene; kısa ünlüler çoğu zaman yazılmaz.</p><dl class="mytext-letters">${spellOut(data, x.text).map((l) => `<div><dt>${ar(l.ch)}</dt><dd>${esc(l.name)}<span class="meta">${esc(l.sound)}</span></dd></div>`).join('')}</dl>`
-    return `<div class="word open mytext-card" role="dialog" aria-label="Kelime"><div class="head"><p class="eyebrow">Kelime</p>${ar(x.text)}</div>${inside}<div class="row"><button class="btn quiet" data-do="shut">Kapat</button></div></div>`
+      : x.how === 'corpus' ? `${x.words.length > 1 ? '<p class="meta" style="margin-top:8px">Bu yazım birkaç türlü okunur; cümleye uyanı seç.</p>' : ''}${x.words.slice(0, 4).map((w) => wordRow(w, 'corpus')).join('')}`
+      : x.how === 'near' ? `<p class="meta" style="margin-top:8px">Tam bu yazım derlemde yok. Çok benzeyen bir yazım: ${ar(x.words[0].arabic)}</p>${x.words.slice(0, 3).map((w) => wordRow(w, 'near')).join('')}`
+      : x.how === 'guess' ? `${x.guesses.map((g) => `<p style="margin-top:8px"><b class="latin">${esc(g.latin)}</b> ${badgeGuess}</p>`).join('')}<p class="meta" style="margin-top:4px">Bilinen bir kelimeye ek getirerek bulundu, yanlış olabilir. Kelimenin kökü:</p>${[...new Map(x.guesses.map((g) => [g.stem.id, g.stem])).values()].map((w) => wordRow(w, 'corpus')).join('')}`
+      : `<p class="meta" style="margin-top:8px">Bu kelime derlemde yok. Harflerinden okumayı dene; kısa ünlüler çoğu zaman yazılmaz.</p><dl class="mytext-letters">${spellOut(data, x.text).map((l) => `<div><dt>${ar(l.ch)}</dt><dd>${esc(l.name)}<span class="meta">${esc(l.sound)}</span></dd></div>`).join('')}</dl>`
+    return `<div class="sheet-backdrop" data-do="shut" aria-hidden="true"></div><div class="word open mytext-card" role="dialog" aria-label="Kelime"><div class="sheet-handle" aria-hidden="true"></div><div class="head"><p class="eyebrow">Kelime</p>${ar(x.text)}</div>${inside}<div class="row"><button class="btn quiet" data-do="shut">Kapat</button></div></div>`
   }
   const show = () => {
+    document.body.classList.add('focus')
     const { words, known, guessed } = result, rest = words - known - guessed
     root.innerHTML = `${bar('Kendi metnin', { h1: false, left: `<button class="icon" data-do="edit" aria-label="Metne dön">${icon('back')}</button>` })}<section class="stage">
-      <p class="line mytext-line" lang="ota" dir="rtl">${body()}</p>
-      <div class="mytext-sum"><p><b>${words} kelimeden ${known} tanesi tanındı.</b></p><p class="meta">${[guessed ? `${guessed} kelime <span class="guessed">tahmin edildi</span>` : '', rest ? `${rest} kelime <span class="unknown">bilinmiyor</span>` : ''].filter(Boolean).join(', ') || 'Bilinmeyen kelime yok'}. Okunuşu görmek için kelimeye dokun.</p></div>
-      <div class="row"><button class="btn" data-do="edit">Metni değiştir</button><button class="btn quiet" data-do="fresh">Yeni metin</button></div></section>${card()}`
+      <article class="reader-page"><p class="line mytext-line" lang="ota" dir="rtl">${body()}</p></article>
+      <div class="card mytext-sum"><p><b>${words} kelimeden ${known} tanesi tanındı.</b></p><p class="meta">${[guessed ? `${guessed} kelime <span class="guessed">tahmin edildi</span>` : '', rest ? `${rest} kelime <span class="unknown">bilinmiyor</span>` : ''].filter(Boolean).join(', ') || 'Bilinmeyen kelime yok'}. Okunuşu görmek için kelimeye dokun.</p></div>
+      <div class="dock"><div class="row"><button class="btn quiet" data-do="fresh">Yeni metin</button><button class="btn primary" data-do="edit">Metni değiştir</button></div></div></section>${card()}`
   }
   const paint = () => { document.body.classList.toggle('sheet', open !== null); if (result) show(); else write() }
   const keep = (f) => { const y = scrollY; f(); paint(); scrollTo(0, y) }
@@ -83,5 +85,5 @@ export function mytext(root, { data, store }) {
   const esckey = (e) => { if (e.key === 'Escape' && open !== null) shut() }
   document.addEventListener('keydown', esckey)
   paint()
-  return () => { document.removeEventListener('keydown', esckey); document.body.classList.remove('sheet') }
+  return () => { document.removeEventListener('keydown', esckey); document.body.classList.remove('sheet', 'focus') }
 }

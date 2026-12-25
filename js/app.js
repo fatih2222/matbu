@@ -30,12 +30,12 @@ function render() {
   const { screen, id } = parseRoute(location.hash)
   cleanup?.(); cleanup = null; root.onclick = null
   document.body.className = `${['lesson', 'sentence', 'passage'].includes(screen) ? 'focus' : ''} ${['sentence', 'passage'].includes(screen) ? 'reading' : ''}`
-  tabs.innerHTML = `<span class="brand">Matbu</span>${TABS.map(([href, i, label, on]) => `<a href="${href}" ${on.includes(screen) ? 'aria-current="page"' : ''}>${icon(i)}${label}</a>`).join('')}`
+  tabs.innerHTML = TABS.map(([href, i, label, on]) => `<a href="${href}" ${on.includes(screen) ? 'aria-current="page"' : ''}><span class="tab-i">${icon(i)}</span><span>${label}</span></a>`).join('')
   try { cleanup = SCREENS[screen](root, { data, store, id, applySettings }) || null } catch (e) { console.error(e); fail('Bu ekran açılamadı.') }
   scrollTo(0, 0); if (document.activeElement === document.body) root.focus({ preventScroll: true })
 }
 function fail(title) {
-  root.innerHTML = `<div class="error"><h2>${esc(title)}</h2><p>Sayfayı yenilemeyi dene. Çalışman cihazında kayıtlı, kaybolmadı.</p><button class="btn">Yeniden dene</button></div>`
+  root.innerHTML = `<div class="error"><h2>${esc(title)}</h2><p>Sayfayı yenilemeyi dene. Çalışman cihazında kayıtlı, kaybolmadı.</p><button class="btn primary">Yeniden dene</button></div>`
   root.querySelector('button').onclick = () => location.reload()
 }
 try {

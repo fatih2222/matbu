@@ -16,8 +16,8 @@ export function trace(root, props) {
   const { data, store, id } = props
   if (id) return practise(root, props)
   const [met, rest] = order(data, store.get())
-  const part = (title, list) => list.length ? `<div class="section"><span class="eyebrow">${title}</span><span class="meta">${list.length}</span></div><div class="trace-letters">${list.map((l) => `<a class="ar" lang="ota" href="#/ciz/${encodeURIComponent(l.ch)}" aria-label="${esc(l.name)}">${l.ch}</a>`).join('')}</div>` : ''
-  root.innerHTML = `${bar('Harf çizme', { left: back('#/calis') })}<p class="text">Bir harf seç, parmağınla üstünden geç. Elin de öğrenince harf daha kolay akılda kalır.</p>${part('Öğrendiğin harfler', met)}${part(met.length ? 'Sıradaki harfler' : 'Harfler', rest)}`
+  const part = (title, list, isMet) => list.length ? `<div class="section"><span class="eyebrow">${title}</span><span class="pill">${list.length}</span></div><div class="trace-letters">${list.map((l) => `<a class="ar ${isMet ? 'met' : ''}" lang="ota" href="#/ciz/${encodeURIComponent(l.ch)}" aria-label="${esc(l.name)}">${l.ch}</a>`).join('')}</div>` : ''
+  root.innerHTML = `${bar('Harf çizme', { left: back('#/calis') })}<p class="meta" style="margin-bottom:4px">Bir harf seç, parmağınla üstünden geç. Elin de öğrenince harf daha kolay akılda kalır.</p>${part('Öğrendiğin harfler', met, true)}${part(met.length ? 'Sıradaki harfler' : 'Harfler', rest, false)}`
 }
 
 /** A short lesson word with this letter; a word the learner has met is preferred. */
@@ -29,18 +29,18 @@ function wordFor(data, state, ch) {
 
 function practise(root, { data, store, id }) {
   const letter = data.letter(id)
-  if (!letter) { root.innerHTML = `${bar('Harf bulunamadı', { left: back('#/ciz') })}<div class="empty"><p>Bu adreste bir harf yok.</p></div><p style="text-align:center"><a class="btn primary" href="#/ciz">Harflere dön</a></p>`; return }
+  if (!letter) { root.innerHTML = `${bar('Harf bulunamadı', { left: back('#/ciz') })}<div class="empty"><div class="empty-icon">${icon('pen')}</div><h2>Harf bulunamadı</h2><p>Bu adreste bir harf yok.</p><a class="btn primary" style="margin-top:12px" href="#/ciz">Harflere dön</a></div>`; return }
+  document.body.classList.add('focus')
   const all = order(data, store.get()).flat(), following = all[(all.indexOf(letter) + 1) % all.length], word = wordFor(data, store.get(), id)
   const s = shapes(letter), steps = [['Yalnız', s.alone], ...(s.first ? [['Başta', s.first], ['Ortada', s.middle]] : []), ['Sonda', s.last], ...(word ? [['Kelime', word.arabic]] : [])]
   const done = new Set()
   let at = 0, hidden = false, strokes = [], active = null, verdict = null, model = null, ready = false, alive = true
 
-  root.innerHTML = `${bar(letter.name, { left: back('#/ciz') })}<section class="stage trace">
+  root.innerHTML = `${bar(letter.name, { left: back('#/ciz'), right: '<button class="btn quiet" data-do="hide" aria-pressed="false">Ezbere çiz</button>' })}<section class="stage trace">
     <div class="trace-steps" role="group" aria-label="Harfin biçimi">${steps.map(([name], i) => `<button data-do="step" data-i="${i}">${name}</button>`).join('')}</div>
     <div class="trace-pad"><canvas></canvas></div>
     <p class="trace-say" role="status"></p>
-    <div class="row"><button class="btn" data-do="clear">Temizle</button><button class="btn primary" data-do="check">Kontrol et</button></div>
-    <div class="row"><button class="btn quiet" data-do="hide" aria-pressed="false">Ezbere çiz</button></div></section>`
+    <div class="dock"><div class="row"><button class="btn" data-do="clear">Temizle</button><button class="btn primary" data-do="check">Kontrol et</button></div></div></section>`
   const canvas = root.querySelector('canvas'), ctx = canvas.getContext('2d'), say = root.querySelector('.trace-say')
   const text = () => steps[at][1], isWord = () => steps[at][0] === 'Kelime'
   const last = () => at === steps.length - 1
@@ -132,5 +132,5 @@ function practise(root, { data, store, id }) {
   show()
   const start = () => { if (alive) { ready = true; makeModel(); draw() } }
   document.fonts.load(`200px ${FAMILY}`, id).then(start, start)
-  return () => { alive = false; size.disconnect(); theme.disconnect(); dark.removeEventListener('change', draw) }
+  return () => { alive = false; document.body.classList.remove('focus'); size.disconnect(); theme.disconnect(); dark.removeEventListener('change', draw) }
 }
