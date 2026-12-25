@@ -1,0 +1,8 @@
+# Package 2: repetition and exercises (findings 4, 5, 10)
+Read `docs/gorev/duzelt-ortak.md` first.
+Files: `js/engine/progress.js`, `js/engine/course.js`, `js/engine/exercises.js`, `js/engine/lines.js`, `js/engine/srs.js`, tests: `tests/course.test.mjs`, `tests/lines.test.mjs`.
+- 4: "Biliyorum" takes a word out of the queue for good (a finite far-away number for `due`; `parseState` drops non-finite numbers) and it counts as known. A finished lesson adds only words worth repeating (`w.old`, izafet phrases, words answered wrong if known here). Passing a unit test does not pile up cards due at once. Cards that exist already in saved progress: everyday words without `w.old` that came only from a finished lesson and were never answered wrong need not be asked again; do this without deleting data, or leave them and say so.
+- 5: right answers in "Zorlandıkların" bring a word out of the list after a sensible number of right answers; shuffle; no jump in the repetition interval by practising the same word many times a day.
+- 10: distractors look alike in print (use `lookDistance`, length, shared beginning and ending); never two right answers; never an option that is only another spelling of the same reading. Postpositions into `NO_START`. Remove `find` completely from the engine and its session composition (package 4 removes it from the screen).
+- The unit texts in `course.js`: "Ekler ve tamlamalar" now has five lessons (`metne-gecis` is removed by package 1): adapt the list and the "about" text so that both states of the data work.
+- `data.words` may have no `meaning`: every pool must cope.

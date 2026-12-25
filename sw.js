@@ -1,6 +1,6 @@
 // Offline first: one version's files are always used together. A new version is fetched in the background and starts the next time the app is opened.
 // CACHE ends with a stamp of all files; `node scripts/check.mjs --stamp` renews it, otherwise the update would never reach the phone.
-const CACHE = 'matbu-e01943e230'
+const CACHE = 'matbu-bee96dec50'
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/guide.css', 'css/mytext.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'fonts/Amiri-Regular.ttf', 'fonts/ScheherazadeNew-Regular.ttf', 'fonts/Literata.ttf', 'js/app.js', 'js/ui/dom.js', 'js/ui/session.js', 'js/ui/learn.js', 'js/ui/read.js', 'js/ui/settings.js', 'js/ui/practice.js', 'js/ui/dictionary.js', 'js/ui/progress.js', 'js/ui/guide.js', 'js/ui/mytext.js', 'js/ui/speak.js',
   'js/engine/course.js', 'js/engine/dictionary.js', 'js/engine/lines.js', 'js/engine/guide.js', 'js/engine/mytext.js', 'js/engine/data.js', 'js/engine/demo.js', 'js/engine/exercises.js', 'js/engine/progress.js', 'js/engine/router.js', 'js/engine/srs.js', 'js/engine/store.js', 'js/engine/text.js',
   'data/app/lessons.json', 'data/app/words.json', 'data/app/sentences.json', 'data/app/passages.json', 'data/app/report.json']

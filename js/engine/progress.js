@@ -28,6 +28,8 @@ export function finishLesson(draft, data, id, now) {
   for (const x of l.words) draft.cards[`k:${x}`] ||= { ...newCard(now), due: now + 10 * 60e3 }
 }
 export const markKnown = (draft, wordId, now) => { draft.cards[`k:${wordId}`] = { box: 3, due: now + 7 * 86400e3, seen: 1, wrong: 0, last: now } }
+/** Takes a word out of the repetition. */
+export const removeWord = (draft, wordId) => { delete draft.cards[`k:${wordId}`] }
 export const addWord = (draft, wordId, now) => { draft.cards[`k:${wordId}`] ||= newCard(now) }
 
 const tokenWeight = (data, state, t) => {
