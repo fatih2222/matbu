@@ -140,6 +140,7 @@ body.focus main { padding-bottom: 32px; }
 .line button, .under button { font: inherit; border-radius: 3px; display: inline; line-height: inherit; }
 .line button:active, .under button:active { background: var(--surface-sunk); }
 .line [aria-pressed="true"], .under [aria-pressed="true"] { background: var(--mark); }
+.line .bad, .under .bad { text-decoration: underline dotted var(--gilt) 2px; text-underline-offset: .35em; }
 .under { display: flex; flex-wrap: wrap; direction: rtl; gap: 12px 14px; margin-bottom: 16px; }
 .under div { text-align: center; }
 .under button { display: block; font-family: var(--read); font-size: calc(var(--ar-read) * .9); line-height: 1.8; margin: 0 auto; }

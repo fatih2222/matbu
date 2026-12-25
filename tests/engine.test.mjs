@@ -98,3 +98,7 @@ test('letter shapes stay joined and routes are parsed', () => {
   assert.deepEqual(parseRoute('#/ders/kef'), { screen: 'lesson', id: 'kef' }); assert.deepEqual(parseRoute('#/oku/nes_tn_1'), { screen: 'sentence', id: 'nes_tn_1' })
   assert.deepEqual(parseRoute('#/yok'), { screen: 'home', id: null }); assert.deepEqual(parseRoute(''), { screen: 'home', id: null })
 })
+test('every sentence has a reading and help, every lesson word a meaning', () => {
+  for (const s of data.sentences) { assert.ok(s.latin.length > 5, s.id); assert.ok(s.modern || s.same, s.id) }
+  for (const l of data.lessons) for (const id of l.words) assert.ok(data.word(id).meaning, id)
+})

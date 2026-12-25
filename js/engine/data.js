@@ -5,6 +5,7 @@ export async function loadData(read = async (name) => { const r = await fetch(`d
   const L = by(letters, 'ch'), D = by(lessons, 'id'), W = by(words, 'id'), S = by(sentences, 'id')
   // Every reading of a spelling: او is both "o" and "ev"-like forms, so such pairs must never be offered as a wrong answer.
   const readings = new Map()
+  for (const s of sentences) s.latin = s.tokens.map((t) => t.p || t.l).join(' ').replace(/ ([.,!?;:…”)])/g, '$1')
   for (const w of words) readings.set(w.arabic, new Set([...(readings.get(w.arabic) || []), w.latin]))
   return { letters, lessons, words, sentences, report, letter: (c) => L.get(c), lesson: (id) => D.get(id), word: (id) => W.get(id), sentence: (id) => S.get(id), readings: (a) => readings.get(a) || new Set() }
 }

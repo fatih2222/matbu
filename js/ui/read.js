@@ -7,6 +7,8 @@ const FEATS = { 'Case=Acc': 'belirtme (-i)', 'Case=Dat': 'yönelme (-e)', 'Case=
   'Tense=Past': 'geçmiş zaman', 'Tense=Fut': 'gelecek zaman', 'Tense=Pres': 'geniş ya da şimdiki zaman', 'Polarity=Neg': 'olumsuz', 'VerbForm=Conv': 'zarf-fiil', 'VerbForm=Part': 'sıfat-fiil', 'VerbForm=Vnoun': 'isim-fiil', 'Mood=Imp': 'emir', 'Mood=Cnd': 'şart', 'Voice=Pass': 'edilgen', 'Voice=Cau': 'ettirgen' }
 const POS = { NOUN: 'isim', VERB: 'fiil', ADJ: 'sıfat', ADV: 'zarf', PRON: 'zamir', DET: 'belirteç', ADP: 'edat', CCONJ: 'bağlaç', SCONJ: 'bağlaç', PROPN: 'özel ad', NUM: 'sayı', INTJ: 'ünlem', AUX: 'yardımcı fiil', PART: 'edat', X: '' }
 const arabicText = (s) => s.tokens.map((t) => (t.p ? { ',': '،', '?': '؟', ';': '؛', '...': '…' }[t.p] || t.p : t.a)).join(' ').replace(/ ([.!،؟؛:…»”)])/g, '$1')
+/** The corpus stores verb stems; learners know verbs with -mek/-mak. */
+const dictionary = (w) => w.pos !== 'VERB' ? w.lemma : w.lemma + (/[aıouâû][^aıoueiöüâîû]*$/.test(w.lemma) ? 'mak' : 'mek')
 let shown = 60, mode = null
 
 export function list(root, { data, store }) {
@@ -28,7 +30,7 @@ export function sentence(root, { data, store, id }) {
   let open = null, modern = false
   mode ??= store.get().settings.hideLatin ? 0 : 1
   const MODES = ['kapalı', 'cümle', 'kelime altı']
-  const word = (t, i) => `<button data-do="word" data-i="${i}" aria-pressed="${open === i}" lang="ota">${esc(t.a)}</button>`
+  const word = (t, i) => `<button data-do="word" data-i="${i}" aria-pressed="${open === i}" ${t.bad ? 'class="bad"' : ''} lang="ota">${esc(t.a)}</button>`
 
   function wordCard() {
     if (open === null) return `<div class="word"><p class="eyebrow">Kelime</p><p class="text">Bir kelimeye dokun; okunuşu ve anlamı burada çıkar.</p></div>`
@@ -36,7 +38,7 @@ export function sentence(root, { data, store, id }) {
     const feats = (t.f || '').split('|').map((f) => FEATS[f]).filter(Boolean), kind = w ? [POS[w.pos], ...feats].filter(Boolean).join(' · ') : ''
     return `<div class="word open" role="dialog" aria-label="Kelime"><div class="head"><span class="latin">${esc(t.l)}</span>${ar(t.a)}</div>
       ${t.bad ? `<p class="meta">${badge.unsure} Bu kelimenin yazımı ile okunuşu kaynakta tutmuyor; dizgi hatası olabilir.</p>` : ''}
-      <dl>${w?.meaning ? `<dt>Anlamı</dt><dd>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</dd>` : ''}${w && w.lemma !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(w.lemma)}</dd>` : ''}${kind ? `<dt>Dil bilgisi</dt><dd>${esc(kind)}</dd>` : ''}</dl>
+      <dl>${w?.meaning ? `<dt>Anlamı</dt><dd>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</dd>` : ''}${w && w.pos !== 'PHRASE' && dictionary(w) !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(dictionary(w))}</dd>` : ''}${kind ? `<dt>Dil bilgisi</dt><dd>${esc(kind)}</dd>` : ''}</dl>
       <div class="row">${w ? `<button class="btn" data-do="know" aria-pressed="${!!known}">Biliyorum</button><button class="btn" data-do="learn" ${store.get().cards[`k:${w.id}`] ? 'disabled' : ''}>${store.get().cards[`k:${w.id}`] ? 'Tekrar listende' : 'Tekrara ekle'}</button>` : ''}<button class="btn quiet close" data-do="shut">Kapat</button></div></div>`
   }
   function draw() {
@@ -44,9 +46,10 @@ export function sentence(root, { data, store, id }) {
     const punct = (p) => `<span>${esc({ ',': '،', '?': '؟', ';': '؛', '...': '…' }[p] || p)}</span>`
     const text = mode === 2 ? `<div class="under">${s.tokens.map((t, i) => t.p ? '' : `<div>${word(t, i)}<span>${esc(t.l)}</span></div>`).join('')}</div>`
       : `<p class="line" lang="ota" dir="rtl">${s.tokens.map((t, i) => t.p ? `${/^[.!?,;:…”»)]/.test(t.p) ? '' : ' '}${punct(t.p)}` : ` ${word(t, i)}`).join('')}</p>`
-    root.innerHTML = `${bar(at >= 0 ? `Cümle ${at + 1} / ${order.length}` : 'Cümle', { h1: false, left: `<a class="icon" href="#/oku" aria-label="Geri">${icon('back')}</a>`, right: `<button class="btn quiet" data-do="mode">Okunuş: ${MODES[mode]}</button>` })}
+    root.innerHTML = `${bar(at >= 0 ? `${at + 1} / ${order.length}` : 'Cümle', { h1: false, left: `<a class="icon" href="#/oku" aria-label="Geri">${icon('back')}</a>`, right: `<button class="btn quiet" data-do="mode">Okunuş: ${MODES[mode]}</button>` })}
       <div class="reader"><div>${text}${mode === 1 ? `<p class="reading latin">${esc(s.latin)}</p>` : ''}
-        ${s.modern ? (modern ? `<div class="reading"><p class="eyebrow">Bugünkü Türkçesi</p><p>${esc(s.modern)}</p><p class="meta">${s.sure === 'low' ? badge.unsure : badge.ai}${s.note ? ` ${esc(s.note)}` : ''}</p></div>` : '<p><button class="btn quiet" data-do="modern">Bugünkü Türkçesini göster</button></p>') : ''}
+        ${s.same ? '<p class="reading meta">Bugünkü Türkçesi de aynı.</p>' : ''}${s.modern ? (modern ? `<div class="reading"><p class="eyebrow">Bugünkü Türkçesi</p><p>${esc(s.modern)}</p><p class="meta">${s.sure === 'low' ? badge.unsure : badge.ai}</p></div>` : '<p><button class="btn quiet" data-do="modern">Bugünkü Türkçesini göster</button></p>') : ''}
+        ${s.doubtful ? '<p class="meta">Altı noktalı kelimenin yazımı kaynakta şüpheli.</p>' : ''}
         <div class="row" style="margin-top:16px"><button class="btn primary" data-do="read">${store.get().read[id] ? 'Sonraki cümle' : 'Okudum, sonraki'}</button></div>
         <div class="pager">${at > 0 ? `<a class="btn quiet" href="#/oku/${order[at - 1]}">Önceki</a>` : '<span></span>'}${at >= 0 && at < order.length - 1 ? `<a class="btn quiet" href="#/oku/${order[at + 1]}">Atla</a>` : ''}</div>
         <p class="meta">Kaynak: UD_Ottoman_Turkish-BOUN · ${esc(id)} · CC BY-SA 4.0</p></div>${wordCard()}</div>`

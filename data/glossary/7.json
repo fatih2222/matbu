@@ -1,0 +1,3873 @@
+[
+ {
+  "lemma": "acı",
+  "pos": "NOUN",
+  "meaning": "ağrı, üzüntü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "âciz",
+  "pos": "ADJ",
+  "meaning": "gücü yetmeyen, güçsüz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "açık",
+  "pos": "ADJ",
+  "meaning": "kapalı olmayan; rengi koyu olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "adamcağız",
+  "pos": "NOUN",
+  "meaning": "acınan, zavallı adam",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "addet",
+  "pos": "VERB",
+  "meaning": "saymak, öyle kabul etmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ağır",
+  "pos": "ADJ",
+  "meaning": "hafif olmayan; ciddi, zor",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ahkâm",
+  "pos": "NOUN",
+  "meaning": "hükümler, kurallar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "akıl",
+  "pos": "NOUN",
+  "meaning": "düşünme yetisi, us",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "akraba",
+  "pos": "NOUN",
+  "meaning": "kan ya da evlilik bağı olan kimse",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "âlâm",
+  "pos": "NOUN",
+  "meaning": "acılar, elemler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "alçak",
+  "pos": "ADJ",
+  "meaning": "yüksek olmayan; aşağılık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "alem",
+  "pos": "NOUN",
+  "meaning": "dünya, ortam (âlem)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Allah",
+  "pos": "PROPN",
+  "meaning": "Tanrı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "altın",
+  "pos": "ADJ",
+  "meaning": "altından yapılmış, altın renginde",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "an",
+  "pos": "NOUN",
+  "meaning": "çok kısa zaman",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ancak",
+  "pos": "ADV",
+  "meaning": "yalnız, sadece",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "andır",
+  "pos": "VERB",
+  "meaning": "benzemek, akla getirmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "arka",
+  "pos": "ADJ",
+  "meaning": "geride olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "arz",
+  "pos": "NOUN",
+  "meaning": "sunma, bildirme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "arzu",
+  "pos": "NOUN",
+  "meaning": "istek, dilek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "âsar",
+  "pos": "NOUN",
+  "meaning": "eserler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "âsâr",
+  "pos": "NOUN",
+  "meaning": "izler, belirtiler; eserler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "asker",
+  "pos": "NOUN",
+  "meaning": "orduda görevli kişi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "asuman",
+  "pos": "NOUN",
+  "meaning": "gökyüzü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ateş",
+  "pos": "NOUN",
+  "meaning": "yanan şeyin alevi; vücut ısısının yükselmesi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Ay!",
+  "pos": "NOUN",
+  "meaning": "dünyanın uydusu, ay",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ayrıl",
+  "pos": "VERB",
+  "meaning": "ayrılmak, uzaklaşmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "az",
+  "pos": "ADJ",
+  "meaning": "çok olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "az",
+  "pos": "ADV",
+  "meaning": "çok olmayarak, biraz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "baba",
+  "pos": "NOUN",
+  "meaning": "çocuğu olan erkek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bahçe",
+  "pos": "NOUN",
+  "meaning": "ağaç ve çiçek yetiştirilen yer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bahset",
+  "pos": "VERB",
+  "meaning": "söz etmek, anlatmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bahtiyar",
+  "pos": "ADJ",
+  "meaning": "mutlu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bâlâ-pervaz",
+  "pos": "ADJ",
+  "meaning": "yüksekten uçan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bas",
+  "pos": "VERB",
+  "meaning": "basmak; bastırmak; (karanlık) çökmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "baston",
+  "pos": "NOUN",
+  "meaning": "yürürken dayanılan değnek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "başlangıç",
+  "pos": "NOUN",
+  "meaning": "bir şeyin ilk bölümü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bazen",
+  "pos": "ADV",
+  "meaning": "ara sıra",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "beraber",
+  "pos": "ADP",
+  "meaning": "birlikte",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "beraber",
+  "pos": "ADV",
+  "meaning": "birlikte",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "beşeriyet",
+  "pos": "NOUN",
+  "meaning": "insanlık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bey",
+  "pos": "PROPN",
+  "meaning": "erkek adından sonra gelen saygı sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Bey",
+  "pos": "PROPN",
+  "meaning": "erkek adından sonra gelen saygı sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "beyefendi",
+  "pos": "NOUN",
+  "meaning": "erkeğe saygılı seslenme sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bıçak",
+  "pos": "NOUN",
+  "meaning": "kesici araç",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bık",
+  "pos": "VERB",
+  "meaning": "bıkmak, usanmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bi-hakkın",
+  "pos": "NOUN",
+  "meaning": "hakkıyla, gereği gibi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "biftek",
+  "pos": "NOUN",
+  "meaning": "ızgara ya da tava için et dilimi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bin",
+  "pos": "VERB",
+  "meaning": "binmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birbiri",
+  "pos": "PRON",
+  "meaning": "biri ötekini",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birçok",
+  "pos": "DET",
+  "meaning": "çok sayıda",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birçokları",
+  "pos": "NOUN",
+  "meaning": "pek çok kişi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birik",
+  "pos": "VERB",
+  "meaning": "birikmek, toplanmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birleş",
+  "pos": "VERB",
+  "meaning": "birleşmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bol",
+  "pos": "ADJ",
+  "meaning": "çok; dar olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "boyun",
+  "pos": "NOUN",
+  "meaning": "başla gövde arasındaki bölüm",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "boz",
+  "pos": "VERB",
+  "meaning": "bozmak; bozdurmak: parayı ufaklık yaptırmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bulanık",
+  "pos": "ADJ",
+  "meaning": "duru, açık olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bulut",
+  "pos": "NOUN",
+  "meaning": "gökteki su buharı kümesi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bütün",
+  "pos": "ADJ",
+  "meaning": "eksiksiz, tüm",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "cami",
+  "pos": "NOUN",
+  "meaning": "Müslümanların ibadet yeri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "cemiyet",
+  "pos": "PROPN",
+  "meaning": "dernek, topluluk (adın parçası)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "cevap",
+  "pos": "NOUN",
+  "meaning": "yanıt, karşılık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çal",
+  "pos": "VERB",
+  "meaning": "(müzik) çalmak; hırsızlık etmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çalı",
+  "pos": "NOUN",
+  "meaning": "kısa boylu, dallı bitki",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çamlık",
+  "pos": "NOUN",
+  "meaning": "çam ağaçlarıyla kaplı yer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çamur",
+  "pos": "NOUN",
+  "meaning": "su ile karışmış toprak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çanta",
+  "pos": "NOUN",
+  "meaning": "eşya taşımaya yarayan kap",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çarp",
+  "pos": "VERB",
+  "meaning": "çarpmak, hızla değmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çekiş",
+  "pos": "VERB",
+  "meaning": "çekişmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çığlık",
+  "pos": "NOUN",
+  "meaning": "keskin, ince bağırış",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çırpı",
+  "pos": "NOUN",
+  "meaning": "ince, kuru dal parçası",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çorap",
+  "pos": "NOUN",
+  "meaning": "ayağa giyilen örgü giysi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çök",
+  "pos": "VERB",
+  "meaning": "çökmek, yıkılmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dâhi",
+  "pos": "PART",
+  "meaning": "bile, de",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "daima",
+  "pos": "ADV",
+  "meaning": "her zaman",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dair",
+  "pos": "ADP",
+  "meaning": "ilgili, üzerine",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "damla",
+  "pos": "VERB",
+  "meaning": "damlamak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "defa",
+  "pos": "NOUN",
+  "meaning": "kez",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "değiş",
+  "pos": "VERB",
+  "meaning": "değişmek; değiştirmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dehşetli",
+  "pos": "ADJ",
+  "meaning": "korkunç, ürkütücü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "demir",
+  "pos": "NOUN",
+  "meaning": "sert bir maden",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "derece",
+  "pos": "NOUN",
+  "meaning": "basamak, ölçü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "devam",
+  "pos": "NOUN",
+  "meaning": "sürme, sürüp gitme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "devlet",
+  "pos": "NOUN",
+  "meaning": "örgütlenmiş ülke yönetimi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "diğer",
+  "pos": "ADJ",
+  "meaning": "öteki, başka",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dikkat",
+  "pos": "NOUN",
+  "meaning": "ilgiyi bir şeyde toplama",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dil",
+  "pos": "NOUN",
+  "meaning": "ağızdaki tat organı; konuşma dili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dilen",
+  "pos": "VERB",
+  "meaning": "dilenmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dimağ",
+  "pos": "NOUN",
+  "meaning": "beyin, zihin",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dinlen",
+  "pos": "VERB",
+  "meaning": "dinlenmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "doğra",
+  "pos": "VERB",
+  "meaning": "küçük parçalara ayırmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dokuzuncu",
+  "pos": "NUM",
+  "meaning": "sırada dokuz olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dolayı",
+  "pos": "ADP",
+  "meaning": "ötürü, yüzünden",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "donuk",
+  "pos": "ADJ",
+  "meaning": "parlak olmayan, sönük",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dön",
+  "pos": "VERB",
+  "meaning": "dönmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ebedî",
+  "pos": "ADJ",
+  "meaning": "sonsuz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "edil",
+  "pos": "VERB",
+  "meaning": "yapılmak (yardımcı fiil)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "efendi",
+  "pos": "NOUN",
+  "meaning": "saygı sözü; sahip",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "efkar",
+  "pos": "NOUN",
+  "meaning": "fikirler, düşünceler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "eğer",
+  "pos": "CCONJ",
+  "meaning": "şart bildiren söz: şayet",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "eğlen",
+  "pos": "VERB",
+  "meaning": "eğlenmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "elbette",
+  "pos": "ADV",
+  "meaning": "kuşkusuz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "emel",
+  "pos": "NOUN",
+  "meaning": "gerçekleşmesi istenen dilek, amaç",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "emin",
+  "pos": "ADJ",
+  "meaning": "güvenilir; kuşkusu olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "emr",
+  "pos": "NOUN",
+  "meaning": "emir; iş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "endişe",
+  "pos": "NOUN",
+  "meaning": "kaygı, tasa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "entari",
+  "pos": "NOUN",
+  "meaning": "tek parça bol giysi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Ermeni",
+  "pos": "PROPN",
+  "meaning": "Ermeni halkından olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "eski",
+  "pos": "ADV",
+  "meaning": "eskiden: geçmiş zamanda",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "evvela",
+  "pos": "ADV",
+  "meaning": "ilk önce",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "eziyet",
+  "pos": "NOUN",
+  "meaning": "sıkıntı, acı çektirme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fakir",
+  "pos": "ADJ",
+  "meaning": "yoksul",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Fatma",
+  "pos": "PROPN",
+  "meaning": "kadın adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fazla",
+  "pos": "ADV",
+  "meaning": "çok, gereğinden çok",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "feminist",
+  "pos": "NOUN",
+  "meaning": "kadın hakları savunucusu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fes",
+  "pos": "NOUN",
+  "meaning": "kırmızı, tepesi püsküllü başlık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "feyz",
+  "pos": "NOUN",
+  "meaning": "bolluk, bereket, ilerleme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fikr",
+  "pos": "NOUN",
+  "meaning": "fikir, düşünce",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fikren",
+  "pos": "ADV",
+  "meaning": "düşünce bakımından",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fikriye",
+  "pos": "NOUN",
+  "meaning": "düşünceyle ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fünûn",
+  "pos": "NOUN",
+  "meaning": "fenler, bilimler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fünûna",
+  "pos": "NOUN",
+  "meaning": "fenlere, bilimlere",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gaflet",
+  "pos": "NOUN",
+  "meaning": "çevrede olup bitenin farkında olmama",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gam",
+  "pos": "NOUN",
+  "meaning": "üzüntü, tasa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gaye",
+  "pos": "NOUN",
+  "meaning": "amaç",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gazete",
+  "pos": "NOUN",
+  "meaning": "günlük haber yayını",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "geçir",
+  "pos": "VERB",
+  "meaning": "(zaman) geçirmek; takmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "geniş",
+  "pos": "ADJ",
+  "meaning": "eni çok olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "geri",
+  "pos": "ADV",
+  "meaning": "arkaya, arkada",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "getiril",
+  "pos": "VERB",
+  "meaning": "getirilmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "giy",
+  "pos": "VERB",
+  "meaning": "giymek; giyinmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gök",
+  "pos": "NOUN",
+  "meaning": "gökyüzü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gönder",
+  "pos": "VERB",
+  "meaning": "göndermek, yollamak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gönül",
+  "pos": "NOUN",
+  "meaning": "yürekteki duygu, istek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gözük",
+  "pos": "VERB",
+  "meaning": "görünmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gül",
+  "pos": "NOUN",
+  "meaning": "kokulu bir çiçek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "güzellik",
+  "pos": "NOUN",
+  "meaning": "güzel olma durumu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hâb-ı",
+  "pos": "NOUN",
+  "meaning": "uyku",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "haber",
+  "pos": "NOUN",
+  "meaning": "bilgi; haberdar: haberi olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hain",
+  "pos": "ADJ",
+  "meaning": "ihanet eden, kötülük düşünen",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "haiz",
+  "pos": "NOUN",
+  "meaning": "taşıyan, sahip olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hak",
+  "pos": "NOUN",
+  "meaning": "hakkında: ile ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "halâs",
+  "pos": "NOUN",
+  "meaning": "kurtuluş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Halit",
+  "pos": "PROPN",
+  "meaning": "erkek adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hangi",
+  "pos": "DET",
+  "meaning": "soru sözü: birkaç şeyden kimi, neyi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hanımefendi",
+  "pos": "PROPN",
+  "meaning": "kadına saygı sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "harab",
+  "pos": "ADJ",
+  "meaning": "yıkık, perişan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "harap",
+  "pos": "ADJ",
+  "meaning": "yıkık, perişan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "harp",
+  "pos": "NOUN",
+  "meaning": "savaş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hasıl",
+  "pos": "NOUN",
+  "meaning": "meydana gelen, ortaya çıkan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hassas",
+  "pos": "ADJ",
+  "meaning": "duyarlı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hattâ",
+  "pos": "ADV",
+  "meaning": "üstelik, bile",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "havali",
+  "pos": "NOUN",
+  "meaning": "çevre, yöre",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hayât",
+  "pos": "NOUN",
+  "meaning": "yaşam",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hayat-ı",
+  "pos": "NOUN",
+  "meaning": "yaşam",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "haydi",
+  "pos": "INTJ",
+  "meaning": "isteklendirme sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hayran",
+  "pos": "ADJ",
+  "meaning": "çok beğenen, şaşıp kalan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hazırla",
+  "pos": "VERB",
+  "meaning": "hazırlamak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hazırlık",
+  "pos": "NOUN",
+  "meaning": "hazırlanma işi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hazine",
+  "pos": "NOUN",
+  "meaning": "değerli şeylerin tümü ya da yeri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hedef",
+  "pos": "NOUN",
+  "meaning": "varılmak istenen amaç",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hele",
+  "pos": "ADV",
+  "meaning": "özellikle; hiç değilse",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hem-fikir",
+  "pos": "NOUN",
+  "meaning": "aynı düşüncede olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "herhangi",
+  "pos": "DET",
+  "meaning": "rastgele biri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hesap",
+  "pos": "NOUN",
+  "meaning": "sayma, hesaplama",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "heyet",
+  "pos": "NOUN",
+  "meaning": "kurul",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "heyet",
+  "pos": "PROPN",
+  "meaning": "kurul (adın parçası)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hırka",
+  "pos": "NOUN",
+  "meaning": "önden açık, kollu üst giysisi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hırsız",
+  "pos": "NOUN",
+  "meaning": "çalan kimse",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hicran",
+  "pos": "NOUN",
+  "meaning": "ayrılık acısı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hiçbir",
+  "pos": "DET",
+  "meaning": "bir tane bile (değil)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hisset",
+  "pos": "VERB",
+  "meaning": "duymak, sezmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hukuk",
+  "pos": "NOUN",
+  "meaning": "haklar; yasalar bütünü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Hukuk",
+  "pos": "NOUN",
+  "meaning": "haklar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hulyâ",
+  "pos": "NOUN",
+  "meaning": "tatlı hayal",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hususî",
+  "pos": "ADJ",
+  "meaning": "özel",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hümayun",
+  "pos": "NOUN",
+  "meaning": "Türk müziğinde bir makam (hümâyun)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ısmarla",
+  "pos": "VERB",
+  "meaning": "sipariş etmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "i",
+  "pos": "PART",
+  "meaning": "ise: şart ya da karşılaştırma sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ibare",
+  "pos": "NOUN",
+  "meaning": "söz, yazılı ifade",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iç",
+  "pos": "ADJ",
+  "meaning": "içeride olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "idâre",
+  "pos": "NOUN",
+  "meaning": "yönetim",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ifade",
+  "pos": "NOUN",
+  "meaning": "anlatım",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ifşa",
+  "pos": "NOUN",
+  "meaning": "gizli bir şeyi açığa vurma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iğrenç",
+  "pos": "ADJ",
+  "meaning": "tiksinti veren",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ihtimal",
+  "pos": "NOUN",
+  "meaning": "olasılık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ihtiyâcât",
+  "pos": "NOUN",
+  "meaning": "ihtiyaçlar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ihtiyarlık",
+  "pos": "NOUN",
+  "meaning": "yaşlılık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iktidar",
+  "pos": "NOUN",
+  "meaning": "güç; yönetim gücü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ile",
+  "pos": "ADP",
+  "meaning": "birliktelik ya da araç bildirir",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ileri",
+  "pos": "NOUN",
+  "meaning": "ön taraf; gelecek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ilerle",
+  "pos": "VERB",
+  "meaning": "ilerlemek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ilhak",
+  "pos": "NOUN",
+  "meaning": "katma, kendine bağlama",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ilk",
+  "pos": "ADV",
+  "meaning": "en önce",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ilmî",
+  "pos": "ADJ",
+  "meaning": "bilimsel",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iltifat",
+  "pos": "NOUN",
+  "meaning": "ilgi gösterme, güzel söz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ima",
+  "pos": "NOUN",
+  "meaning": "üstü kapalı anlatma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "imza",
+  "pos": "NOUN",
+  "meaning": "yazıya konan ad işareti",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "inilti",
+  "pos": "NOUN",
+  "meaning": "inleme sesi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "inkılabat",
+  "pos": "NOUN",
+  "meaning": "devrimler, büyük değişimler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "inkılap",
+  "pos": "NOUN",
+  "meaning": "devrim, büyük değişim",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "inkırâz",
+  "pos": "NOUN",
+  "meaning": "çöküş, sönüp bitme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "insaniyet",
+  "pos": "NOUN",
+  "meaning": "insanlık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "insâniyyet",
+  "pos": "NOUN",
+  "meaning": "insanlık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "intişar",
+  "pos": "NOUN",
+  "meaning": "yayılma; yayımlanma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ipek",
+  "pos": "ADJ",
+  "meaning": "ipekten yapılmış",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ipekli",
+  "pos": "ADJ",
+  "meaning": "ipekten dokunmuş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ise",
+  "pos": "PART",
+  "meaning": "şart ya da karşılaştırma sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iskarpin",
+  "pos": "NOUN",
+  "meaning": "ökçeli hafif ayakkabı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iskemle",
+  "pos": "NOUN",
+  "meaning": "sandalye",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "İslâm",
+  "pos": "PROPN",
+  "meaning": "Müslümanlık; Müslüman",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "istical",
+  "pos": "NOUN",
+  "meaning": "acele etme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "istihsal",
+  "pos": "NOUN",
+  "meaning": "elde etme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "isyan",
+  "pos": "NOUN",
+  "meaning": "ayaklanma, başkaldırma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iş",
+  "pos": "NOUN",
+  "meaning": "yapılan çalışma, görev",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "işaret",
+  "pos": "NOUN",
+  "meaning": "belirti; el, baş ya da gözle anlatma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "işte",
+  "pos": "INTJ",
+  "meaning": "gösterme sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "işte",
+  "pos": "ADP",
+  "meaning": "gösterme sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "itibari",
+  "pos": "NOUN",
+  "meaning": "itibarıyla: bakımından",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "itibariyle",
+  "pos": "NOUN",
+  "meaning": "bakımından",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "İtilâf",
+  "pos": "PROPN",
+  "meaning": "Birinci Dünya Savaşı'ndaki karşı devletler birliği",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "İtilâf",
+  "pos": "NOUN",
+  "meaning": "anlaşma; İtilaf Devletleri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iyilik",
+  "pos": "NOUN",
+  "meaning": "iyi olma; yardım",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iz",
+  "pos": "NOUN",
+  "meaning": "geride kalan belirti",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "izmihlâl",
+  "pos": "NOUN",
+  "meaning": "çöküp yok olma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "jân",
+  "pos": "NOUN",
+  "meaning": "Jean (çocuğun adı)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Jülide",
+  "pos": "PROPN",
+  "meaning": "kadın adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kabiliyet",
+  "pos": "NOUN",
+  "meaning": "yetenek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kafes",
+  "pos": "NOUN",
+  "meaning": "tel ya da çubuktan bölme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kalem",
+  "pos": "NOUN",
+  "meaning": "yazı aracı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kamaş",
+  "pos": "VERB",
+  "meaning": "(göz) güçlü ışıktan görememek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kanlı",
+  "pos": "ADJ",
+  "meaning": "kana bulanmış, kan dökülen",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Karadeniz",
+  "pos": "PROPN",
+  "meaning": "Türkiye'nin kuzeyindeki deniz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "karar",
+  "pos": "NOUN",
+  "meaning": "verilen kesin yargı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "karşı",
+  "pos": "ADJ",
+  "meaning": "karşısında: ön tarafında",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kaşık",
+  "pos": "NOUN",
+  "meaning": "sulu yemek yeme aracı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kat",
+  "pos": "VERB",
+  "meaning": "katmak, eklemek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kay",
+  "pos": "VERB",
+  "meaning": "kaymak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kaya",
+  "pos": "NOUN",
+  "meaning": "büyük taş kütlesi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kayıt",
+  "pos": "NOUN",
+  "meaning": "yazma, deftere geçirme; bağ, şart",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kazan",
+  "pos": "VERB",
+  "meaning": "kazanmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "keder",
+  "pos": "NOUN",
+  "meaning": "üzüntü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kemik",
+  "pos": "NOUN",
+  "meaning": "iskeleti oluşturan sert parça",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kemir",
+  "pos": "VERB",
+  "meaning": "azar azar aşındırmak, yemek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kere",
+  "pos": "NOUN",
+  "meaning": "kez",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kes",
+  "pos": "VERB",
+  "meaning": "kesmek; kesilmek: durumuna gelmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "keyifli",
+  "pos": "ADV",
+  "meaning": "neşeli",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kır",
+  "pos": "NOUN",
+  "meaning": "şehir dışı açık yer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kırık",
+  "pos": "ADJ",
+  "meaning": "kırılmış",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kırk",
+  "pos": "NUM",
+  "meaning": "40 sayısı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kibrit",
+  "pos": "NOUN",
+  "meaning": "ateş yakma çöpü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kifayet",
+  "pos": "NOUN",
+  "meaning": "yeterlik",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kimse",
+  "pos": "NOUN",
+  "meaning": "kişi, herhangi biri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kîn",
+  "pos": "NOUN",
+  "meaning": "öç alma isteği",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kol",
+  "pos": "NOUN",
+  "meaning": "omuzdan ele kadar olan bölüm",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kork",
+  "pos": "ADV",
+  "meaning": "korka korka: korkarak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kork",
+  "pos": "VERB",
+  "meaning": "korkmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "korku",
+  "pos": "NOUN",
+  "meaning": "tehlike karşısında duyulan kaygı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "koş",
+  "pos": "VERB",
+  "meaning": "koşmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "koy",
+  "pos": "VERB",
+  "meaning": "koymak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "koyu",
+  "pos": "ADJ",
+  "meaning": "(renk) açık olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "köpük",
+  "pos": "NOUN",
+  "meaning": "sıvı üstündeki kabarcıklar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "köşe",
+  "pos": "NOUN",
+  "meaning": "iki kenarın birleştiği yer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kulüp",
+  "pos": "NOUN",
+  "meaning": "üyelerin toplandığı dernek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kurtul",
+  "pos": "VERB",
+  "meaning": "kurtulmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kuru",
+  "pos": "VERB",
+  "meaning": "kurumak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kuzu",
+  "pos": "NOUN",
+  "meaning": "koyun yavrusu; kuzum: sevgi ve rica sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kül",
+  "pos": "NOUN",
+  "meaning": "yanan şeyden kalan toz; bütün",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lazım",
+  "pos": "ADJ",
+  "meaning": "gerekli",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lem'a-i",
+  "pos": "NOUN",
+  "meaning": "parıltı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lepiska",
+  "pos": "NOUN",
+  "meaning": "sarı ve ipek gibi yumuşak (saç)",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "levha",
+  "pos": "NOUN",
+  "meaning": "tablo, görünüm",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "levha-i",
+  "pos": "NOUN",
+  "meaning": "tablo, görünüm",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lisan",
+  "pos": "NOUN",
+  "meaning": "dil",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ma'lumât",
+  "pos": "NOUN",
+  "meaning": "bilgiler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ma'nâ",
+  "pos": "NOUN",
+  "meaning": "anlam",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "madam",
+  "pos": "NOUN",
+  "meaning": "evli yabancı kadına seslenme sözü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "maden",
+  "pos": "NOUN",
+  "meaning": "metal; yeraltı zenginliği",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mahrum",
+  "pos": "ADJ",
+  "meaning": "yoksun",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mahrûm",
+  "pos": "NOUN",
+  "meaning": "yoksun",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mahzûn",
+  "pos": "ADJ",
+  "meaning": "üzgün",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "makale",
+  "pos": "NOUN",
+  "meaning": "gazete ya da dergi yazısı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "makarna",
+  "pos": "NOUN",
+  "meaning": "hamurdan yapılan yemek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Makbule",
+  "pos": "PROPN",
+  "meaning": "kadın adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "malum",
+  "pos": "NOUN",
+  "meaning": "bilinen",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "maraz",
+  "pos": "NOUN",
+  "meaning": "hastalık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "maşlah",
+  "pos": "NOUN",
+  "meaning": "kolsuz, bol üstlük",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mavi",
+  "pos": "ADJ",
+  "meaning": "gök rengi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mayıs",
+  "pos": "NOUN",
+  "meaning": "yılın beşinci ayı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mecbur",
+  "pos": "ADJ",
+  "meaning": "zorunda olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mecbûriyet",
+  "pos": "NOUN",
+  "meaning": "zorunluluk",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "meçhul",
+  "pos": "ADJ",
+  "meaning": "bilinmeyen",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "medeniyet",
+  "pos": "NOUN",
+  "meaning": "uygarlık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Mehasin",
+  "pos": "PROPN",
+  "meaning": "dönemin kadın dergisi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Mehmet",
+  "pos": "PROPN",
+  "meaning": "erkek adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mektup",
+  "pos": "NOUN",
+  "meaning": "birine yazılıp gönderilen yazı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "melâl",
+  "pos": "NOUN",
+  "meaning": "hüzün, usanç",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "menfaat",
+  "pos": "NOUN",
+  "meaning": "çıkar, yarar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mensur",
+  "pos": "NOUN",
+  "meaning": "düzyazı biçiminde",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mensur",
+  "pos": "ADJ",
+  "meaning": "düzyazı biçiminde",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "menzûl",
+  "pos": "NOUN",
+  "meaning": "inme inmiş, felçli",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mertebe",
+  "pos": "NOUN",
+  "meaning": "derece",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mes'ûd",
+  "pos": "ADJ",
+  "meaning": "mutlu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mesâi",
+  "pos": "NOUN",
+  "meaning": "çalışmalar, emek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mesela",
+  "pos": "ADV",
+  "meaning": "örneğin",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mesele",
+  "pos": "NOUN",
+  "meaning": "sorun, konu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "meşgul",
+  "pos": "ADJ",
+  "meaning": "bir işle uğraşan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mevcut",
+  "pos": "NOUN",
+  "meaning": "var olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mevki",
+  "pos": "NOUN",
+  "meaning": "yer, konum; makam",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "meyve",
+  "pos": "NOUN",
+  "meaning": "bitkinin yenen ürünü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mezar",
+  "pos": "NOUN",
+  "meaning": "ölünün gömüldüğü yer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mıntıka",
+  "pos": "NOUN",
+  "meaning": "bölge",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "minare",
+  "pos": "NOUN",
+  "meaning": "caminin yüksek kulesi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Mira",
+  "pos": "PROPN",
+  "meaning": "Mavri Mira kurulunun adından",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "miting",
+  "pos": "NOUN",
+  "meaning": "halkın toplandığı gösteri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muamele",
+  "pos": "NOUN",
+  "meaning": "davranış, işlem",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muhabbet",
+  "pos": "NOUN",
+  "meaning": "sevgi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muhakkar",
+  "pos": "ADJ",
+  "meaning": "hor görülen, değersiz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muhavere",
+  "pos": "NOUN",
+  "meaning": "karşılıklı konuşma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muhîtât",
+  "pos": "NOUN",
+  "meaning": "çevreler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muhtaç",
+  "pos": "NOUN",
+  "meaning": "gereksinimi olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muhterem",
+  "pos": "ADJ",
+  "meaning": "saygıdeğer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muhtıra",
+  "pos": "NOUN",
+  "meaning": "uyarı ya da bilgi yazısı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mukayese",
+  "pos": "NOUN",
+  "meaning": "karşılaştırma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muktedir",
+  "pos": "ADJ",
+  "meaning": "gücü yeten",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "musahebe",
+  "pos": "NOUN",
+  "meaning": "sohbet yazısı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "musâhebe",
+  "pos": "NOUN",
+  "meaning": "sohbet yazısı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mutlaka",
+  "pos": "ADV",
+  "meaning": "kesinlikle",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muttasıl",
+  "pos": "ADJ",
+  "meaning": "aralıksız, durmadan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muvâfakat",
+  "pos": "NOUN",
+  "meaning": "onay, razı olma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muvaffak",
+  "pos": "ADJ",
+  "meaning": "başarmış, başarılı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muvaffakiyet",
+  "pos": "NOUN",
+  "meaning": "başarı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "muzlime",
+  "pos": "ADJ",
+  "meaning": "karanlık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "müdafaa",
+  "pos": "NOUN",
+  "meaning": "savunma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Müdafaa",
+  "pos": "NOUN",
+  "meaning": "savunma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "müessir",
+  "pos": "ADJ",
+  "meaning": "etkili, dokunaklı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "müfid",
+  "pos": "ADJ",
+  "meaning": "yararlı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "münevver",
+  "pos": "ADJ",
+  "meaning": "aydın",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Münire",
+  "pos": "PROPN",
+  "meaning": "kadın adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "müsaade",
+  "pos": "NOUN",
+  "meaning": "izin",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "müslüman",
+  "pos": "PROPN",
+  "meaning": "İslam dininden olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nail",
+  "pos": "NOUN",
+  "meaning": "erişen, elde eden",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nasb",
+  "pos": "NOUN",
+  "meaning": "dikme; nasb-ı nigâh: gözünü dikme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nazım",
+  "pos": "NOUN",
+  "meaning": "ölçülü, uyaklı yazı, şiir",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nazik",
+  "pos": "ADJ",
+  "meaning": "ince, kibar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nazikiyet",
+  "pos": "NOUN",
+  "meaning": "incelik",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nefise",
+  "pos": "ADJ",
+  "meaning": "güzel; sanayi-i nefise: güzel sanatlar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nefret",
+  "pos": "NOUN",
+  "meaning": "tiksinme, hiç sevmeme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "neş'e",
+  "pos": "NOUN",
+  "meaning": "sevinç, keyif",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "neşe",
+  "pos": "NOUN",
+  "meaning": "sevinç, keyif",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nev'",
+  "pos": "NOUN",
+  "meaning": "tür, çeşit",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Nevare",
+  "pos": "PROPN",
+  "meaning": "kadın yazar adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nice",
+  "pos": "ADJ",
+  "meaning": "pek çok",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "niçin",
+  "pos": "ADV",
+  "meaning": "ne sebeple, neden",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nigâh",
+  "pos": "NOUN",
+  "meaning": "bakış",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nihayet",
+  "pos": "NOUN",
+  "meaning": "son",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nine",
+  "pos": "NOUN",
+  "meaning": "büyükanne",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nisvan-ı",
+  "pos": "NOUN",
+  "meaning": "kadınlar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "numaralı",
+  "pos": "ADJ",
+  "meaning": "numarası olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nüsha",
+  "pos": "NOUN",
+  "meaning": "sayı, kopya",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nüzûl",
+  "pos": "NOUN",
+  "meaning": "inme, felç",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "oda",
+  "pos": "NOUN",
+  "meaning": "evin bölmesi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "oh",
+  "pos": "INTJ",
+  "meaning": "sevinç, rahatlık ünlemi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "okşa",
+  "pos": "VERB",
+  "meaning": "elini sevgiyle gezdirmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ora",
+  "pos": "PRON",
+  "meaning": "o yer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "orta",
+  "pos": "NOUN",
+  "meaning": "iki uca eşit uzaklıktaki yer",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Osmanli",
+  "pos": "PROPN",
+  "meaning": "Osmanlı Devleti'yle ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "öğret",
+  "pos": "VERB",
+  "meaning": "öğretmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ölç",
+  "pos": "VERB",
+  "meaning": "ölçmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ömür",
+  "pos": "NOUN",
+  "meaning": "yaşam süresi; hoş, sevimli",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ön",
+  "pos": "ADJ",
+  "meaning": "önde olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ört",
+  "pos": "VERB",
+  "meaning": "örtmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "örtü",
+  "pos": "NOUN",
+  "meaning": "bir şeyi örten bez",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "öte",
+  "pos": "NOUN",
+  "meaning": "daha uzak taraf",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "paçavra",
+  "pos": "NOUN",
+  "meaning": "eski, yırtık bez",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "parıl",
+  "pos": "ADV",
+  "meaning": "parıl parıl: çok parlayarak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "parıltı",
+  "pos": "NOUN",
+  "meaning": "parlayan ışık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "parlak",
+  "pos": "ADJ",
+  "meaning": "ışıldayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "parmak",
+  "pos": "NOUN",
+  "meaning": "elin uçlarından her biri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Paşa",
+  "pos": "PROPN",
+  "meaning": "yüksek rütbeli kişinin unvanı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "peynir",
+  "pos": "NOUN",
+  "meaning": "sütten yapılan yiyecek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Pontus",
+  "pos": "PROPN",
+  "meaning": "Karadeniz'de kurulmak istenen Rum devletinin adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "psikoloji",
+  "pos": "NOUN",
+  "meaning": "ruh bilimi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "pullu",
+  "pos": "ADJ",
+  "meaning": "parlak pulla süslü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Rahsan",
+  "pos": "PROPN",
+  "meaning": "kadın yazar adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Rauf",
+  "pos": "PROPN",
+  "meaning": "erkek adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "refika",
+  "pos": "NOUN",
+  "meaning": "eş, karı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "riâyet",
+  "pos": "NOUN",
+  "meaning": "uyma; saygı gösterme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "risale",
+  "pos": "NOUN",
+  "meaning": "dergi, küçük kitap",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "rutubet",
+  "pos": "NOUN",
+  "meaning": "nem",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "rü'yâ",
+  "pos": "NOUN",
+  "meaning": "uykuda görülen düş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "rüzgar",
+  "pos": "NOUN",
+  "meaning": "esen hava",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "saadet",
+  "pos": "NOUN",
+  "meaning": "mutluluk",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "saatlik",
+  "pos": "ADJ",
+  "meaning": "saat süren",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "saç",
+  "pos": "VERB",
+  "meaning": "dağıtmak, yaymak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sağ",
+  "pos": "ADJ",
+  "meaning": "solun karşıtı; yaşayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sağlam",
+  "pos": "ADJ",
+  "meaning": "dayanıklı; hasta olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "saha",
+  "pos": "NOUN",
+  "meaning": "alan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sahil",
+  "pos": "NOUN",
+  "meaning": "kıyı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "salla",
+  "pos": "VERB",
+  "meaning": "sallamak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "salon",
+  "pos": "NOUN",
+  "meaning": "geniş oda",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sanat",
+  "pos": "NOUN",
+  "meaning": "güzellik yaratma işi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sarf-ı",
+  "pos": "NOUN",
+  "meaning": "harcama",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sarı",
+  "pos": "ADJ",
+  "meaning": "altın, limon rengi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "saye",
+  "pos": "NOUN",
+  "meaning": "sayesinde: yardımıyla",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sebep",
+  "pos": "NOUN",
+  "meaning": "neden",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "seda",
+  "pos": "NOUN",
+  "meaning": "ses",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "semâ",
+  "pos": "NOUN",
+  "meaning": "gökyüzü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "semai",
+  "pos": "NOUN",
+  "meaning": "Türk müziğinde bir ezgi türü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "semavi",
+  "pos": "ADJ",
+  "meaning": "gökle ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sene",
+  "pos": "ADV",
+  "meaning": "yıl",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "servet",
+  "pos": "NOUN",
+  "meaning": "zenginlik",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sevimli",
+  "pos": "ADJ",
+  "meaning": "hoşa giden",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "seviye",
+  "pos": "NOUN",
+  "meaning": "düzey",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "seyir",
+  "pos": "NOUN",
+  "meaning": "bakma, izleme; gidiş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sıçra",
+  "pos": "VERB",
+  "meaning": "sıçramak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sırma",
+  "pos": "NOUN",
+  "meaning": "altın yaldızlı gümüş tel",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sırmalı",
+  "pos": "ADJ",
+  "meaning": "sırmayla işlenmiş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sırt",
+  "pos": "NOUN",
+  "meaning": "vücudun arka yanı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sine",
+  "pos": "NOUN",
+  "meaning": "göğüs, bağır",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sis",
+  "pos": "NOUN",
+  "meaning": "yere inmiş bulut",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "siyah",
+  "pos": "ADJ",
+  "meaning": "kara",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "siyasiyat",
+  "pos": "NOUN",
+  "meaning": "siyaset işleri",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "siz",
+  "pos": "PRON",
+  "meaning": "ikinci çoğul kişi; saygı seslenişi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "soğuk",
+  "pos": "ADJ",
+  "meaning": "ısısı düşük",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sok",
+  "pos": "VERB",
+  "meaning": "sokmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sol",
+  "pos": "VERB",
+  "meaning": "solmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sor",
+  "pos": "VERB",
+  "meaning": "sormak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sönük",
+  "pos": "ADJ",
+  "meaning": "parlaklığı, canlılığı olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sukut",
+  "pos": "NOUN",
+  "meaning": "düşme, düşüş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sulan",
+  "pos": "VERB",
+  "meaning": "sulanmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sühûlet",
+  "pos": "NOUN",
+  "meaning": "kolaylık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sükûn",
+  "pos": "NOUN",
+  "meaning": "durgunluk, sessizlik",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sürü",
+  "pos": "VERB",
+  "meaning": "yerde çekerek götürmek; sürünmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sürün",
+  "pos": "VERB",
+  "meaning": "sürünmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "süs",
+  "pos": "NOUN",
+  "meaning": "güzelleştiren şey",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "süslü",
+  "pos": "ADJ",
+  "meaning": "süslenmiş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sütnine",
+  "pos": "NOUN",
+  "meaning": "çocuğu emziren, bakan kadın",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şahıs",
+  "pos": "NOUN",
+  "meaning": "kişi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şahsi",
+  "pos": "ADJ",
+  "meaning": "kişisel",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şair",
+  "pos": "NOUN",
+  "meaning": "şiir yazan kişi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şakak",
+  "pos": "NOUN",
+  "meaning": "gözle kulak arası",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şarkı",
+  "pos": "NOUN",
+  "meaning": "sözlü ezgi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şarkiye",
+  "pos": "NOUN",
+  "meaning": "doğuyla ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Şarkiye",
+  "pos": "ADJ",
+  "meaning": "doğuyla ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şayan",
+  "pos": "NOUN",
+  "meaning": "değer, layık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şehir",
+  "pos": "NOUN",
+  "meaning": "kent",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şekil",
+  "pos": "NOUN",
+  "meaning": "biçim",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şerait",
+  "pos": "NOUN",
+  "meaning": "şartlar, koşullar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şilte",
+  "pos": "NOUN",
+  "meaning": "yere serilen ince yatak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şimdilik",
+  "pos": "ADV",
+  "meaning": "şu an için",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "taht",
+  "pos": "NOUN",
+  "meaning": "hükümdar koltuğu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "takarrüb",
+  "pos": "NOUN",
+  "meaning": "yaklaşma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tane",
+  "pos": "NOUN",
+  "meaning": "adet; tek parça",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tanı",
+  "pos": "VERB",
+  "meaning": "tanımak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tarihî",
+  "pos": "ADJ",
+  "meaning": "tarihle ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tarihiye",
+  "pos": "NOUN",
+  "meaning": "tarihle ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tasavvur",
+  "pos": "NOUN",
+  "meaning": "zihinde canlandırma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tasvir",
+  "pos": "NOUN",
+  "meaning": "betimleme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tatlı",
+  "pos": "ADJ",
+  "meaning": "şeker tadında; hoş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tava",
+  "pos": "NOUN",
+  "meaning": "saplı pişirme kabı; onda pişen yemek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tavır",
+  "pos": "NOUN",
+  "meaning": "davranış",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tavsiye",
+  "pos": "NOUN",
+  "meaning": "öğüt, önerme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tayin",
+  "pos": "NOUN",
+  "meaning": "belirleme; atama",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "taze",
+  "pos": "NOUN",
+  "meaning": "genç kadın",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "taze",
+  "pos": "ADJ",
+  "meaning": "yeni, bayatlamamış",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tecrübe",
+  "pos": "NOUN",
+  "meaning": "deneyim",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tedkik",
+  "pos": "NOUN",
+  "meaning": "inceleme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tefekkür",
+  "pos": "NOUN",
+  "meaning": "derin düşünme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tekâmül",
+  "pos": "NOUN",
+  "meaning": "olgunlaşma, gelişme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "telakki",
+  "pos": "NOUN",
+  "meaning": "anlayış, görüş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "temas",
+  "pos": "NOUN",
+  "meaning": "değme; görüşme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "temâşâ",
+  "pos": "NOUN",
+  "meaning": "seyretme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "temel",
+  "pos": "NOUN",
+  "meaning": "yapının dayandığı alt bölüm; esas",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "temiz",
+  "pos": "ADJ",
+  "meaning": "kirli olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tencere",
+  "pos": "NOUN",
+  "meaning": "yemek pişirme kabı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "teneffüs",
+  "pos": "NOUN",
+  "meaning": "soluk alma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tenevvür",
+  "pos": "NOUN",
+  "meaning": "aydınlanma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tepe",
+  "pos": "NOUN",
+  "meaning": "yüksekçe yer; en üst",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "terakkiyat",
+  "pos": "NOUN",
+  "meaning": "ilerlemeler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "terbiye",
+  "pos": "NOUN",
+  "meaning": "eğitim, yetiştirme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tesadüf",
+  "pos": "NOUN",
+  "meaning": "rastlantı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "test",
+  "pos": "NOUN",
+  "meaning": "testi: toprak su kabı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "teşbih",
+  "pos": "NOUN",
+  "meaning": "benzetme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "teşekkül",
+  "pos": "NOUN",
+  "meaning": "kurulma; kuruluş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "teşkilât",
+  "pos": "NOUN",
+  "meaning": "örgüt",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "teşvik",
+  "pos": "NOUN",
+  "meaning": "isteklendirme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tetebbuât",
+  "pos": "NOUN",
+  "meaning": "araştırmalar, incelemeler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tetkîk",
+  "pos": "NOUN",
+  "meaning": "inceleme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tombul",
+  "pos": "ADJ",
+  "meaning": "etine dolgun",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "topla",
+  "pos": "VERB",
+  "meaning": "toplamak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "torun",
+  "pos": "NOUN",
+  "meaning": "çocuğunun çocuğu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Trakya",
+  "pos": "PROPN",
+  "meaning": "Türkiye'nin Avrupa'daki bölgesi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "türbe",
+  "pos": "NOUN",
+  "meaning": "üstü yapılı mezar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "türlü",
+  "pos": "ADJ",
+  "meaning": "çeşitli",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "uç",
+  "pos": "NOUN",
+  "meaning": "bitiş noktası, kenar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "uçuk",
+  "pos": "ADJ",
+  "meaning": "(renk) soluk",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ufacık",
+  "pos": "ADJ",
+  "meaning": "çok küçük",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "uğra",
+  "pos": "VERB",
+  "meaning": "uğramak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "umumi",
+  "pos": "ADJ",
+  "meaning": "genel",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "umumiye",
+  "pos": "ADJ",
+  "meaning": "genel",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "üdeba",
+  "pos": "NOUN",
+  "meaning": "edebiyatçılar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ürk",
+  "pos": "VERB",
+  "meaning": "korkup sıçramak, çekinmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vahim",
+  "pos": "ADJ",
+  "meaning": "çok kötü, tehlikeli",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vaka",
+  "pos": "NOUN",
+  "meaning": "olay",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "valide",
+  "pos": "NOUN",
+  "meaning": "anne",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vapur",
+  "pos": "NOUN",
+  "meaning": "buharlı gemi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vatan",
+  "pos": "NOUN",
+  "meaning": "yurt",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "velvele",
+  "pos": "NOUN",
+  "meaning": "gürültü, bağrışma",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vesâik",
+  "pos": "NOUN",
+  "meaning": "belgeler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "veya",
+  "pos": "CCONJ",
+  "meaning": "ya da",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vilâyât",
+  "pos": "NOUN",
+  "meaning": "iller",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Vilâyât",
+  "pos": "NOUN",
+  "meaning": "iller",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vilâyet",
+  "pos": "NOUN",
+  "meaning": "il",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ya",
+  "pos": "CCONJ",
+  "meaning": "ya da",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yabancı",
+  "pos": "ADJ",
+  "meaning": "başka yerden olan, tanınmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yahut",
+  "pos": "CCONJ",
+  "meaning": "ya da",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yakın",
+  "pos": "NOUN",
+  "meaning": "uzak olmayan yer ya da zaman",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yalnız",
+  "pos": "ADP",
+  "meaning": "yalnızca, sadece",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yalvar",
+  "pos": "VERB",
+  "meaning": "yalvarmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yan",
+  "pos": "VERB",
+  "meaning": "yanmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yan",
+  "pos": "ADJ",
+  "meaning": "yanında olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yanak",
+  "pos": "NOUN",
+  "meaning": "yüzün iki yanı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yastık",
+  "pos": "NOUN",
+  "meaning": "başın altına konan yumuşak eşya",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yavaş",
+  "pos": "ADJ",
+  "meaning": "hızlı olmayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yaz",
+  "pos": "NOUN",
+  "meaning": "en sıcak mevsim",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yazı",
+  "pos": "NOUN",
+  "meaning": "yazılmış şey",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yedinci",
+  "pos": "NUM",
+  "meaning": "sırada yedi olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yeniden",
+  "pos": "ADV",
+  "meaning": "bir daha",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yetiş",
+  "pos": "VERB",
+  "meaning": "yetişmek; yetiştirmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yığın",
+  "pos": "NOUN",
+  "meaning": "üst üste konmuş küme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yıka",
+  "pos": "VERB",
+  "meaning": "yıkamak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yırt",
+  "pos": "VERB",
+  "meaning": "yırtmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yirmi",
+  "pos": "NUM",
+  "meaning": "20 sayısı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yoksa",
+  "pos": "ADV",
+  "meaning": "öyle değilse; acaba",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yorgun",
+  "pos": "ADJ",
+  "meaning": "yorulmuş",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yukarı",
+  "pos": "NOUN",
+  "meaning": "üst taraf",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yumuşaklık",
+  "pos": "NOUN",
+  "meaning": "yumuşak olma durumu",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Yunan",
+  "pos": "PROPN",
+  "meaning": "Yunanistan'la ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yuvarla",
+  "pos": "VERB",
+  "meaning": "yuvarlamak; yuvarlanmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yün",
+  "pos": "NOUN",
+  "meaning": "koyun tüyü",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yüz",
+  "pos": "VERB",
+  "meaning": "suda ilerlemek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zavallı",
+  "pos": "NOUN",
+  "meaning": "acınacak durumda olan kişi",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zayıf",
+  "pos": "ADJ",
+  "meaning": "ince; güçsüz",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zeki",
+  "pos": "ADJ",
+  "meaning": "akıllı, çabuk kavrayan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zengin",
+  "pos": "ADJ",
+  "meaning": "parası, malı çok olan",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zevât",
+  "pos": "NOUN",
+  "meaning": "kişiler, kimseler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zevk",
+  "pos": "NOUN",
+  "meaning": "hoşa giden duygu; beğeni",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ziya",
+  "pos": "NOUN",
+  "meaning": "ışık",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Ziya",
+  "pos": "PROPN",
+  "meaning": "erkek adı",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ziyâde",
+  "pos": "ADV",
+  "meaning": "çok, fazla",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zuhûr",
+  "pos": "NOUN",
+  "meaning": "ortaya çıkma",
+  "confidence": "high",
+  "source": "model"
+ }
+]

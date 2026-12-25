@@ -66,7 +66,7 @@ export const LESSONS = [
 
   { id: 'unluler', title: 'Ünlüleri bulmak', letters: [], pick: { min: 3 }, cards: [
     card('Ünlü yazan dört harf', 'Türkçedeki sekiz ünlüyü dört harf paylaşır. [[ا]]: a, e. [[و]]: o, ö, u, ü. [[ى]]: ı, i. Sondaki [[ه]]: e, a.', 'ا و ى ه'),
-    card('Kelime ünlüyle başlıyorsa', 'Başta hep bir elif durur. Yalnız elif: a ya da e. [[او]]: o, ö, u, ü. [[اي]]: ı, i, bazen e. Örnek: [[اولان]] “olan”, [[ايدى]] “idi”.', 'اولان ايدى'),
+    card('Kelime ünlüyle başlıyorsa', 'Türkçe kelimelerde başta hep bir elif durur. Yalnız elif: a ya da e. [[او]]: o, ö, u, ü. [[اي]]: ı, i, bazen e. Örnek: [[اولان]] “olan”, [[ايدى]] “idi”.', 'اولان ايدى'),
     card('Tahmin etmek yöntemin parçası', 'Önce ünsüzleri oku, sonra Türkçede hangi kelimeye uyduğunu düşün. [[اولدى]] kelimesinde ünsüzler l ve d: “oldu”. Usta okurlar da böyle okur.', 'اولدى'),
   ], quiz: [ask('Baştaki [[او]] hangi ünlülerden biri olabilir?', ['o, ö, u, ü', 'a, e', 'ı, i'], 'Elif yer tutar, sesi vav söyler.')] },
 
@@ -134,7 +134,7 @@ export const LESSONS = [
   ], quiz: [ask('[[طوغرو]] nasıl okunur?', ['doğru', 'tuğra', 'toplu'], 'Baştaki [[ط]] burada d okunur.')] },
 
   { id: 'son-harfler', title: 'Son harfler ve hemze', letters: ['ث', 'ذ', 'ئ', 'آ'], cards: [
-    card('Peltek harfler', '[[ث]] s, [[ذ]] z okunur. Yalnız Arapça kelimelerde bulunurlar.', 'ث ذ'),
+    card('Peltek harfler', '[[ث]] s, [[ذ]] z okunur. Hemen hep Arapça kelimelerde bulunurlar.', 'ث ذ'),
     card('Medli elif', '[[آ]] kelime başındaki a sesidir: [[آى]] “ay”. Birçok baskıda dalga konmaz, düz elif görürsün.', 'آ آى'),
     card('Hemze', '[[ء]] ya da [[ئ]] iki ünlüyü ayırır: [[عائله]] “aile”, [[دائر]] “dair”. Bazen elif ya da vav üstünde de durur: [[مؤثر]] “müessir”.', 'عائله دائر'),
     card('Bütün harfler tamam', 'Artık matbu bir metindeki her harfi tanıyorsun. Bundan sonrası hız ve kelime tanıma.', 'ا ب ت'),

@@ -17,7 +17,7 @@ function explain(data, e, given, grade) {
     return `${grade === 'right' ? '' : `Seçtiğin: ${g ? `${esc(g.name)} ${ar(g.ch)}` : ''}. Doğrusu: `}<b>${esc(l.name)}</b> ${ar(l.ch)}. ${esc(l.tip)}`
   }
   const w = data.word(e.word)
-  return `${ar(w.arabic)} <b class="latin">${esc(w.latin)}</b>${w.meaning && w.meaning !== w.latin ? `: ${esc(w.meaning)}` : ''}${grade === 'near' ? '. Türkçe harflere dikkat et.' : ''}`
+  return `${ar(w.arabic)} <b class="latin">${esc(w.latin)}</b>${w.old && w.meaning ? `: ${esc(w.meaning)}` : ''}${grade === 'near' ? '. Türkçe harflere dikkat et.' : ''}`
 }
 
 export function runSession(root, { data, title, steps, onAnswer, onDone, exit }) {
