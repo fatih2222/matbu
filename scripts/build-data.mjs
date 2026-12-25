@@ -13,13 +13,13 @@ const help = new Map(read('sentences/modern.json').map((s) => [s.id, s])) // mod
 const corpus = readCorpus()
 // Punctuation glued to a word by the corpus ("”le", "parlaklık,") is not part of its reading.
 for (const s of corpus) for (const t of s.tokens) if (!t.punct) for (const k of ['latin', 'lemma']) if (t[k]) t[k] = t[k].replace(/[()“”"]/g, '').replace(/[,;.]+$/, '') || t[k]
-// Hand-checked corrections. `readings`: the Arabic word is clear and the corpus' Latin is wrong (`feats` when its grammar changes too). `spellings`: right, though the letter rules do not expect them. `misprints`: printed wrongly in the source, so never taught.
+// Hand-checked corrections. `readings`: the Arabic word is clear and the corpus' Latin is wrong (`feats` when its grammar changes too, `all` for every occurrence in the sentence). `spellings`: right, though the letter rules do not expect them. `misprints`: printed wrongly in the source, so never taught.
 const corrections = read('corrections.json'), spellings = new Set(corrections.spellings), misprints = new Set(corrections.misprints)
 for (const c of corrections.readings) {
   let hits = corpus.find((s) => s.id === c.id)?.tokens.filter((t) => t.latin === c.corpus) || []
-  if (hits.length > 1) hits = hits.filter((t) => !plausible(t.latin, t.arabic || ''))
-  if (hits.length !== 1) throw new Error(`corrections.json: ${c.id} ${c.corpus} matches ${hits.length} words`)
-  Object.assign(hits[0], { latin: c.latin, lemma: c.lemma, pos: c.pos, ...(c.feats === undefined ? {} : { feats: c.feats }) })
+  if (hits.length > 1 && !c.all) hits = hits.filter((t) => !plausible(t.latin, t.arabic || ''))
+  if (c.all ? !hits.length : hits.length !== 1) throw new Error(`corrections.json: ${c.id} ${c.corpus} matches ${hits.length} words`)
+  for (const t of hits) Object.assign(t, { latin: c.latin, lemma: c.lemma, pos: c.pos, ...(c.feats === undefined ? {} : { feats: c.feats }) })
 }
 const group = (c) => (c === 'ي' ? 'ى' : 'أإ'.includes(c) ? 'آ' : 'ؤء'.includes(c) ? 'ئ' : c === 'ة' ? 'ه' : 'گڭ'.includes(c) ? 'ك' : c)
 const stageOf = new Map(LESSONS.flatMap((l, i) => l.letters.map((c) => [c, i])))
@@ -42,7 +42,7 @@ for (const s of corpus) for (const t of s.tokens) {
 // Izafet phrases ("nazar-ı dikkat"): two neighbouring words, the first ending in -ı/-i, both spelled plausibly.
 for (const s of corpus) s.tokens.forEach((t, i) => {
   const n = s.tokens[i + 1]
-  if (!t.key || !n?.key || !/[^-]-y?[ıiuü]$/.test(t.latin) || n.latin.includes('-')) return
+  if (!t.key || !n?.key || n.latin.includes(' ') || !/[^-]-y?[ıiuü]$/.test(t.latin) || n.latin.includes('-')) return
   const latin = `${lower(t)} ${lower(n)}`, arabic = `${t.arabic} ${n.arabic}`, key = `${normLatin(latin)}|${arabic}`
   const w = words.get(key) || { latin, arabic, lemma: latin, pos: 'PHRASE', count: 0, sid: s.id }
   w.count++; words.set(key, w)

@@ -898,7 +898,7 @@
  {
   "lemma": "geniş",
   "pos": "ADJ",
-  "meaning": "eni çok olan",
+  "meaning": "eni çok olan; rahat, kaygısız",
   "confidence": "high",
   "source": "model"
  },
@@ -1136,7 +1136,7 @@
  {
   "lemma": "hele",
   "pos": "ADV",
-  "meaning": "özellikle; hiç değilse",
+  "meaning": "özellikle; sonunda",
   "confidence": "high",
   "source": "model"
  },
@@ -1388,7 +1388,7 @@
  {
   "lemma": "imza",
   "pos": "NOUN",
-  "meaning": "yazıya konan ad işareti",
+  "meaning": "yazıya atılan ad; yazar",
   "confidence": "high",
   "source": "model"
  },
@@ -1612,7 +1612,7 @@
  {
   "lemma": "kalem",
   "pos": "NOUN",
-  "meaning": "yazı aracı",
+  "meaning": "yazı aracı; yazar",
   "confidence": "high",
   "source": "model"
  },
@@ -1948,7 +1948,7 @@
  {
   "lemma": "maden",
   "pos": "NOUN",
-  "meaning": "metal; yeraltı zenginliği",
+  "meaning": "metal; maden ocağı",
   "confidence": "high",
   "source": "model"
  },
@@ -2263,7 +2263,7 @@
  {
   "lemma": "muhtıra",
   "pos": "NOUN",
-  "meaning": "uyarı ya da bilgi yazısı",
+  "meaning": "uyarı ya da bilgi yazısı; not",
   "confidence": "high",
   "source": "model"
  },
@@ -3264,7 +3264,7 @@
  {
   "lemma": "taze",
   "pos": "ADJ",
-  "meaning": "yeni, bayatlamamış",
+  "meaning": "genç, körpe; yeni",
   "confidence": "high",
   "source": "model"
  },
@@ -3376,7 +3376,7 @@
  {
   "lemma": "tesadüf",
   "pos": "NOUN",
-  "meaning": "rastlantı",
+  "meaning": "rastlama; denk gelme",
   "confidence": "high",
   "source": "model"
  },
@@ -3607,7 +3607,7 @@
  {
   "lemma": "ya",
   "pos": "CCONJ",
-  "meaning": "ya da",
+  "meaning": "peki ya, ya eğer",
   "confidence": "high",
   "source": "model"
  },
@@ -3852,7 +3852,7 @@
  {
   "lemma": "Ziya",
   "pos": "PROPN",
-  "meaning": "erkek adı",
+  "meaning": "erkek adı; ışık",
   "confidence": "high",
   "source": "model"
  },
