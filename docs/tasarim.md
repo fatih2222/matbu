@@ -21,9 +21,9 @@ Metin kontrastı en az 4.5:1; ölçerken arkadaki ışık (`--glow-1`) da hesaba
 
 - `--lamp`: sayfanın tepesinden düşen ışık. Üst çubuk aynı ışığı taşır, bu yüzden arada ek yeri görünmez. `--halo`: dört sekme ekranında sağ üstteki ince yay; akan metnin arkasına gelmez.
 - `--orb`: okunan kelimenin ya da metnin arkasındaki yumuşak ışık. `--thread`: iki ucu sönen ince altın çizgi.
-- `.ring`: kısa kelime lambanın halkası içinde durur; çizgiye değecek uzun kelimede halka çizilmez.
+- Kullanıcı görünümü "Kuran uygulaması gibi" buldu (2026-12-25): hilal, büyük yıldız ve kelime çevresinde altın halka kullanılmaz.
 - `.node`: ışık noktası. Boş halka: henüz değil; dolu ve onaylı: bitti; parlayan halka: sıradaki.
-- `star` (`js/ui/dom.js`): sekiz köşeli yıldız, iki ince çizgi arasında metni ya da ekranı kapatır; bitiş ekranında halkanın içindedir. Metnin arkasına konmaz.
+- `star` (`js/ui/dom.js`): sekiz köşeli yıldız, iki ince çizgi arasında metni ya da ekranı kapatır, yalnız küçük hâliyle. Bitiş ekranında açık kitap durur. Metnin arkasına konmaz.
 
 ## Yazı
 
@@ -41,7 +41,7 @@ Metin kontrastı en az 4.5:1; ölçerken arkadaki ışık (`--glow-1`) da hesaba
 
 ## Simge
 
-`icons/icon.svg`: gece laciverti üstünde üç şekil: hilal, ondan inen ışık, açık kitap. 24 px'te de okunur. `icon-192`, `icon-512`: köşeleri yuvarlak; `icon-180` (iPhone) ve `icon-maskable-512` (Android): zemin kenara kadar, şekiller yuvarlak maskenin içinde.
+`icons/icon.svg`: gece laciverti üstünde üç şekil: okuma lambası, ondan inen ışık, açık kitap. 24 px'te de okunur. `icon-192`, `icon-512`: köşeleri yuvarlak; `icon-180` (iPhone) ve `icon-maskable-512` (Android): zemin kenara kadar, şekiller yuvarlak maskenin içinde.
 
 ## Hareket
 

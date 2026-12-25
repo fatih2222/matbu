@@ -30,8 +30,8 @@ export const icon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="t
 const STAR = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3L19.8 6.8L25.2 6.8L25.2 12.2L29 16L25.2 19.8L25.2 25.2L19.8 25.2L16 29L12.2 25.2L6.8 25.2L6.8 19.8L3 16L6.8 12.2L6.8 6.8L12.2 6.8Z"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>'
 /** The eight-pointed star that closes a text or a screen. */
 export const star = `<div class="star" aria-hidden="true">${STAR}</div>`
-/** A finished run: the star in the ring of the lamp, title and result. */
-export const finished = (title, text) => `<div class="score-card"><span class="orb">${STAR}</span><p class="pill accent">Tamamlandı</p><h1>${esc(title)}</h1><p class="text">${esc(text)}</p></div>`
+/** A finished run: an open book in the light, title and result. */
+export const finished = (title, text) => `<div class="score-card"><span class="orb">${icon('book')}</span><p class="pill accent">Tamamlandı</p><h1>${esc(title)}</h1><p class="text">${esc(text)}</p></div>`
 /** A point of light in front of a list line: '' not yet, 'done', 'next'. */
 export const node = (state = '', label = '') => `<span class="node ${state}">${state === 'done' ? icon('check') : ''}${label ? `<span class="sr">${label}</span>` : ''}</span>`
 /** `track`: progress that takes the place of the title, which stays for screen readers. */

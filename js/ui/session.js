@@ -61,10 +61,9 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit })
     const script = e.kind === 'spell' || (!!e.options && e.options.every((o) => /^[\u0600-\u06ff\s]+$/.test(plain(o)))) // the options are Ottoman words
     const label = (o) => script ? ar(plain(o)) : rich(o)
     const optCls = `${short ? 'short' : ['quiz', 'line'].includes(e.kind) || (e.kind === 'read' && e.options.some((o) => o.length > 10)) || (e.kind === 'spell' && e.options.some((o) => letters(o).length > 5)) ? 'one' : ''}${script ? ' script' : ''}`
-    const ring = ['read', 'type'].includes(e.kind) ? w.arabic.length < 9 : e.kind === 'spell' && w.latin.length < 11 // longer words would cross the line
     const answer = e.options ? `<div class="options ${optCls}">${e.options.map((o, i) => `<button class="opt" data-do="pick" data-i="${i}">${label(o)}</button>`).join('')}</div>`
       : `<form><label class="sr" for="typed">Okunuşu</label><input id="typed" class="type" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Latin harfleriyle"><div class="dock"><div class="row"><button type="button" class="btn quiet" data-do="unknown">Bilmiyorum</button><button class="btn primary" data-do="submit" disabled>Kontrol et</button></div></div></form>`
-    const thingCls = e.kind === 'line' || e.kind === 'gap' ? 'print-strip' : ring ? 'ring' : ''
+    const thingCls = e.kind === 'line' || e.kind === 'gap' ? 'print-strip' : ''
     frame(`${QUESTION[e.kind] ? `<p class="ask">${QUESTION[e.kind]}</p>` : ''}<div class="thing${thingCls ? ` ${thingCls}` : ''}">${thing}</div><div class="answer">${answer}</div>`, 'ex')
     const input = root.querySelector('.type')
     if (input) {
