@@ -5,6 +5,7 @@ import { addWord, markKnown } from '../engine/progress.js'
 import { strength } from '../engine/course.js'
 import { letters } from '../engine/text.js'
 import { isKnown } from '../engine/srs.js'
+import { speakButton } from './speak.js'
 import { arabicText, dictionaryForm, POS } from './read.js'
 
 const LIMIT = 40, LEVEL = ['', 'yeni', 'oturuyor', 'biliyorsun']
@@ -16,7 +17,7 @@ const row = (state) => (w) => { const s = strength(state, `k:${w.id}`)
 export function dictionary(root, { data, store }) {
   const state = store.get()
   const mine = Object.entries(state.cards).filter(([id]) => id.startsWith('k:') && data.word(id.slice(2))).sort((a, b) => b[1].last - a[1].last).map(([id]) => data.word(id.slice(2)))
-  root.innerHTML = `${bar('Sözlük')}<label class="sr" for="find">Kelime ara</label><input id="find" class="type" type="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Okunuş ya da anlam ara" value="${esc(query)}"><div class="results" aria-live="polite"></div>`
+  root.innerHTML = `${bar('Sözlük', { right: '<a class="btn quiet" href="#/rehber">Rehber</a>' })}<label class="sr" for="find">Kelime ara</label><input id="find" class="type" type="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Okunuş ya da anlam ara" value="${esc(query)}"><div class="results" aria-live="polite"></div>`
   const input = root.querySelector('input'), box = root.querySelector('.results')
   const draw = () => {
     query = input.value
@@ -36,7 +37,7 @@ export function entry(root, { data, store, id }) {
   const name = (c) => data.letter(c === 'ي' ? 'ى' : c)?.name
   const paint = () => {
     const state = store.get(), card = state.cards[key], known = isKnown(card), s = strength(state, key)
-    root.innerHTML = `${bar('Kelime', { left, h1: false })}<section class="stage"><div class="show">${ar(w.arabic)}</div><h1 class="latin">${esc(w.latin)}</h1>
+    root.innerHTML = `${bar('Kelime', { left, h1: false })}<section class="stage"><div class="show">${ar(w.arabic)}</div><div class="verdict"><h1 class="latin">${esc(w.latin)}</h1>${speakButton(w.latin)}</div>
       <p class="text">${sense(w)} ${w.meaning ? (w.sure === 'low' ? badge.unsure : badge.ai) : ''}</p>
       <dl class="facts">${w.pos !== 'PHRASE' && dictionaryForm(w) !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(dictionaryForm(w))}</dd>` : ''}${POS[w.pos] ? `<dt>Türü</dt><dd>${POS[w.pos]}</dd>` : ''}
         ${w.pos === 'PHRASE' ? '' : `<dt>Harfleri</dt><dd>${letters(w.arabic).map((c) => name(c) ? `<a href="#/harfler/${encodeURIComponent(c === 'ي' ? 'ى' : c)}">${esc(name(c))}</a>` : esc(c)).join(', ')}</dd>`}${s ? `<dt>Durumu</dt><dd>${{ 1: 'Yeni öğreniyorsun', 2: 'Oturuyor', 3: 'Biliyorsun' }[s]}</dd>` : ''}</dl>

@@ -22,3 +22,6 @@
 - **Günlük hedef** `settings.goal` (10/20/40). `state.days` her cevabı ve ilk kez okunan her cümleyi sayar.
 - **Serbest çalışma** (`practiceSession`): satir, harf, anlam, yaz, zor. Doğru cevap zamanı gelmemiş kartı ilerletmez, yanlış cevap hemen işler (`practise`).
 - **Satır okuma** (`lines.js`): derlemden 3-6 kelimelik satırlar; `find` kelimeyi satırda bul, `line` okunuşunu seç, `gap` eksik kelimeyi yaz.
+- **Rehber** (`guide.js`): konular düz veri; Rumi tarih kesin, Hicri yıl hesapla ve yaklaşık. **Kendi metnin** (`mytext.js`): derlemde arar, isim eklerini tahmin eder,
+  tahmini işaretler; metinler yalnız cihazda (`matbu.texts`). **Harf çizme** (`trace.js`): çizimi harfin maskesiyle karşılaştırır, `TOLERANCE` tek ayar. **Eşleştirme** (`match.js`).
+- **Sesli okuma** (`js/ui/speak.js`): yalnız cihazdaki Türkçe ses; yoksa düğme gizli kalır.

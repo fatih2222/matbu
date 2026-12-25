@@ -1,5 +1,6 @@
 {
  "readings": [
+  {"id": "nes_tn_55", "corpus": "Atafet", "latin": "Atıfet", "lemma": "Atıfet", "pos": "PROPN"},
   {"id": "nes_tn_74", "corpus": "mektup", "latin": "mektep", "lemma": "mektep", "pos": "NOUN"},
   {"id": "nes_tn_79", "corpus": "hissiyat-ı", "latin": "hassasiyet-i", "lemma": "hassasiyet", "pos": "NOUN"},
   {"id": "nes_tn_14", "corpus": "evveliyatta", "latin": "evveliyette", "lemma": "evveliyet", "pos": "NOUN"},

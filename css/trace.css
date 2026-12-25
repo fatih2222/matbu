@@ -1,0 +1,17 @@
+/* Harf çizme */
+:root { --trace-model: color-mix(in srgb, var(--ink) 22%, var(--surface)); }
+.trace-letters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; direction: rtl; }
+.trace-letters a { height: 64px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 6px; color: var(--ink); font-size: 32px; line-height: 1; text-decoration: none; }
+.trace-letters a:active { background: var(--surface-sunk); }
+.trace-steps { display: flex; border: 1px solid var(--rule-strong); border-radius: 6px; margin: -8px 0 12px; }
+.trace-steps button { flex: 1 1 0; min-width: 0; min-height: 48px; border-radius: 5px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-muted); }
+.trace-steps button.did { color: var(--accent); }
+.trace-steps button.did::after { content: ''; display: block; width: 6px; height: 6px; margin: 2px auto -8px; border-radius: 50%; background: currentColor; }
+.trace-steps [aria-pressed="true"], .trace-steps [aria-pressed="true"].did { background: var(--accent); color: var(--on-accent); }
+.trace-pad { aspect-ratio: 1; max-width: min(100%, 56dvh); margin: 0 auto; background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; }
+.trace-pad canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.trace-say { min-height: 52px; padding: 12px 0; text-align: center; }
+.trace-say.good { color: var(--accent); font-weight: 600; }
+.trace-say.almost, .trace-say.again { color: var(--rubric); }
+.trace .row .primary { width: auto; flex: 1.6; }
+.trace .row + .row { margin-top: 4px; }

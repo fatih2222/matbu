@@ -194,6 +194,8 @@ body.focus main { padding-bottom: 32px; }
 .words a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .words b, .words .meta { display: block; }
 .words .ar { font-size: 28px; line-height: 1.7; max-width: 50%; }
+.verdict { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.word .head .ar { margin-left: auto; }
 .facts { margin-bottom: 20px; }
 .facts dt { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-muted); margin-top: 10px; }
 .goal { display: block; margin-top: 12px; color: inherit; text-decoration: none; }

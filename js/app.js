@@ -9,10 +9,14 @@ import { settings, sources } from './ui/settings.js'
 import { drill, exam, practice } from './ui/practice.js'
 import { dictionary, entry } from './ui/dictionary.js'
 import { progress } from './ui/progress.js'
+import { guide } from './ui/guide.js'
+import { mytext } from './ui/mytext.js'
+import { trace } from './ui/trace.js'
+import { match } from './ui/match.js'
 
 const root = document.getElementById('app'), tabs = document.getElementById('tabs')
-const SCREENS = { home: learn.home, lessons: learn.lessons, lesson: learn.lesson, review: learn.review, letters: learn.letters, reader: read.list, sentence: read.sentence, passage: read.passage, settings, sources, practice, drill, exam, dictionary, entry, progress }
-const TABS = [['#/', 'home', 'Bugün', ['home', 'progress', 'settings', 'sources']], ['#/dersler', 'lessons', 'Dersler', ['lessons', 'letters', 'exam']], ['#/calis', 'practice', 'Çalış', ['practice', 'drill', 'review']], ['#/oku', 'reader', 'Oku', ['reader']], ['#/sozluk', 'dictionary', 'Sözlük', ['dictionary', 'entry']]]
+const SCREENS = { home: learn.home, lessons: learn.lessons, lesson: learn.lesson, review: learn.review, letters: learn.letters, reader: read.list, sentence: read.sentence, passage: read.passage, settings, sources, practice, drill, exam, dictionary, entry, progress, guide, mytext, trace, match }
+const TABS = [['#/', 'home', 'Bugün', ['home', 'progress', 'settings', 'sources']], ['#/dersler', 'lessons', 'Dersler', ['lessons', 'letters', 'exam']], ['#/calis', 'practice', 'Çalış', ['practice', 'drill', 'review', 'trace', 'match']], ['#/oku', 'reader', 'Oku', ['reader', 'mytext']], ['#/sozluk', 'dictionary', 'Sözlük', ['dictionary', 'entry', 'guide']]]
 const demo = new URLSearchParams(location.search).has('demo')
 let data, store, cleanup
 

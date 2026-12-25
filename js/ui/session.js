@@ -3,6 +3,7 @@ import { ar, bar, esc, icon, on, rich } from './dom.js'
 import { check, shapes } from '../engine/exercises.js'
 import { letters } from '../engine/text.js'
 import { lineArabic, lineLatin } from '../engine/lines.js'
+import { speakButton } from './speak.js'
 
 const QUESTION = { sound: 'Bu hangi harf?', glyph: 'Bu harfi bul', read: 'Nasıl okunur?', spell: 'Hangisi böyle yazılır?', type: 'Okunuşunu yaz', build: 'Harfleri sırala', quiz: '', line: 'Bu satır nasıl okunur?', find: 'Satırda bu kelimeye dokun', gap: 'Eksik kelimeyi yaz' }
 
@@ -51,7 +52,7 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit, r
     })
     root.querySelectorAll('.spots button').forEach((b, i) => { b.disabled = true; if (i === e.answer) b.classList.add('right'); else if (i === given) b.classList.add('wrong') })
     root.querySelectorAll('.tiles button, .type, [data-do=unknown], [data-do=submit], [data-do=undo]').forEach((b) => { b.disabled = true })
-    root.querySelector('.stage').insertAdjacentHTML('beforeend', `<div class="feedback ${good ? '' : 'wrong'}" role="status"><h2>${good ? (grade === 'near' ? 'Neredeyse.' : 'Doğru.') : 'Bu değil.'}</h2><p class="text">${explain(data, e, given, grade)}</p><button class="btn primary" data-do="next">Devam et</button></div>`)
+    root.querySelector('.stage').insertAdjacentHTML('beforeend', `<div class="feedback ${good ? '' : 'wrong'}" role="status"><div class="verdict"><h2>${good ? (grade === 'near' ? 'Neredeyse.' : 'Doğru.') : 'Bu değil.'}</h2>${e.line ? speakButton(lineLatin(e.line)) : e.word ? speakButton(data.word(e.word).latin) : ''}</div><p class="text">${explain(data, e, given, grade)}</p><button class="btn primary" data-do="next">Devam et</button></div>`)
     const b = root.querySelector('[data-do=next]'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' })
   }
 

@@ -73,6 +73,6 @@ export function review(root, { data, store }) {
 
 export function letters(root, { data, id }) {
   const l = id && data.letter(id)
-  root.innerHTML = l ? `${bar('Harf', { left: `<a class="icon" href="#/harfler" aria-label="Geri">${icon('back')}</a>`, h1: false })}<section class="stage">${letterCard(l)}</section>`
+  root.innerHTML = l ? `${bar('Harf', { left: `<a class="icon" href="#/harfler" aria-label="Geri">${icon('back')}</a>`, h1: false })}<section class="stage">${letterCard(l)}<a class="btn" href="#/ciz/${encodeURIComponent(l.ch)}">Bu harfi çiz</a></section>`
     : `${bar('Harf tablosu', { left: `<a class="icon" href="#/dersler" aria-label="Geri">${icon('back')}</a>` })}<table class="table"><tr class="meta"><th>Harf</th><th>Adı</th><th>Sesi</th></tr>${data.letters.map((x) => `<tr><td>${ar(x.ch)}</td><td><a href="#/harfler/${encodeURIComponent(x.ch)}" class="btn quiet">${esc(x.name)}</a></td><td>${esc(x.sound)}</td></tr>`).join('')}</table>`
 }

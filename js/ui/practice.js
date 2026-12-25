@@ -21,7 +21,7 @@ export function practice(root, { data, store }) {
     return ready[k] ? `<a class="card drill" href="#/calis/${k}"><span><b>${title}</b><span class="meta">${text}</span></span>${icon('go')}</a>` : `<div class="card drill off"><span><b>${title}</b><span class="meta">${later}</span></span></div>` }
   root.innerHTML = `${bar('Çalış')}
     <a class="card next" href="#/tekrar"><p class="eyebrow">Tekrar</p><h2>${due ? `${due} kart hazır` : 'Şimdilik kart yok'}</h2><p class="meta">${due ? 'Öğrendiklerini unutmadan önce tekrar et.' : 'Zamanı gelen kartlar burada çıkar.'}</p>${due ? '<span class="btn primary">Tekrara başla</span>' : ''}</a>
-    <div class="section"><span class="eyebrow">Serbest çalışma</span></div><div class="drills">${PRACTICE.map(row).join('')}</div>`
+    <div class="section"><span class="eyebrow">Serbest çalışma</span></div><div class="drills">${PRACTICE.map(row).join('')}${[['#/eslestir', 'Eşleştirme', 'Kelimeyi okunuşuyla ya da anlamıyla eşle'], ['#/ciz', 'Harf çizme', 'Harfleri parmağınla yaz'], ['#/rehber/sayi-calis', 'Rakamlar', 'Sayıları ve yılları oku']].map(([href, title, about]) => `<a class="card drill" href="${href}"><span><b>${title}</b><span class="meta">${about}</span></span>${icon('go')}</a>`).join('')}</div>`
 }
 
 export function drill(root, { data, store, id }) {

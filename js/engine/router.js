@@ -1,5 +1,5 @@
-// Hash routes: #/ #/calis #/calis/<kind> #/sinav/<unit> #/sozluk #/sozluk/<word> #/ilerleme #/dersler #/ders/<id> #/tekrar #/oku #/oku/<id> #/parca/<id> #/harfler #/ayarlar #/kaynaklar
-const SCREENS = { '': 'home', dersler: 'lessons', ders: 'lesson', tekrar: 'review', oku: 'reader', parca: 'passage', harfler: 'letters', ayarlar: 'settings', kaynaklar: 'sources', calis: 'practice', sinav: 'exam', sozluk: 'dictionary', ilerleme: 'progress' }
+// Hash routes: #/ #/calis #/calis/<kind> #/sinav/<unit> #/sozluk #/sozluk/<word> #/ilerleme #/rehber #/rehber/<topic> #/metnim #/ciz #/ciz/<letter> #/eslestir #/dersler #/ders/<id> #/tekrar #/oku #/oku/<id> #/parca/<id> #/harfler #/ayarlar #/kaynaklar
+const SCREENS = { '': 'home', dersler: 'lessons', ders: 'lesson', tekrar: 'review', oku: 'reader', parca: 'passage', harfler: 'letters', ayarlar: 'settings', kaynaklar: 'sources', calis: 'practice', sinav: 'exam', sozluk: 'dictionary', ilerleme: 'progress', rehber: 'guide', metnim: 'mytext', ciz: 'trace', eslestir: 'match' }
 export function parseRoute(hash) {
   const [name = '', ...rest] = hash.replace(/^#?\/?/, '').split('/')
   let id = rest.join('/')

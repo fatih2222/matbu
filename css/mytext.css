@@ -1,0 +1,26 @@
+/* Kendi metnin */
+.mytext-input { display: block; width: 100%; min-height: 180px; padding: 12px 14px; background: var(--surface); border: 2px solid var(--rule-strong); border-radius: 6px; font-family: var(--read); font-size: 28px; line-height: 2; resize: vertical; margin-bottom: 8px; }
+.stage > .mytext-input + .meta { margin-bottom: 16px; }
+.row > .mytext-go { width: auto; }
+.mytexts li { display: grid; grid-template-columns: minmax(0, 1fr) 48px; align-items: center; border-bottom: 1px solid var(--rule); }
+.mytext-open { min-height: 72px; padding: 8px 0; text-align: left; min-width: 0; }
+.mytext-open .ar { display: block; font-family: var(--read); font-size: 24px; line-height: 1.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mytext-delete { width: 48px; height: 48px; display: grid; place-items: center; color: var(--ink-muted); }
+.mytext-ask { grid-column: 1 / -1; padding: 4px 0 16px; }
+.mytext-ask .row { margin-top: 8px; }
+.mytext-line { overflow-wrap: anywhere; }
+.mytext-line button { min-width: 24px; }
+.guessed { text-decoration: underline dashed var(--gilt) 2px; text-underline-offset: .35em; }
+.unknown { color: var(--ink-faint); text-decoration: underline dotted var(--rule-strong) 2px; text-underline-offset: .35em; }
+.mytext-sum { border-top: 1px solid var(--rule); padding: 14px 0 16px; }
+.mytext-entry { padding: 12px 0; border-top: 1px solid var(--rule); }
+.word.mytext-card .mytext-entry .row { margin-top: 10px; }
+.mytext-card .latin { font-size: 21px; line-height: 28px; }
+.mytext-card .head { margin-bottom: 8px; }
+.mytext-card .meta .ar { font-size: 24px; line-height: 1.6; }
+.mytext-letters { margin-top: 8px; }
+.word .mytext-letters div { display: grid; grid-template-columns: 56px 1fr; align-items: center; border-bottom: 1px solid var(--rule); }
+.word .mytext-letters dt { margin: 0; color: var(--ink); text-align: center; }
+.word .mytext-letters dt .ar { font-size: 30px; line-height: 1.7; }
+.mytext-letters dd .meta { display: block; }
+.mytext-line .unknown[aria-pressed="true"] { color: var(--ink); }

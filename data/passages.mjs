@@ -54,4 +54,62 @@ export const PASSAGES = [
   { id: 'umumi-manzara', title: 'Genel görünüş', from: from.nutuk, ids: ['nut_mk:2-10'], intro: 'Nutuk\'un başı: Birinci Dünya Savaşı\'ndan sonra ülkenin durumu. Ağır kelimeler çok, bugünkü Türkçesine bakmaktan çekinme.', quiz: [
     ask('Millet ne hâldedir?', ['Yorgun ve fakir', 'Umutlu ve zengin', 'Kararsız ama güçlü'], '“Millet yorgun ve fakir bir halde.”'),
     ask('“Mütareke” ne demektir?', ['Ateşkes', 'Seçim', 'Toplantı'], '“Şerâiti ağır bir mütarekenâme”: koşulları ağır bir ateşkes belgesi.')] },
+  // Second group: the shorter episodes between and after the ones above.
+  { id: 'bu-aksam-nasilsin', title: 'Bu akşam nasılsın?', from: from.moon, ids: ['meh_ah:1-2', 'meh_ah:5-10'], intro: 'Hikâyenin başı: Bedia, hasta kocası Ali Bey\'le konuşur. Söz sırayla ikisi arasında gidip gelir.', quiz: [
+    ask('Ali Bey karısına ne önerir?', ['Bu akşam çıkıp gezmesini', 'Hemen doktor çağırmasını', 'Erkenden yatmasını'], '“Pekiyiyim, siz bu akşam çıkın.”'),
+    ask('Bedia bu öneriye neden şaşırır?', ['Daha önce eşekle hiç çıkmamıştır', 'Eşeklerden biri kaybolmuştur', 'Dışarıda yağmur başlamıştır'], '“Ben eşekle hangi gece çıktım ki...” Üstelik kocası hastadır.')] },
+  { id: 'guldugunu-istiyorum', title: 'Güldüğünü istiyorum', from: from.moon, ids: ['meh_ah:17-19', 'meh_ah:21-22', 'meh_ah:24-25'], intro: 'Ali Bey karısını mehtap gezisine çıkmaya razı etmeye çalışır.', quiz: [
+    ask('Eskiden eşekle gezmeye kim izin vermezdi?', ['Ali Bey', 'Bedia\'nın annesi', 'Eşekçiler'], 'Bedia kocasına “şimdiye kadar eşekle gezmeme müsaade etmezdin” der.'),
+    ask('Arabaya binenler nasıl görünürmüş?', ['Somurtkan', 'Neşeli', 'Uykulu'], '“Arabaya binenlerse somurtuyorlar.”')] },
+  { id: 'bedia-dusunuyor', title: 'Bedia düşünüyor', from: from.moon, ids: ['meh_ah:26-28', 'meh_ah:30-33'], intro: 'Bedia, kocasının ısrarı karşısında bir an susar ve son bir yılı düşünür.', quiz: [
+    ask('Hastalık Ali Bey\'in neresindedir?', ['Ciğerlerinde', 'Gözlerinde', 'Kalbinde'], '“Ciğerlerini kemiren ... bu illet.” İllet hastalık demektir.'),
+    ask('Bedia sonunda ne der?', ['Gideceğini ama eğlenemeyeceğini', 'Asla gitmeyeceğini', 'Ali Bey\'in de gelmesi gerektiğini'], '“Peki gideyim Aliciğim. Fakat eğlenemeyeceğim.”')] },
+  { id: 'gizlice', title: 'Gizlice', from: from.moon, ids: ['meh_ah:56-61', 'meh_ah:63-64'], intro: 'Ali Bey çamların arasında yıllar öncesini, evlenmeden önceki günleri hatırlar.', quiz: [
+    ask('Ali o zaman nereye saklanmış?', ['Köşkün yanındaki çamlığa', 'İskeledeki bir kayığa', 'Köşkün mutfağına'], '“Bedia\'nın köşkünün yanındaki çamlığa gizlenerek.”'),
+    ask('Pencereden atılan neleri saklıyordu?', ['Dantel ve kumaş parçalarını', 'Mektup ve gazete kâğıtlarını', 'Kurumuş çiçekleri'], '“Bir dantela parçasını, bir kumaş kırıntısını buluyor saklıyordu.”')] },
+  { id: 'alinin-hayali', title: 'Ali\'nin hayali', from: from.moon, ids: ['meh_ah:66-69'], intro: 'Genç Ali, Bedia ile evlenecekleri günlerin hayalini kurar.', quiz: [
+    ask('Çocukları olursa onlara ne öğretecekler?', ['Semai çalmayı', 'Yabancı bir dili', 'Resim yapmayı'], '“Eğer çocukları olursa onlara da semai öğretecekler.” Semai bir musiki parçasıdır.'),
+    ask('“An\'ane” burada ne demektir?', ['Aile geleneği', 'Eski bir çalgı', 'Büyükanne'], 'Çocuklar da bunu çalacak, böylece ailede “bir an\'ane kalacaktı”.')] },
+  { id: 'esek-kafilesi', title: 'Eşekli kafile', from: from.moon, ids: ['meh_ah:72-74', 'meh_ah:76-77'], intro: 'Mehtap gecesinde Ada\'nın yolundan sesler gelir. Kalabalık ve renkli bir görüntü.', quiz: [
+    ask('Yoldaki kurumuş tozlar neye benzetilir?', ['Elmas parçalarına', 'Kar tanelerine', 'Una'], '“Gece mehtabın ışığıyla elmaspareler gibi parlıyordu.”'),
+    ask('Hanımların başörtüleri nasıldır?', ['Altın pullu', 'Düz siyah', 'Çiçek desenli'], '“Başlarında sırma telli, altın pullu başörtüleri.”')] },
+  { id: 'saygili-garsonlar', title: 'Masa hazırlanıyor', from: from.story, ids: ['jan_ae:39-43'], intro: 'İhtiyar masaya oturmuştur. Garsonlar yanına gelir.', quiz: [
+    ask('İhtiyar gösterilen ilgiyi nasıl karşılar?', ['Memnun olur', 'Sinirlenir', 'Hiç fark etmez'], '“Nazar-ı memnuniyetle bakıyordu”: memnun bakışlarla.'),
+    ask('Garsonlar listeyi ne yapar?', ['Gözünün önüne tutarlar', 'Masaya bırakıp giderler', 'Yüksek sesle okurlar'], '“Önüne bırakmadılar, gözünün önüne tuttular.”')] },
+  { id: 'bir-lokma-ekmek', title: 'Bir lokma ekmek', from: from.story, ids: ['jan_ae:54-57'], intro: 'İhtiyarın yemeği gelir. Kolay görünen bir iş onun için hiç kolay değildir.', quiz: [
+    ask('İhtiyar ekmeği neyin içine atar?', ['Et suyunun', 'Kahvenin', 'Sütün'], '“Bir lokma ekmek alıyor, et suyunun içine atıyor.”'),
+    ask('Islanan ekmeği ağzına neyle götürür?', ['Çatalla', 'Kaşıkla', 'Eliyle'], '“O hamur parçasına çatalını titreye titreye batırıyor.” Kaşığı et suyu için alır.')] },
+  { id: 'kalkip-gitmedim', title: 'Kalkıp gitmedim', from: from.story, ids: ['jan_ae:62-67'], intro: 'Anlatıcı yan masadaki hasta ihtiyarı izlemeyi sürdürür.', quiz: [
+    ask('Anlatıcı neden gözlerini çevirir?', ['İhtiyarı incitmemek için', 'Işık gözünü aldığı için', 'Garsonu aradığı için'], '“Belki zavallı adam ... müteezzi olur?” Müteezzi: incinmiş.'),
+    ask('İhtiyar et suyunu içerken anlatıcı ne yapmış olur?', ['Yemeğini ve kahvesini bitirmiş', 'Yemeğini daha yeni ısmarlamış', 'Hesabı ödeyip çıkmış'], '“Ben yemeğimi bitirmiş, kahvemi bile içmiş idim.” Yine de kalkıp gitmez.')] },
+  { id: 'iki-masa', title: 'İki masa', from: from.story, ids: ['jan_ae:106', 'jan_ae:108-110', 'jan_ae:112', 'jan_ae:114-115'], intro: 'Lokantada artık iki masa karşı karşıyadır: neşeli aile ve hasta ihtiyar.', quiz: [
+    ask('İhtiyar neden daha yavaş yer?', ['Çocuğa bakmaya daldığı için', 'Yemeği beğenmediği için', 'Uykusu geldiği için'], '“Muttasıl bakıyor, çocuğa bakıyor...” Yediğinin bile farkında değildir.'),
+    ask('Son cümlede “mehd”, yani beşik kimi anlatır?', ['Çocuğu', 'İhtiyarı', 'Garsonu'], '“Mezarın mehde teveccühü”: mezar ihtiyarı, beşik çocuğu anlatır.')] },
+  { id: 'bir-damla-yas', title: 'Bir damla yaş', from: from.story, ids: ['jan_ae:126-130'], intro: 'Yıllardır konuşamayan ihtiyar, küçük çocuğa “Jan” demiştir.', quiz: [
+    ask('Gözyaşı sonunda nereye damlar?', ['Çocuğun başına', 'Masa örtüsüne', 'İhtiyarın eline'], '“Bıyığının bir telinden çocuğun başçağızına damlayıverdi!”'),
+    ask('Bu sırada çocuk ne yapar?', ['Kahkahayla güler', 'Korkup ağlar', 'Uyuyakalır'], '“Jan o zaman kahkahalarla gülüyordu.”')] },
+  { id: 'yalanci-ay', title: 'Yalancı ay', from: from.ay, ids: ['ay_ah:14-16', 'ay_ah:18-20'], intro: 'Ay yükselmiş, iki arkadaşın çevresindeki her şey değişmiştir.', quiz: [
+    ask('Gündüzün uyuz ağaçlarının yerinde ne vardır?', ['Zengin bir orman', 'Boş bir tarla', 'Karanlık bir duvar'], '“Zengin bir orman vücud bulmuştu”: ortaya çıkmıştı.'),
+    ask('Ay kimleri teselli eder?', ['Güneşten bunalanları', 'Yolunu kaybedenleri', 'Geç kalanları'], '“Güneşten bunalanları da teselli eden sensin!”')] },
+  { id: 'fecir-saati', title: 'Fecir saati', from: from.saat, ids: ['mus_ah:22-24', 'mus_ah:26', 'mus_ah:28'], intro: 'Fecir, gün ağarırken ilk ışığın göründüğü zamandır. Yazar bu saatin herkes için aynı anlama gelmediğini söyler.', quiz: [
+    ask('Müslüman yüzü nelere benzetilir?', ['Kuş seslerine ve çiçek kokularına', 'Altın ve çini kaplı camilere', 'Bakır oklu minarelere'], '“Müslüman yüzü, kuş sesleri ve çiçek kokuları gibi fecrin en güzel tecellilerindendir.”'),
+    ask('Minareler neden yükselir?', ['Güneşi en önce görmek için', 'Denizden görünmek için', 'Rüzgârdan korunmak için'], '“Güneşi en evvel görmek için havalarda yükselir.”')] },
+  { id: 'penceredeki-kadin', title: 'Penceredeki kadın', from: from.hut, ids: ['kad_am:1-7'], intro: 'Hikâyenin başı: Genç ve yoksul bir kadının yüzü ayrıntılarıyla anlatılır.', quiz: [
+    ask('Kadının gözleri ne renktir?', ['Koyu mavi', 'Açık yeşil', 'Kahverengi'], '“Koyu mavi gözleri mütefekkirane”: düşünceli.'),
+    ask('Kadın neyi seyre dalmıştır?', ['Bir cam parçasındaki güneşi', 'Sokakta oynayan çocukları', 'Duvardaki bir resmi'], 'Sonbahar güneşinin “yere düşmüş bir cam parçası üstünde” oluşturduğu görüntüyü.')] },
+  { id: 'kulubenin-icinde', title: 'Kulübenin içinde', from: from.hut, ids: ['kad_am:17', 'kad_am:19-23'], intro: 'Yazar, yoksul kadının odasında ne varsa birer birer sayar.', quiz: [
+    ask('Kadına en çok ne acı verir?', ['Rüzgârda geri inen duman', 'Kapının gıcırtısı', 'Testinin kırık olması'], 'Rüzgâr esince duman aşağı iner; “en ziyade ızdırabını celb eden şey budur”.'),
+    ask('Duvardaki torbada ne vardır?', ['Kuru ekmek parçaları', 'Üç dört kibrit', 'Eski elbiseler'], '“Torbanın içinde birkaç kuru ekmek parçası vardır.” Kibritler şişenin dibindedir.')] },
+  { id: 'vapurdaki-ses', title: 'Vapurdaki ses', from: 'Bir vapur hikâyesinden', ids: ['bed_rn:14-16', 'bed_rn:19', 'bed_rn:21-22'], intro: 'Anlatıcı vapurun güvertesinde Boğaz\'ın sessizliğine dalmıştır. Birden bir ses duyar.', quiz: [
+    ask('Ses ne ister?', ['On para', 'Bir bilet', 'Bir bardak su'], '“Merhamet ediniz, on para veriniz.”'),
+    ask('Dilenci ne zamandır açtır?', ['İki gündür', 'Bir haftadır', 'Sabahtan beri'], '“İki gündür açım.”')] },
+  { id: 'halide-salih', title: 'Yeni bir yazar', from: 'Kadın yazarlar üzerine bir makaleden', ids: ['nes_tn:40-44'], intro: 'Makalenin yazarı, Halide Salih Hanım\'ın yazılarıyla nasıl tanıştığını anlatır.', quiz: [
+    ask('Onun yazısını ilk kez nerede okumuş?', ['Tanin\'in ilk sayısında', 'Bir ders kitabında', 'Bir tiyatro afişinde'], '“Taninin ilk nüshasında”: nüsha, sayı demektir.'),
+    ask('“Iyd-i edebi” ne demektir?', ['Edebiyat bayramı', 'Edebiyat dersi', 'Edebiyat ödülü'], 'Iyd bayram demektir. O makaleyi okumak onun için bir bayram olmuş.')] },
+  { id: 'kurulan-cemiyetler', title: 'Kurulan cemiyetler', from: from.nutuk, ids: ['nut_mk:22-26'], intro: 'Ülkenin ağır durumu karşısında farklı yerlerde dernekler kurulur. Özel adları acele etmeden çöz.', quiz: [
+    ask('Edirne\'deki cemiyetin adı nedir?', ['Trakya-Paşaeli', 'Muhafaza-i Hukuk', 'Adem-i Merkeziyet'], '“Edirne ve havalisinde Trakya-Paşaeli unvanıyla bir cemiyet vardı.”'),
+    ask('Doğu illeri cemiyetinin genel merkezi neredeydi?', ['İstanbul\'da', 'Erzurum\'da', 'Trabzon\'da'], '“Merkez-i umumisi İstanbul\'da olmak üzere” Erzurum ve Elaziz\'de kurulmuştu.')] },
+  { id: 'trakya-icin', title: 'Trakya için', from: from.nutuk, ids: ['nut_mk:31-36'], intro: 'Yazar, Trakya-Paşaeli Cemiyeti\'nin başkanlarıyla görüşmesini anlatır.', quiz: [
+    ask('Yardım için önce hangi ülkeyi düşünüyorlardı?', ['İngiltere\'yi', 'Fransa\'yı', 'Yunanistan\'ı'], '“İngiltere\'nin, bu mümkün olmazsa Fransa\'nın muavenetini.” Muavenet yardım demektir.'),
+    ask('Sonunda hedefleri ne olarak anlaşılıyordu?', ['Ayrı bir cumhuriyet kurmak', 'Bütün halkı göç ettirmek', 'Devleti eski gücüne kavuşturmak'], '“Hedeflerinin bir Trakya Cumhuriyeti teşkili olduğu anlaşılıyordu.”')] },
 ]
