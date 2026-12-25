@@ -33,7 +33,7 @@ function fail(title) {
 }
 try {
   data = await loadData()
-  store = demo ? createStore(null, demoState(data, Date.now())) : createStore(safeStorage())
+  store = demo ? createStore(null, demoState(data, Date.now(), Math.max(14, +new URLSearchParams(location.search).get('demo') || 0))) : createStore(safeStorage())
   applySettings(); render()
   addEventListener('hashchange', render)
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings)

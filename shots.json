@@ -1,1 +1,15 @@
-[["ders","#/ders/kaf-fe"],["cumle","#/oku/meh_ah_12"],["harfler","#/harfler"],["kaynaklar","#/kaynaklar"]]
+[
+["bugun","#/"],
+["dersler","#/dersler"],
+["ders-anlatim","#/ders/kef"],
+["ders-harf","#/ders/kef",["[data-do=next]"]],
+["ders-soru","#/ders/kef",["[data-do=next]","[data-do=next]","[data-do=next]","[data-do=next]"]],
+["ders-cevap","#/ders/kef",["[data-do=next]","[data-do=next]","[data-do=next]","[data-do=next]",".opt"]],
+["oku-cumleler","#/oku"],
+["oku-parcalar","#/oku",["[data-tab=parca]"]],
+["cumle","#/oku/meh_ah_12"],
+["kelime-karti","#/oku/meh_ah_12",["[data-do=word]"]],
+["parca","#/parca/ay-dogarken"],
+["harfler","#/harfler"],
+["ayarlar","#/ayarlar"]
+]
