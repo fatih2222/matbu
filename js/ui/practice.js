@@ -63,7 +63,7 @@ export function exam(root, { data, store, id }) {
   on(root, { start() {
     document.body.classList.add('focus'); const wrong = []
     stop = runSession(root, {
-      data, title: `${u.n}. bölüm sınavı`, steps: examSession(data, id, random()), exit: '#/konular', repeat: false,
+      data, title: `${u.n}. bölüm sınavı`, steps: examSession(data, id, random()), exit: '#/konular', repeat: false, confirmExit: true,
       onAnswer: (e, grade) => { if (grade === 'wrong') wrong.push(e); store.update((d) => practise(d, e.card, grade, Date.now())) },
       onDone({ right, asked }) {
         let result; store.update((d) => { result = finishExam(d, data, id, right, asked, Date.now()) })

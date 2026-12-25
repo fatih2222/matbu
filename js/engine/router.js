@@ -15,6 +15,7 @@ export function parseRoute(hash) {
   if (screen === 'lesson' && !id) return { screen: 'topics', id: null }
   if (screen === 'exam' && !id) return { screen: 'topics', id: null }
   if (screen === 'guide' && !id) return { screen: 'topics', id: null }
+  if (screen === 'guide' && id === 'sayi-calis') return { screen: 'drill', id: 'rakam' }
   if (screen === 'passage' && !id) return { screen: 'reader', id: null }
   if (name === 'ciz' || name === 'harfler') return { screen, id: null }
   if (id && screen === 'practice') return id === 'harf' ? { screen: 'practice', id: null } : { screen: 'drill', id }

@@ -1,12 +1,8 @@
-// The reference guide: one topic, number practice and the calendar converter. Content: js/engine/guide.js.
+// The reference guide: one topic and the calendar converter. Content: js/engine/guide.js.
 import { ar, badge, bar, esc, icon, on, rich } from './dom.js'
-import { runSession } from './session.js'
-import { countWork } from '../engine/course.js'
-import { seeded } from '../engine/exercises.js'
-import { dateText, fromArabicDigits, HIJRI_YEARS, hijriYear, numberSession, RUMI_MONTHS, RUMI_YEARS, rumiDate, rumiYear, toArabicDigits, TOPICS } from '../engine/guide.js'
+import { dateText, fromArabicDigits, HIJRI_YEARS, hijriYear, RUMI_MONTHS, RUMI_YEARS, rumiDate, rumiYear, toArabicDigits, TOPICS } from '../engine/guide.js'
 import { letters } from '../engine/text.js'
 
-const PRACTICE = 'sayi-calis'
 const back = (href) => `<a class="icon" href="${href}" aria-label="Geri">${icon('back')}</a>`
 let kind = 'rumi', given = { year: '1324', month: '', day: '' }
 
@@ -16,8 +12,8 @@ function wordLinks(data, list) {
   const find = (a, l) => { const k = letters(a).join(''), all = data.words.filter((w) => letters(w.arabic).join('') === k); return all.find((w) => w.latin.toLocaleLowerCase('tr') === l) || all[0] }
   return `<div class="g-words">${list.map(([a, l]) => { const w = find(a, l), body = `${ar(a)}<span class="latin">${esc(l)}</span>`; return w ? `<a href="#/sozluk/${encodeURIComponent(w.id)}">${body}</a>` : `<span>${body}</span>` }).join('')}</div>`
 }
-const part = (data) => (x) => `${x.h ? `<h2 class="g-head">${esc(x.h)}</h2>` : ''}${x.p ? `<p class="text">${rich(x.p)}</p>` : ''}${x.ex ? `<div class="card g-examples">${x.ex.map(example).join('')}</div>` : ''}${x.rows ? `<ul class="g-rows">${x.rows.map(row).join('')}</ul>` : ''}${x.words ? wordLinks(data, x.words) : ''}${x.list ? `<ul class="g-list">${x.list.map((t) => `<li>${rich(t)}</li>`).join('')}</ul>` : ''}`
-const digits = () => `<div class="g-digits">${Array.from({ length: 10 }, (_, n) => `<div>${ar(toArabicDigits(n))}<b>${n}</b></div>`).join('')}</div><a class="btn primary" href="#/rehber/${PRACTICE}">Sayıları çalış</a>`
+const part = (data) => (x) => `${x.h ? `<h2 class="g-head">${esc(x.h)}</h2>` : ''}${x.p ? `<p class="text">${rich(x.p)}</p>` : ''}${x.ex ? `<div class="g-examples">${x.ex.map(example).join('')}</div>` : ''}${x.rows ? `<ul class="g-rows">${x.rows.map(row).join('')}</ul>` : ''}${x.words ? wordLinks(data, x.words) : ''}${x.list ? `<ul class="g-list">${x.list.map((t) => `<li>${rich(t)}</li>`).join('')}</ul>` : ''}`
+const digits = () => `<div class="g-digits">${Array.from({ length: 10 }, (_, n) => `<div>${ar(toArabicDigits(n))}<b>${n}</b></div>`).join('')}</div><a class="btn primary" href="#/calis/rakam">Sayıları çalış</a>`
 
 function result() {
   const n = (s) => /^\d+$/.test(fromArabicDigits(s).trim()) ? +fromArabicDigits(s).trim() : null
@@ -29,24 +25,11 @@ function result() {
   const d = rumiDate(year, +given.month, n(given.day))
   return d ? `<p class="g-year">${dateText(d)}</p><p class="meta">${n(given.day)} ${RUMI_MONTHS[+given.month]} ${year} Rumi</p>` : '<p class="meta">Rumi takvimde böyle bir gün yok.</p>'
 }
-const converter = () => `<div class="card g-convert"><div class="switch" role="group" aria-label="Takvim">${[['rumi', 'Rumi'], ['hicri', 'Hicri']].map(([k, l]) => `<button data-do="kind" data-kind="${k}" aria-pressed="${kind === k}">${l}</button>`).join('')}</div>
+const converter = () => `<div class="g-convert"><div class="switch" role="group" aria-label="Takvim">${[['rumi', 'Rumi'], ['hicri', 'Hicri']].map(([k, l]) => `<button data-do="kind" data-kind="${k}" aria-pressed="${kind === k}">${l}</button>`).join('')}</div>
   <div class="g-fields ${kind}">${kind === 'rumi' ? `<label><span class="meta">Gün</span><input name="day" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc(given.day)}"></label><label><span class="meta">Ay</span><select name="month"><option value="">Ay seç</option>${RUMI_MONTHS.map((m, i) => `<option value="${i}" ${given.month === String(i) ? 'selected' : ''}>${m}</option>`).join('')}</select></label>` : ''}<label><span class="meta">Yıl</span><input name="year" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(given.year)}"></label></div>
   ${kind === 'rumi' ? '<p class="meta">Yalnız yılı yazman da yeter.</p>' : ''}<div class="g-result" role="status">${result()}</div></div>`
 
-function practice(root, { data, store }) {
-  document.body.classList.add('focus')
-  return runSession(root, {
-    data, title: 'Rakamlar', steps: numberSession(seeded(Date.now() & 0x7fffffff)), exit: '#/rehber/rakamlar', onAnswer: () => store.update((d) => countWork(d, Date.now())),
-    onDone({ right, asked }) {
-      root.innerHTML = `${bar('Rakamlar', { h1: false, left: `<a class="icon" href="#/rehber/rakamlar" aria-label="Kapat">${icon('close')}</a>` })}<section class="stage"><div class="card score-card"><p class="pill accent">Tamamlandı</p><h1 style="margin-top:8px">Çalışma bitti.</h1><p class="text" style="margin-bottom:0">${asked} sorudan ${right} tanesini bildin.</p></div>
-        <div class="dock"><div class="row"><a class="btn" href="#/rehber/rakamlar">Rakamlara dön</a><button class="btn primary" data-do="more">Bir daha</button></div></div></section>`
-      on(root, { more: () => dispatchEvent(new HashChangeEvent('hashchange')) }); scrollTo(0, 0)
-    },
-  })
-}
-
-export function guide(root, { data, store, id }) {
-  if (id === PRACTICE) return practice(root, { data, store })
+export function guide(root, { data, id }) {
   const t = id && TOPICS.find((x) => x.id === id)
   if (!t) return
   root.innerHTML = `${bar(t.title, { left: back('#/konular') })}<section class="stage guide">${t.digits ? digits() : ''}${t.converter ? converter() : ''}${t.parts.map(part(data)).join('')}<p class="g-foot">${badge.ai}</p></section>`
