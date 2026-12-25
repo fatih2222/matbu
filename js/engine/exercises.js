@@ -81,7 +81,7 @@ export function reviewSession(data, state, now, rng, max = 20) {
 }
 /** 'right' | 'near' | 'wrong'. given: an option, typed text, or the list of letters for build. */
 export function check(exercise, given, data) {
-  if (exercise.kind === 'type') {
+  if (exercise.kind === 'type' || exercise.kind === 'gap') {
     const all = [exercise.answer, ...data.readings(data.word(exercise.word).arabic)].map((a) => compareReading(given, a))
     return all.includes('right') ? 'right' : all.includes('near') ? 'near' : 'wrong'
   }

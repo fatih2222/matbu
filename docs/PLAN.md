@@ -15,3 +15,9 @@
 ## 0.1 için kabul ölçütleri
 1. Harf bilmeyen biri ilk dersten başlayıp hiç yönlendirme almadan 20 dersi bitirebilir. 2. Derste öğretilmemiş harf sorulmaz. 3. Her seçenekli soruda tek doğru vardır.
 4. İlerleme kapanınca kaybolmaz, yedekle taşınır. 5. İnternetsiz açılır. 6. Kaynaktan gelmeyen bilgi işaretlidir. 7. 360 px telefonda ve 1200x640 tablette taşma yoktur.
+
+## Satır okuma (mantığı hazır, ekranı yok)
+`js/engine/lines.js` derlem cümlelerinden 3-6 kelimelik satırlar keser ve üç tür alıştırma üretir: kelimeyi satırda bul (`find`), satırın
+okunuşunu seç (`line`), eksik kelimeyi yaz (`gap`). `exercises.js`'teki `check` üçünü de denetler; `lineSession(data, state, rng)` dokuz soruluk
+bir tur verir, harfler yeterli değilse boş liste. Ekran eklenirken: `session.js`'e üç tür, bir giriş yolu, `sw.js` listesine `js/engine/lines.js`.
+`card` doluysa cevap tekrar kartına işlenir; boşsa yeni kart açılmaz.

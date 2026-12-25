@@ -11,6 +11,8 @@ const glossary = new Map([1, 2, 3, 4, 5, 6, 7, 8].flatMap((i) => read(`glossary/
 const sameWord = new Map([...glossary.values()].filter((g) => g.pos !== 'VERB' && g.meaning).reverse().map((g) => [normLatin(g.lemma), g]))
 const help = new Map(read('sentences/modern.json').map((s) => [s.id, s])) // modern Turkish, written by AI; { drop } leaves a broken sentence out
 const corpus = readCorpus()
+// Punctuation glued to a word by the corpus ("”le", "parlaklık,") is not part of its reading.
+for (const s of corpus) for (const t of s.tokens) if (!t.punct) for (const k of ['latin', 'lemma']) if (t[k]) t[k] = t[k].replace(/[()“”"]/g, '').replace(/[,;.]+$/, '') || t[k]
 // Hand-checked corrections. `readings`: the Arabic word is clear and the corpus' Latin is wrong (`feats` when its grammar changes too). `spellings`: right, though the letter rules do not expect them. `misprints`: printed wrongly in the source, so never taught.
 const corrections = read('corrections.json'), spellings = new Set(corrections.spellings), misprints = new Set(corrections.misprints)
 for (const c of corrections.readings) {
@@ -31,7 +33,8 @@ let bad = 0, missing = 0
 for (const s of corpus) for (const t of s.tokens) {
   if (t.punct) continue
   if (!t.arabic) { missing++; continue }
-  if (misprints.has(t.arabic) || (!plausible(t.latin, t.arabic) && !spellings.has(t.arabic)) || stage(t.arabic) > 90) { t.bad = true; bad++; continue }
+  const numberLost = /\d/.test(t.latin) && !/[\d٠-٩]/.test(t.arabic) // only the ending of "335'te" is in the Arabic text
+  if (numberLost || misprints.has(t.arabic) || (!plausible(t.latin, t.arabic) && !spellings.has(t.arabic)) || stage(t.arabic) > 90) { t.bad = true; bad++; continue }
   const key = `${normLatin(t.latin)}|${t.arabic}`
   const w = words.get(key) || { latin: lower(t), arabic: t.arabic, lemma: t.lemma, pos: t.pos, count: 0, sid: s.id }
   w.count++; words.set(key, w); t.key = key
