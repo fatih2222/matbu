@@ -1,6 +1,7 @@
 /* Matbu: "Dizgi masası". Tokens and rules come from docs/tasarim.md. No green or teal anywhere. */
-@font-face { font-family: 'Matbu Read'; src: local('Amiri'), local('Amiri Regular'); }
-@font-face { font-family: 'Matbu Learn'; src: local('Scheherazade New'), local('ScheherazadeNew-Regular'); }
+@font-face { font-family: 'Matbu Read'; src: url('../fonts/Amiri-Regular.ttf'); font-display: swap; }
+@font-face { font-family: 'Matbu Learn'; src: url('../fonts/ScheherazadeNew-Regular.ttf'); font-display: swap; }
+@font-face { font-family: 'Literata'; src: url('../fonts/Literata.ttf'); font-weight: 200 900; font-display: swap; }
 :root {
   color-scheme: light;
   --paper: #F5EFE3; --surface: #FBF8F1; --surface-sunk: #EDE5D4; --ink: #1F1A14; --ink-muted: #5A4F43; --ink-faint: #74685A;

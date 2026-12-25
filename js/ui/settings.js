@@ -35,5 +35,6 @@ export function sources(root, { data }) {
     <p><a href="https://github.com/UniversalDependencies/UD_Ottoman_Turkish-BOUN" target="_blank" rel="noopener">Derlemin sayfası</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Uygulamadaki işlenmiş veri de aynı lisansla paylaşılır.</p>
     <h2>Metinlerde yaptığımız değişiklikler</h2>
     <ul><li>Kelime başındaki a sesi derlemde farklı işaretlerle yazılmış; ${r.normalised.medde} yerde medli elife çevrildi.</li><li>Ek ile kelime arasındaki boşluk ${r.normalised.space} yerde matbu yazıma uygun kapatıldı.</li><li>Yazımı ile okunuşu tutmayan ${r.doubtful} kelime derslere alınmadı; okuma metninde “Kesin değil” diye işaretlenir.</li></ul>
+    <h2>Yazı tipleri</h2><p>Amiri, Scheherazade New ve Literata; üçü de SIL Open Font License 1.1 ile ücretsizdir. Kaynak: Google Fonts.</p>
     <h2>Yapay zekâ ile yazılanlar</h2><p>Ders anlatımları, kelime anlamları ve bugünkü Türkçe karşılıklar yapay zekâ ile hazırlandı, bir uzman denetiminden geçmedi. Kelime anlamları ve karşılıklar uygulamada bu yüzden işaretlidir.</p></section>`
 }
