@@ -1,762 +1,763 @@
 [
-  {
-    "lemma": "ol",
-    "pos": "VERB",
-    "arabic": "اولمق",
-    "arabicSource": "model",
-    "meaning": "gerçekleşmek, meydana gelmek, bir duruma girmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "gibi",
-    "pos": "ADP",
-    "arabic": "كبى",
-    "arabicSource": "corpus",
-    "meaning": "benzerlik veya karşılaştırma bildiren edat",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "y",
-    "pos": "AUX",
-    "arabic": "ايمك",
-    "arabicSource": "model",
-    "meaning": "ek-fiil (idi, imiş, iken biçimlerinde)",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "Derlemde ek-fiil kökü 'y' olarak kodlanmıştır; metinde ايدى ve ايدم biçimleri geçer."
-  },
-  {
-    "lemma": "iç",
-    "pos": "NOUN",
-    "arabic": "ايچ",
-    "arabicSource": "corpus",
-    "meaning": "bir şeyin iç bölümü, gönül, zihin",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "çocuk",
-    "pos": "NOUN",
-    "arabic": "چوجوق",
-    "arabicSource": "corpus",
-    "meaning": "küçük yaştaki kız veya erkek, evlat",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hâl",
-    "pos": "NOUN",
-    "arabic": "حال",
-    "arabicSource": "corpus",
-    "meaning": "durum, vaziyet",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model",
-    "note": "nes_tn_33 cümlesinde derlem حل (hall, çözme) sözcüğünü yanlışlıkla 'hâl' olarak lemmatize etmiştir."
-  },
-  {
-    "lemma": "hayat",
-    "pos": "NOUN",
-    "arabic": "حيات",
-    "arabicSource": "corpus",
-    "meaning": "yaşam, ömür",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hanım",
-    "pos": "NOUN",
-    "arabic": "خانم",
-    "arabicSource": "corpus",
-    "meaning": "kadın, saygı hitabı",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yer",
-    "pos": "NOUN",
-    "arabic": "ير",
-    "arabicSource": "corpus",
-    "meaning": "mekân, konum, zemin",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "meh_ah_130 cümlesinde يره yerine بره dizgi hatası geçer."
-  },
-  {
-    "lemma": "düşün",
-    "pos": "VERB",
-    "arabic": "دوشونمك",
-    "arabicSource": "model",
-    "meaning": "akıl yürütmek, zihinden geçirmek, tasarlamak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "meh_ah_123 cümlesinde دوشموندى ve دوشمندى biçiminde dizgi hatası görülür."
-  },
-  {
-    "lemma": "erkek",
-    "pos": "NOUN",
-    "arabic": "اركك",
-    "arabicSource": "corpus",
-    "meaning": "er kişi, adam",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "şiir",
-    "pos": "NOUN",
-    "arabic": "شعر",
-    "arabicSource": "corpus",
-    "meaning": "duyguları uyumlu ve ölçülü anlatan edebî tür",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "bırak",
-    "pos": "VERB",
-    "arabic": "بيراقمق",
-    "arabicSource": "corpus",
-    "meaning": "terk etmek, elden çıkarmak, olduğu gibi koymak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ara",
-    "pos": "NOUN",
-    "arabic": "آرا",
-    "arabicSource": "corpus",
-    "meaning": "iki şey arasındaki boşluk, orta, süre",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "belki",
-    "pos": "ADV",
-    "arabic": "بلكه",
-    "arabicSource": "corpus",
-    "meaning": "olasılıkla, muhtemelen",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "bir",
-    "pos": "NUM",
-    "arabic": "بر",
-    "arabicSource": "corpus",
-    "meaning": "1 sayısı, tek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "bak",
-    "pos": "VERB",
-    "arabic": "باقمق",
-    "arabicSource": "corpus",
-    "meaning": "gözünü bir şeye çevirmek, ilgilenmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "vücut",
-    "pos": "NOUN",
-    "arabic": "وجود",
-    "arabicSource": "corpus",
-    "meaning": "beden, gövde; varlık (vücuda getirmek: oluşturmak)",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model",
-    "note": "meh_ah_104 cümlesinde وجودينى yerine وجوديتى dizgi hatası vardır."
-  },
-  {
-    "lemma": "çalış",
-    "pos": "VERB",
-    "arabic": "چالشمق",
-    "arabicSource": "corpus",
-    "meaning": "emek harcamak, çabalamak, uğraşmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "de",
-    "pos": "VERB",
-    "arabic": "ديمك",
-    "arabicSource": "corpus",
-    "meaning": "söylemek, ifade etmek, adlandırmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "öl",
-    "pos": "VERB",
-    "arabic": "اولمك",
-    "arabicSource": "corpus",
-    "meaning": "yaşamını yitirmek, can vermek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ye",
-    "pos": "VERB",
-    "arabic": "يمك",
-    "arabicSource": "corpus",
-    "meaning": "besin tüketmek, gıda almak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "teşkil",
-    "pos": "NOUN",
-    "arabic": "تشكيل",
-    "arabicSource": "corpus",
-    "meaning": "oluşturma, kurma, meydana getirme",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "oku",
-    "pos": "VERB",
-    "arabic": "اوقومق",
-    "arabicSource": "corpus",
-    "meaning": "yazılı metni seslendirmek veya anlamak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "cadde",
-    "pos": "NOUN",
-    "arabic": "جاده",
-    "arabicSource": "corpus",
-    "meaning": "büyük ve geniş ana yol",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "titre",
-    "pos": "VERB",
-    "arabic": "تيتره‌مك",
-    "arabicSource": "model",
-    "meaning": "sarsılmak, ürpermek, hafifçe sallanmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "meh_ah_82 cümlesinde تيتره يوردى sözcüğü يوردى biçiminde eksik dizilmiştir."
-  },
-  {
-    "lemma": "yalnız",
-    "pos": "ADV",
-    "arabic": "يالكز",
-    "arabicSource": "corpus",
-    "meaning": "sadece, yalnızca, tek başına",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hareket",
-    "pos": "NOUN",
-    "arabic": "حركت",
-    "arabicSource": "corpus",
-    "meaning": "kıpırdanma, davranış, yola çıkma",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "husus",
-    "pos": "NOUN",
-    "arabic": "خصوص",
-    "arabicSource": "corpus",
-    "meaning": "konu, mesele, bakım, özellik",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "kan",
-    "pos": "NOUN",
-    "arabic": "قان",
-    "arabicSource": "corpus",
-    "meaning": "damarlarda dolaşan kırmızı sıvı",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ay",
-    "pos": "NOUN",
-    "arabic": "آى",
-    "arabicSource": "corpus",
-    "meaning": "gök cismi ay; yılın on iki bölümü",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "Salih",
-    "pos": "PROPN",
-    "arabic": "صالح",
-    "arabicSource": "corpus",
-    "meaning": "Halide Salih (Halide Edib Adıvar'ın ilk imzası)",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "masa",
-    "pos": "NOUN",
-    "arabic": "ماصه",
-    "arabicSource": "corpus",
-    "meaning": "ayaklar üzerine oturtulmuş düz çalışma tablası",
-    "origin": "other",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ışık",
-    "pos": "NOUN",
-    "arabic": "ايشيق",
-    "arabicSource": "corpus",
-    "meaning": "aydınlık, parlaklık",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "kad_am_2 cümlesinde Osmanlıca metinde شعاعندن (şuaından) geçerken transkripsiyon 'ışığından' olarak verilmiştir."
-  },
-  {
-    "lemma": "asır",
-    "pos": "NOUN",
-    "arabic": "عصر",
-    "arabicSource": "corpus",
-    "meaning": "yüzyıl, çağ",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "fecir",
-    "pos": "NOUN",
-    "arabic": "فجر",
-    "arabicSource": "corpus",
-    "meaning": "tan vakti, gün doğarken beliren aydınlık",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "öksürük",
-    "pos": "NOUN",
-    "arabic": "اوكسوروك",
-    "arabicSource": "corpus",
-    "meaning": "akciğerlerden havanın sesli ve sarsıntılı çıkışı",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "meh_ah_130 cümlesinde وكسوروك biçiminde baş elifi eksik dizilmiştir."
-  },
-  {
-    "lemma": "eyle",
-    "pos": "VERB",
-    "arabic": "ايلمك",
-    "arabicSource": "corpus",
-    "meaning": "etmek, yapmak (yardımcı fiil)",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "kırmızı",
-    "pos": "ADJ",
-    "arabic": "قرمزى",
-    "arabicSource": "corpus",
-    "meaning": "al renk, kızıl",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "öyle",
-    "pos": "ADV",
-    "arabic": "اويله",
-    "arabicSource": "corpus",
-    "meaning": "o biçimde, o şekilde",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "koca",
-    "pos": "NOUN",
-    "arabic": "قوجه",
-    "arabicSource": "corpus",
-    "meaning": "bir kadının evli olduğu erkek, eş",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "vaziyet",
-    "pos": "NOUN",
-    "arabic": "وضعيت",
-    "arabicSource": "corpus",
-    "meaning": "durum, konum, tutum",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "çünkü",
-    "pos": "CCONJ",
-    "arabic": "چونكه",
-    "arabicSource": "corpus",
-    "meaning": "şu nedenle, zira",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ümit",
-    "pos": "NOUN",
-    "arabic": "اميد",
-    "arabicSource": "corpus",
-    "meaning": "umut, beklenti",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "saç",
-    "pos": "NOUN",
-    "arabic": "صاچ",
-    "arabicSource": "corpus",
-    "meaning": "baş derisinde çıkan kıllar",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hayal",
-    "pos": "NOUN",
-    "arabic": "خيال",
-    "arabicSource": "corpus",
-    "meaning": "düş, imge, zihinde canlandırılan görüntü",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "uzak",
-    "pos": "ADJ",
-    "arabic": "اوزاق",
-    "arabicSource": "corpus",
-    "meaning": "mesafesi çok, ırak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "tabiat",
-    "pos": "NOUN",
-    "arabic": "طبيعت",
-    "arabicSource": "corpus",
-    "meaning": "doğa; yaradılış, huy",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "bey",
-    "pos": "NOUN",
-    "arabic": "بك",
-    "arabicSource": "corpus",
-    "meaning": "erkeklere yönelik saygı unvanı, efendi",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "kop",
-    "pos": "VERB",
-    "arabic": "قوپمق",
-    "arabicSource": "model",
-    "meaning": "ayrılmak, çözülmek, fırlamak, dökülmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "kenar",
-    "pos": "NOUN",
-    "arabic": "كنار",
-    "arabicSource": "corpus",
-    "meaning": "kıyı, yan, uç, çevre",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "inle",
-    "pos": "VERB",
-    "arabic": "ايكله‌مك",
-    "arabicSource": "model",
-    "meaning": "acı veya üzüntüyle hafif ses çıkarmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "tekrar",
-    "pos": "ADV",
-    "arabic": "تكرار",
-    "arabicSource": "corpus",
-    "meaning": "yeniden, bir daha, yine",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "iştigal",
-    "pos": "NOUN",
-    "arabic": "اشتغال",
-    "arabicSource": "corpus",
-    "meaning": "uğraşma, meşgul olma",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "birtakım",
-    "pos": "DET",
-    "arabic": "بر طاقم",
-    "arabicSource": "corpus",
-    "meaning": "bazı, kimi",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "efkâr",
-    "pos": "NOUN",
-    "arabic": "افكار",
-    "arabicSource": "corpus",
-    "meaning": "düşünceler, fikirler (fikir sözcüğünün çoğulu)",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "İzmir",
-    "pos": "PROPN",
-    "arabic": "ازمير",
-    "arabicSource": "corpus",
-    "meaning": "Ege kıyısında büyük Türk kenti",
-    "origin": "other",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "uyku",
-    "pos": "NOUN",
-    "arabic": "اويقو",
-    "arabicSource": "corpus",
-    "meaning": "dinlenme hâli, uyuma durumu",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "kurtar",
-    "pos": "VERB",
-    "arabic": "قورتارمق",
-    "arabicSource": "corpus",
-    "meaning": "tehlikeden veya sıkıntıdan çıkarmak, özgürleştirmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "meh_ah_127 cümlesinde قورتاره جق yerine قورناره جق dizgi hatası vardır."
-  },
-  {
-    "lemma": "acı",
-    "pos": "VERB",
-    "arabic": "آجيمق",
-    "arabicSource": "corpus",
-    "meaning": "merhamet duymak, üzülmek; ağrımak, acı vermek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "merkeb",
-    "pos": "NOUN",
-    "arabic": "مركب",
-    "arabicSource": "corpus",
-    "meaning": "binek hayvanı, eşek",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "işgal",
-    "pos": "NOUN",
-    "arabic": "اشغال",
-    "arabicSource": "corpus",
-    "meaning": "bir yeri ele geçirme; bir makamı doldurma",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "imkân",
-    "pos": "NOUN",
-    "arabic": "امكان",
-    "arabicSource": "corpus",
-    "meaning": "olanak, olabilirlik",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "rağmen",
-    "pos": "ADP",
-    "arabic": "رغماً",
-    "arabicSource": "corpus",
-    "meaning": "karşın, aksine olarak",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "Mediha",
-    "pos": "PROPN",
-    "arabic": "مديحه",
-    "arabicSource": "corpus",
-    "meaning": "Mediha Hüsnü, II. Meşrutiyet dönemi kadın yazarı",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model",
-    "note": "nes_tn_55 cümlesinde مديحه حسنى (Mediha Hüsnü) yanlışlıkla 'Mediha'sını' biçiminde okunmuştur."
-  },
-  {
-    "lemma": "Mavri",
-    "pos": "PROPN",
-    "arabic": "ماورى",
-    "arabicSource": "corpus",
-    "meaning": "Mavri Mira, 1919'da kurulan ayrılıkçı Rum cemiyeti",
-    "origin": "other",
-    "confidence": "high",
-    "source": "model",
-    "note": "Yunanca 'kara' anlamındaki mavri sözcüğünden; 'Mavri Mira' (Kara Kader) tamlamasında geçer."
-  },
-  {
-    "lemma": "köşk",
-    "pos": "NOUN",
-    "arabic": "كوشك",
-    "arabicSource": "corpus",
-    "meaning": "bahçeli, süslü büyük ev",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yaprak",
-    "pos": "NOUN",
-    "arabic": "ياپراق",
-    "arabicSource": "corpus",
-    "meaning": "bitkilerin dalında çıkan yeşil organ",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ser",
-    "pos": "VERB",
-    "arabic": "سرمك",
-    "arabicSource": "model",
-    "meaning": "yaymak, yere döşemek, yere yıkmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "bekle",
-    "pos": "VERB",
-    "arabic": "بكله‌مك",
-    "arabicSource": "model",
-    "meaning": "bir şeyin olmasını veya gelmesini umarak durmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "Bedîa",
-    "pos": "PROPN",
-    "arabic": "بديعه",
-    "arabicSource": "corpus",
-    "meaning": "Ahmet Hikmet'in hikâyesinde Ali Bey'in eşi",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "katre",
-    "pos": "NOUN",
-    "arabic": "قطره",
-    "arabicSource": "corpus",
-    "meaning": "damla",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "karanlık",
-    "pos": "NOUN",
-    "arabic": "قراكلق",
-    "arabicSource": "corpus",
-    "meaning": "ışığın yokluğu, karartı",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "torba",
-    "pos": "NOUN",
-    "arabic": "طوربا",
-    "arabicSource": "corpus",
-    "meaning": "bez veya deriden yapılan küçük çuval",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "taklit",
-    "pos": "NOUN",
-    "arabic": "تقليد",
-    "arabicSource": "corpus",
-    "meaning": "öykünme, bir başkasının tarzını benimseme",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  }
+ {
+  "lemma": "ol",
+  "pos": "VERB",
+  "arabic": "اولمق",
+  "arabicSource": "model",
+  "meaning": "gerçekleşmek, meydana gelmek, bir duruma girmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gibi",
+  "pos": "ADP",
+  "arabic": "كبى",
+  "arabicSource": "corpus",
+  "meaning": "benzerlik veya karşılaştırma bildiren edat",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "y",
+  "pos": "AUX",
+  "arabic": "ايمك",
+  "arabicSource": "model",
+  "meaning": "ek-fiil (idi, imiş, iken biçimlerinde)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde ek-fiil kökü 'y' olarak kodlanmıştır; metinde ايدى ve ايدم biçimleri geçer."
+ },
+ {
+  "lemma": "iç",
+  "pos": "NOUN",
+  "arabic": "ايچ",
+  "arabicSource": "corpus",
+  "meaning": "bir şeyin iç bölümü, gönül, zihin",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çocuk",
+  "pos": "NOUN",
+  "arabic": "چوجوق",
+  "arabicSource": "corpus",
+  "meaning": "küçük yaştaki kız veya erkek, evlat",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hâl",
+  "pos": "NOUN",
+  "arabic": "حال",
+  "arabicSource": "corpus",
+  "meaning": "durum, vaziyet",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "nes_tn_33 cümlesinde derlem حل (hall, çözme) sözcüğünü yanlışlıkla 'hâl' olarak lemmatize etmiştir."
+ },
+ {
+  "lemma": "hayat",
+  "pos": "NOUN",
+  "arabic": "حيات",
+  "arabicSource": "corpus",
+  "meaning": "yaşam, ömür",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hanım",
+  "pos": "NOUN",
+  "arabic": "خانم",
+  "arabicSource": "corpus",
+  "meaning": "kadın, saygı hitabı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yer",
+  "pos": "NOUN",
+  "arabic": "ير",
+  "arabicSource": "corpus",
+  "meaning": "mekân, konum, zemin",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "meh_ah_130 cümlesinde يره yerine بره dizgi hatası geçer."
+ },
+ {
+  "lemma": "düşün",
+  "pos": "VERB",
+  "arabic": "دوشونمك",
+  "arabicSource": "model",
+  "meaning": "akıl yürütmek, zihinden geçirmek, tasarlamak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "meh_ah_123 cümlesinde دوشموندى ve دوشمندى biçiminde dizgi hatası görülür."
+ },
+ {
+  "lemma": "erkek",
+  "pos": "NOUN",
+  "arabic": "اركك",
+  "arabicSource": "corpus",
+  "meaning": "er kişi, adam",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şiir",
+  "pos": "NOUN",
+  "arabic": "شعر",
+  "arabicSource": "corpus",
+  "meaning": "duyguları uyumlu ve ölçülü anlatan edebî tür",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bırak",
+  "pos": "VERB",
+  "arabic": "بيراقمق",
+  "arabicSource": "corpus",
+  "meaning": "terk etmek, elden çıkarmak, olduğu gibi koymak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ara",
+  "pos": "NOUN",
+  "arabic": "آرا",
+  "arabicSource": "corpus",
+  "meaning": "iki şey arasındaki boşluk, orta, süre",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "belki",
+  "pos": "ADV",
+  "arabic": "بلكه",
+  "arabicSource": "corpus",
+  "meaning": "olasılıkla, muhtemelen",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bir",
+  "pos": "NUM",
+  "arabic": "بر",
+  "arabicSource": "corpus",
+  "meaning": "1 sayısı, tek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bak",
+  "pos": "VERB",
+  "arabic": "باقمق",
+  "arabicSource": "corpus",
+  "meaning": "gözünü bir şeye çevirmek, ilgilenmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vücut",
+  "pos": "NOUN",
+  "arabic": "وجود",
+  "arabicSource": "corpus",
+  "meaning": "beden, gövde; varlık (vücuda getirmek: oluşturmak)",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "meh_ah_104 cümlesinde وجودينى yerine وجوديتى dizgi hatası vardır."
+ },
+ {
+  "lemma": "çalış",
+  "pos": "VERB",
+  "arabic": "چالشمق",
+  "arabicSource": "corpus",
+  "meaning": "emek harcamak, çabalamak, uğraşmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "de",
+  "pos": "VERB",
+  "arabic": "ديمك",
+  "arabicSource": "corpus",
+  "meaning": "söylemek, ifade etmek, adlandırmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "öl",
+  "pos": "VERB",
+  "arabic": "اولمك",
+  "arabicSource": "corpus",
+  "meaning": "yaşamını yitirmek, can vermek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ye",
+  "pos": "VERB",
+  "arabic": "يمك",
+  "arabicSource": "corpus",
+  "meaning": "besin tüketmek, gıda almak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "teşkil",
+  "pos": "NOUN",
+  "arabic": "تشكيل",
+  "arabicSource": "corpus",
+  "meaning": "oluşturma, kurma, meydana getirme",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "oku",
+  "pos": "VERB",
+  "arabic": "اوقومق",
+  "arabicSource": "corpus",
+  "meaning": "yazılı metni seslendirmek veya anlamak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "cadde",
+  "pos": "NOUN",
+  "arabic": "جاده",
+  "arabicSource": "corpus",
+  "meaning": "büyük ve geniş ana yol",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "titre",
+  "pos": "VERB",
+  "arabic": "تيتره‌مك",
+  "arabicSource": "model",
+  "meaning": "sarsılmak, ürpermek, hafifçe sallanmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "meh_ah_82 cümlesinde تيتره يوردى sözcüğü يوردى biçiminde eksik dizilmiştir."
+ },
+ {
+  "lemma": "yalnız",
+  "pos": "ADV",
+  "arabic": "يالكز",
+  "arabicSource": "corpus",
+  "meaning": "sadece, yalnızca, tek başına",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hareket",
+  "pos": "NOUN",
+  "arabic": "حركت",
+  "arabicSource": "corpus",
+  "meaning": "kıpırdanma, davranış, yola çıkma",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "husus",
+  "pos": "NOUN",
+  "arabic": "خصوص",
+  "arabicSource": "corpus",
+  "meaning": "konu, mesele, bakım, özellik",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kan",
+  "pos": "NOUN",
+  "arabic": "قان",
+  "arabicSource": "corpus",
+  "meaning": "damarlarda dolaşan kırmızı sıvı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ay",
+  "pos": "NOUN",
+  "arabic": "آى",
+  "arabicSource": "corpus",
+  "meaning": "gök cismi ay; yılın on iki bölümü",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Salih",
+  "pos": "PROPN",
+  "arabic": "صالح",
+  "arabicSource": "corpus",
+  "meaning": "Halide Salih (Halide Edib Adıvar'ın ilk imzası)",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "masa",
+  "pos": "NOUN",
+  "arabic": "ماصه",
+  "arabicSource": "corpus",
+  "meaning": "ayaklar üzerine oturtulmuş düz çalışma tablası",
+  "origin": "other",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ışık",
+  "pos": "NOUN",
+  "arabic": "ايشيق",
+  "arabicSource": "corpus",
+  "meaning": "aydınlık, parlaklık",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "kad_am_2 cümlesinde Osmanlıca metinde شعاعندن (şuaından) geçerken transkripsiyon 'ışığından' olarak verilmiştir."
+ },
+ {
+  "lemma": "asır",
+  "pos": "NOUN",
+  "arabic": "عصر",
+  "arabicSource": "corpus",
+  "meaning": "yüzyıl, çağ",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fecir",
+  "pos": "NOUN",
+  "arabic": "فجر",
+  "arabicSource": "corpus",
+  "meaning": "tan vakti, gün doğarken beliren aydınlık",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "öksürük",
+  "pos": "NOUN",
+  "arabic": "اوكسوروك",
+  "arabicSource": "corpus",
+  "meaning": "akciğerlerden havanın sesli ve sarsıntılı çıkışı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "meh_ah_130 cümlesinde وكسوروك biçiminde baş elifi eksik dizilmiştir."
+ },
+ {
+  "lemma": "eyle",
+  "pos": "VERB",
+  "arabic": "ايلمك",
+  "arabicSource": "corpus",
+  "meaning": "etmek, yapmak (yardımcı fiil)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kırmızı",
+  "pos": "ADJ",
+  "arabic": "قرمزى",
+  "arabicSource": "corpus",
+  "meaning": "al renk, kızıl",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "öyle",
+  "pos": "ADV",
+  "arabic": "اويله",
+  "arabicSource": "corpus",
+  "meaning": "o biçimde, o şekilde",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "koca",
+  "pos": "NOUN",
+  "arabic": "قوجه",
+  "arabicSource": "corpus",
+  "meaning": "bir kadının evli olduğu erkek, eş",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "vaziyet",
+  "pos": "NOUN",
+  "arabic": "وضعيت",
+  "arabicSource": "corpus",
+  "meaning": "durum, konum, tutum",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çünkü",
+  "pos": "CCONJ",
+  "arabic": "چونكه",
+  "arabicSource": "corpus",
+  "meaning": "şu nedenle, zira",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ümit",
+  "pos": "NOUN",
+  "arabic": "اميد",
+  "arabicSource": "corpus",
+  "meaning": "umut, beklenti",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "saç",
+  "pos": "NOUN",
+  "arabic": "صاچ",
+  "arabicSource": "corpus",
+  "meaning": "baş derisinde çıkan kıllar",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hayal",
+  "pos": "NOUN",
+  "arabic": "خيال",
+  "arabicSource": "corpus",
+  "meaning": "düş, imge, zihinde canlandırılan görüntü",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "uzak",
+  "pos": "ADJ",
+  "arabic": "اوزاق",
+  "arabicSource": "corpus",
+  "meaning": "mesafesi çok, ırak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tabiat",
+  "pos": "NOUN",
+  "arabic": "طبيعت",
+  "arabicSource": "corpus",
+  "meaning": "doğa; yaradılış, huy",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bey",
+  "pos": "NOUN",
+  "arabic": "بك",
+  "arabicSource": "corpus",
+  "meaning": "erkeklere yönelik saygı unvanı, efendi",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kop",
+  "pos": "VERB",
+  "arabic": "قوپمق",
+  "arabicSource": "model",
+  "meaning": "ayrılmak, çözülmek, fırlamak, dökülmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kenar",
+  "pos": "NOUN",
+  "arabic": "كنار",
+  "arabicSource": "corpus",
+  "meaning": "kıyı, yan, uç, çevre",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "inle",
+  "pos": "VERB",
+  "arabic": "ايكله‌مك",
+  "arabicSource": "model",
+  "meaning": "acı veya üzüntüyle hafif ses çıkarmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "tekrar",
+  "pos": "ADV",
+  "arabic": "تكرار",
+  "arabicSource": "corpus",
+  "meaning": "yeniden, bir daha, yine",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iştigal",
+  "pos": "NOUN",
+  "arabic": "اشتغال",
+  "arabicSource": "corpus",
+  "meaning": "uğraşma, meşgul olma",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "birtakım",
+  "pos": "DET",
+  "arabic": "بر طاقم",
+  "arabicSource": "corpus",
+  "meaning": "bazı, kimi",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "efkâr",
+  "pos": "NOUN",
+  "arabic": "افكار",
+  "arabicSource": "corpus",
+  "meaning": "düşünceler, fikirler (fikir sözcüğünün çoğulu)",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "İzmir",
+  "pos": "PROPN",
+  "arabic": "ازمير",
+  "arabicSource": "corpus",
+  "meaning": "Ege kıyısında büyük Türk kenti",
+  "origin": "other",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "uyku",
+  "pos": "NOUN",
+  "arabic": "اويقو",
+  "arabicSource": "corpus",
+  "meaning": "dinlenme hâli, uyuma durumu",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kurtar",
+  "pos": "VERB",
+  "arabic": "قورتارمق",
+  "arabicSource": "corpus",
+  "meaning": "tehlikeden veya sıkıntıdan çıkarmak, özgürleştirmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "meh_ah_127 cümlesinde قورتاره جق yerine قورناره جق dizgi hatası vardır."
+ },
+ {
+  "lemma": "acı",
+  "pos": "VERB",
+  "arabic": "آجيمق",
+  "arabicSource": "corpus",
+  "meaning": "merhamet duymak, üzülmek; ağrımak, acı vermek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "merkeb",
+  "pos": "NOUN",
+  "arabic": "مركب",
+  "arabicSource": "corpus",
+  "meaning": "binek hayvanı, eşek",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "işgal",
+  "pos": "NOUN",
+  "arabic": "اشغال",
+  "arabicSource": "corpus",
+  "meaning": "bir yeri ele geçirme; bir makamı doldurma",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "imkân",
+  "pos": "NOUN",
+  "arabic": "امكان",
+  "arabicSource": "corpus",
+  "meaning": "olanak, olabilirlik",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "rağmen",
+  "pos": "ADP",
+  "arabic": "رغماً",
+  "arabicSource": "corpus",
+  "meaning": "karşın, aksine olarak",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Mediha",
+  "pos": "PROPN",
+  "arabic": "مديحه",
+  "arabicSource": "corpus",
+  "meaning": "Mediha Hüsnü, II. Meşrutiyet dönemi kadın yazarı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "nes_tn_55 cümlesinde مديحه حسنى (Mediha Hüsnü) yanlışlıkla 'Mediha'sını' biçiminde okunmuştur."
+ },
+ {
+  "lemma": "Mavri",
+  "pos": "PROPN",
+  "arabic": "ماورى",
+  "arabicSource": "corpus",
+  "meaning": "Mavri Mira, 1919'da kurulan ayrılıkçı Rum cemiyeti",
+  "origin": "other",
+  "confidence": "high",
+  "source": "model",
+  "note": "Yunanca 'kara' anlamındaki mavri sözcüğünden; 'Mavri Mira' (Kara Kader) tamlamasında geçer."
+ },
+ {
+  "lemma": "köşk",
+  "pos": "NOUN",
+  "arabic": "كوشك",
+  "arabicSource": "corpus",
+  "meaning": "bahçeli, süslü büyük ev",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yaprak",
+  "pos": "NOUN",
+  "arabic": "ياپراق",
+  "arabicSource": "corpus",
+  "meaning": "bitkilerin dalında çıkan yeşil organ",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ser",
+  "pos": "VERB",
+  "arabic": "سرمك",
+  "arabicSource": "model",
+  "meaning": "yaymak, yere döşemek, yere yıkmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "bekle",
+  "pos": "VERB",
+  "arabic": "بكله‌مك",
+  "arabicSource": "model",
+  "meaning": "bir şeyin olmasını veya gelmesini umarak durmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "Bedîa",
+  "pos": "PROPN",
+  "arabic": "بديعه",
+  "arabicSource": "corpus",
+  "meaning": "Ahmet Hikmet'in hikâyesinde Ali Bey'in eşi",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "katre",
+  "pos": "NOUN",
+  "arabic": "قطره",
+  "arabicSource": "corpus",
+  "meaning": "damla",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "karanlık",
+  "pos": "NOUN",
+  "arabic": "قراكلق",
+  "arabicSource": "corpus",
+  "meaning": "ışığın yokluğu, karartı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "torba",
+  "pos": "NOUN",
+  "arabic": "طوربا",
+  "arabicSource": "corpus",
+  "meaning": "bez veya deriden yapılan küçük çuval",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "taklit",
+  "pos": "NOUN",
+  "arabic": "تقليد",
+  "arabicSource": "corpus",
+  "meaning": "öykünme, bir başkasının tarzını benimseme",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ }
+]

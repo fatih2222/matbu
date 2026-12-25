@@ -15,6 +15,6 @@ for (const part of ['train', 'test']) for (const block of readFileSync(`data/sou
 }
 mkdirSync('data/work', { recursive: true })
 const put = (name, list, n) => { for (let i = 0; i < n; i++) writeFileSync(`data/work/${name}-${i + 1}.json`, JSON.stringify(list.filter((_, k) => k % n === i), null, 1)) }
-const all = [...lemmas.values()].sort((a, b) => b.count - a.count)
+const all = [...lemmas.values()].sort((a, b) => b.count - a.count).filter((e) => e.count > 1) // version 0.1: words seen at least twice
 put('lemmas', all, L); put('sentences', sentences, S)
 console.log(all.length, 'lemma+pos,', sentences.length, 'sentences')

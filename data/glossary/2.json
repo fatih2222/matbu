@@ -1,760 +1,761 @@
 [
-  {
-    "lemma": "ve",
-    "pos": "CCONJ",
-    "arabic": "و",
-    "arabicSource": "corpus",
-    "meaning": "ve",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "o",
-    "pos": "DET",
-    "arabic": "او",
-    "arabicSource": "corpus",
-    "meaning": "o (işaret sıfatı)",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "kendi",
-    "pos": "PRON",
-    "arabic": "كندى",
-    "arabicSource": "corpus",
-    "meaning": "kendi, bizzat",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "gel",
-    "pos": "VERB",
-    "arabic": "كلمك",
-    "arabicSource": "model",
-    "meaning": "gelmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "iste",
-    "pos": "VERB",
-    "arabic": "ايستمك",
-    "arabicSource": "model",
-    "meaning": "istemek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "başla",
-    "pos": "VERB",
-    "arabic": "باشلامق",
-    "arabicSource": "model",
-    "meaning": "başlamak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "değil",
-    "pos": "AUX",
-    "arabic": "دكل",
-    "arabicSource": "corpus",
-    "meaning": "değil (olumsuzluk koşaç sözcüğü)",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ver",
-    "pos": "VERB",
-    "arabic": "ويرمك",
-    "arabicSource": "model",
-    "meaning": "vermek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "şu",
-    "pos": "DET",
-    "arabic": "شو",
-    "arabicSource": "corpus",
-    "meaning": "şu (işaret sıfatı)",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "çık",
-    "pos": "VERB",
-    "arabic": "چيقمق",
-    "arabicSource": "model",
-    "meaning": "çıkmak, dışarı çıkmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "taraf",
-    "pos": "NOUN",
-    "arabic": "طرف",
-    "arabicSource": "model",
-    "meaning": "yan, yön, kesim",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "gir",
-    "pos": "VERB",
-    "arabic": "كيرمك",
-    "arabicSource": "model",
-    "meaning": "girmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yavaş",
-    "pos": "ADV",
-    "arabic": "ياواش",
-    "arabicSource": "corpus",
-    "meaning": "yavaş, ağır ağır",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "başka",
-    "pos": "ADJ",
-    "arabic": "باشقه",
-    "arabicSource": "corpus",
-    "meaning": "başka, diğer, farklı",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "biz",
-    "pos": "PRON",
-    "arabic": "بز",
-    "arabicSource": "corpus",
-    "meaning": "biz",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "lokanta",
-    "pos": "NOUN",
-    "arabic": "لوقنطه",
-    "arabicSource": "model",
-    "meaning": "lokanta, yemek yenilen yer",
-    "origin": "other",
-    "confidence": "high",
-    "source": "model",
-    "note": "Derlemde لوقانطه yazımı da geçer; İtalyanca kökenli."
-  },
-  {
-    "lemma": "yan",
-    "pos": "NOUN",
-    "arabic": "يان",
-    "arabicSource": "model",
-    "meaning": "yan, yakın çevre",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "parça",
-    "pos": "NOUN",
-    "arabic": "پارچه",
-    "arabicSource": "corpus",
-    "meaning": "parça, bölüm",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "biri",
-    "pos": "PRON",
-    "arabic": "برى",
-    "arabicSource": "corpus",
-    "meaning": "biri, birisi",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yine",
-    "pos": "ADV",
-    "arabic": "ينه",
-    "arabicSource": "corpus",
-    "meaning": "yine, tekrar",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "toprak",
-    "pos": "NOUN",
-    "arabic": "طوپراق",
-    "arabicSource": "corpus",
-    "meaning": "toprak, yer",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "zavallı",
-    "pos": "ADJ",
-    "arabic": "زواللى",
-    "arabicSource": "corpus",
-    "meaning": "zavallı, acınacak durumda olan",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model",
-    "note": "Arapça zevâl kökünden Türkçe -lı ekiyle."
-  },
-  {
-    "lemma": "maksat",
-    "pos": "NOUN",
-    "arabic": "مقصد",
-    "arabicSource": "corpus",
-    "meaning": "amaç, gaye, niyet",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ne",
-    "pos": "ADV",
-    "arabic": "نه",
-    "arabicSource": "corpus",
-    "meaning": "ne kadar, ne (pekiştirme)",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "mehtap",
-    "pos": "NOUN",
-    "arabic": "مهتاب",
-    "arabicSource": "corpus",
-    "meaning": "ay ışığı, dolunay",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "güneş",
-    "pos": "NOUN",
-    "arabic": "كونش",
-    "arabicSource": "corpus",
-    "meaning": "güneş",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "dudak",
-    "pos": "NOUN",
-    "arabic": "دوداق",
-    "arabicSource": "model",
-    "meaning": "dudak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "biraz",
-    "pos": "ADV",
-    "arabic": "بر آز",
-    "arabicSource": "model",
-    "meaning": "biraz, azıcık",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "Derlemde بر اَز / بر اًز biçiminde geçer."
-  },
-  {
-    "lemma": "sev",
-    "pos": "VERB",
-    "arabic": "سومك",
-    "arabicSource": "model",
-    "meaning": "sevmek, okşamak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "unut",
-    "pos": "VERB",
-    "arabic": "اونوتمق",
-    "arabicSource": "model",
-    "meaning": "unutmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "uzun",
-    "pos": "ADJ",
-    "arabic": "اوزون",
-    "arabicSource": "corpus",
-    "meaning": "uzun",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ön",
-    "pos": "NOUN",
-    "arabic": "اوك",
-    "arabicSource": "model",
-    "meaning": "ön, ön taraf",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "beyaz",
-    "pos": "ADJ",
-    "arabic": "بياض",
-    "arabicSource": "corpus",
-    "meaning": "beyaz, ak",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "göğüs",
-    "pos": "NOUN",
-    "arabic": "كوكس",
-    "arabicSource": "corpus",
-    "meaning": "göğüs, sine",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "otur",
-    "pos": "VERB",
-    "arabic": "اوطورمق",
-    "arabicSource": "model",
-    "meaning": "oturmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "göre",
-    "pos": "ADP",
-    "arabic": "كوره",
-    "arabicSource": "corpus",
-    "meaning": "göre, uyarınca",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hemen",
-    "pos": "ADV",
-    "arabic": "همان",
-    "arabicSource": "corpus",
-    "meaning": "hemen, derhal; neredeyse",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "son",
-    "pos": "ADJ",
-    "arabic": "صوك",
-    "arabicSource": "corpus",
-    "meaning": "son, en son",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "sıra",
-    "pos": "NOUN",
-    "arabic": "صيره",
-    "arabicSource": "corpus",
-    "meaning": "sıra, esna, vakit",
-    "origin": "other",
-    "confidence": "high",
-    "source": "model",
-    "note": "Yunanca kökenli; derlemde 'ara sıra' ve 'sırada' biçimlerinde."
-  },
-  {
-    "lemma": "çam",
-    "pos": "NOUN",
-    "arabic": "چام",
-    "arabicSource": "corpus",
-    "meaning": "çam ağacı",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "deniz",
-    "pos": "NOUN",
-    "arabic": "دكز",
-    "arabicSource": "corpus",
-    "meaning": "deniz",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "uç",
-    "pos": "VERB",
-    "arabic": "اوچمق",
-    "arabicSource": "model",
-    "meaning": "uçmak, havada süzülmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "fırla",
-    "pos": "VERB",
-    "arabic": "فيرلامق",
-    "arabicSource": "model",
-    "meaning": "fırlamak, hızla çıkmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "Derlemde ettirgen 'fırlatmak' çekimleri de bu başlık altında."
-  },
-  {
-    "lemma": "ses",
-    "pos": "NOUN",
-    "arabic": "سس",
-    "arabicSource": "model",
-    "meaning": "ses",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yeni",
-    "pos": "ADJ",
-    "arabic": "يكى",
-    "arabicSource": "corpus",
-    "meaning": "yeni",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hiç",
-    "pos": "ADV",
-    "arabic": "هيچ",
-    "arabicSource": "corpus",
-    "meaning": "hiç, asla",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hususiyet",
-    "pos": "NOUN",
-    "arabic": "خصوصيت",
-    "arabicSource": "corpus",
-    "meaning": "özellik, ayırt edici nitelik",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "dal",
-    "pos": "VERB",
-    "arabic": "طالمق",
-    "arabicSource": "corpus",
-    "meaning": "dalmak, kendini kaptırmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "Derlemde دالمق yazımı da görülür."
-  },
-  {
-    "lemma": "Rum",
-    "pos": "PROPN",
-    "arabic": "روم",
-    "arabicSource": "corpus",
-    "meaning": "Osmanlı topraklarındaki Yunan kökenli halk",
-    "origin": "other",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "çek",
-    "pos": "VERB",
-    "arabic": "چكمك",
-    "arabicSource": "corpus",
-    "meaning": "çekmek; acı çekmek; iç çekmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "sanki",
-    "pos": "ADV",
-    "arabic": "صانكه",
-    "arabicSource": "corpus",
-    "meaning": "sanki, güya",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hava",
-    "pos": "NOUN",
-    "arabic": "هوا",
-    "arabicSource": "corpus",
-    "meaning": "hava, gökyüzü",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "arkadaş",
-    "pos": "NOUN",
-    "arabic": "آرقداش",
-    "arabicSource": "model",
-    "meaning": "arkadaş, dost",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "karşı",
-    "pos": "ADP",
-    "arabic": "قارشى",
-    "arabicSource": "corpus",
-    "meaning": "karşı, karşısında",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "nokta",
-    "pos": "NOUN",
-    "arabic": "نقطه",
-    "arabicSource": "corpus",
-    "meaning": "nokta, husus, yer",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hazin",
-    "pos": "ADJ",
-    "arabic": "حزين",
-    "arabicSource": "corpus",
-    "meaning": "hüzünlü, acıklı, dokunaklı",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hem",
-    "pos": "CCONJ",
-    "arabic": "هم",
-    "arabicSource": "corpus",
-    "meaning": "hem, ayrıca",
-    "origin": "fa",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "şimdi",
-    "pos": "NOUN",
-    "arabic": "شمدى",
-    "arabicSource": "corpus",
-    "meaning": "şimdi, şu an (şimdiye kadar)",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "istiklal",
-    "pos": "NOUN",
-    "arabic": "استقلال",
-    "arabicSource": "corpus",
-    "meaning": "bağımsızlık",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "nihayet",
-    "pos": "ADV",
-    "arabic": "نهايت",
-    "arabicSource": "corpus",
-    "meaning": "sonunda, nihayet; son",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model",
-    "note": "nes_tn_76'da 'nihayet vermek' (son vermek) deyiminde geçer."
-  },
-  {
-    "lemma": "mümtaz",
-    "pos": "ADJ",
-    "arabic": "ممتاز",
-    "arabicSource": "corpus",
-    "meaning": "seçkin, üstün, ayrıcalıklı",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "çağır",
-    "pos": "VERB",
-    "arabic": "چاغيرمق",
-    "arabicSource": "model",
-    "meaning": "çağırmak, seslenmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ev",
-    "pos": "NOUN",
-    "arabic": "او",
-    "arabicSource": "model",
-    "meaning": "ev, konut",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "isabet",
-    "pos": "NOUN",
-    "arabic": "اصابت",
-    "arabicSource": "corpus",
-    "meaning": "yerinde olma; hastalık vurma, çarpma",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model",
-    "note": "'Nüzûl isabet etmek' (inme inmek) ve 'isabet etmek' (iyi yapmak) anlamlarında."
-  },
-  {
-    "lemma": "bazı",
-    "pos": "DET",
-    "arabic": "بعض",
-    "arabicSource": "corpus",
-    "meaning": "bazı, birtakım",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "dolaş",
-    "pos": "VERB",
-    "arabic": "طولاشمق",
-    "arabicSource": "model",
-    "meaning": "dolaşmak, gezinmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yani",
-    "pos": "CCONJ",
-    "arabic": "يعنى",
-    "arabicSource": "corpus",
-    "meaning": "yani, başka deyişle",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yarı",
-    "pos": "NOUN",
-    "arabic": "يارى",
-    "arabicSource": "model",
-    "meaning": "yarı, yarım",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yat",
-    "pos": "VERB",
-    "arabic": "ياتمق",
-    "arabicSource": "model",
-    "meaning": "yatmak, uzanmak",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "yatak",
-    "pos": "NOUN",
-    "arabic": "ياتاق",
-    "arabicSource": "corpus",
-    "meaning": "yatak, döşek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "sema",
-    "pos": "NOUN",
-    "arabic": "سما",
-    "arabicSource": "corpus",
-    "meaning": "gök, gökyüzü",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "lokma",
-    "pos": "NOUN",
-    "arabic": "لقمه",
-    "arabicSource": "corpus",
-    "meaning": "lokma, bir ağızlık yemek",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "ak",
-    "pos": "VERB",
-    "arabic": "آقمق",
-    "arabicSource": "model",
-    "meaning": "akmak, süzülmek",
-    "origin": "tr",
-    "confidence": "high",
-    "source": "model",
-    "note": "meh_ah_71'de اَفان yazımı اَقان (akan) için dizgi hatasıdır."
-  },
-  {
-    "lemma": "tebessüm",
-    "pos": "NOUN",
-    "arabic": "تبسم",
-    "arabicSource": "corpus",
-    "meaning": "gülümseme",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
-  {
-    "lemma": "hakikat",
-    "pos": "NOUN",
-    "arabic": "حقيقت",
-    "arabicSource": "corpus",
-    "meaning": "gerçek, hakikat",
-    "origin": "ar",
-    "confidence": "high",
-    "source": "model"
-  },
+ {
+  "lemma": "ve",
+  "pos": "CCONJ",
+  "arabic": "و",
+  "arabicSource": "corpus",
+  "meaning": "ve",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "o",
+  "pos": "DET",
+  "arabic": "او",
+  "arabicSource": "corpus",
+  "meaning": "o (işaret sıfatı)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kendi",
+  "pos": "PRON",
+  "arabic": "كندى",
+  "arabicSource": "corpus",
+  "meaning": "kendi, bizzat",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gel",
+  "pos": "VERB",
+  "arabic": "كلمك",
+  "arabicSource": "model",
+  "meaning": "gelmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "iste",
+  "pos": "VERB",
+  "arabic": "ايستمك",
+  "arabicSource": "model",
+  "meaning": "istemek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "başla",
+  "pos": "VERB",
+  "arabic": "باشلامق",
+  "arabicSource": "model",
+  "meaning": "başlamak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "değil",
+  "pos": "AUX",
+  "arabic": "دكل",
+  "arabicSource": "corpus",
+  "meaning": "değil (olumsuzluk koşaç sözcüğü)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ver",
+  "pos": "VERB",
+  "arabic": "ويرمك",
+  "arabicSource": "model",
+  "meaning": "vermek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şu",
+  "pos": "DET",
+  "arabic": "شو",
+  "arabicSource": "corpus",
+  "meaning": "şu (işaret sıfatı)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çık",
+  "pos": "VERB",
+  "arabic": "چيقمق",
+  "arabicSource": "model",
+  "meaning": "çıkmak, dışarı çıkmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "taraf",
+  "pos": "NOUN",
+  "arabic": "طرف",
+  "arabicSource": "model",
+  "meaning": "yan, yön, kesim",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "gir",
+  "pos": "VERB",
+  "arabic": "كيرمك",
+  "arabicSource": "model",
+  "meaning": "girmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yavaş",
+  "pos": "ADV",
+  "arabic": "ياواش",
+  "arabicSource": "corpus",
+  "meaning": "yavaş, ağır ağır",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "başka",
+  "pos": "ADJ",
+  "arabic": "باشقه",
+  "arabicSource": "corpus",
+  "meaning": "başka, diğer, farklı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "biz",
+  "pos": "PRON",
+  "arabic": "بز",
+  "arabicSource": "corpus",
+  "meaning": "biz",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lokanta",
+  "pos": "NOUN",
+  "arabic": "لوقنطه",
+  "arabicSource": "model",
+  "meaning": "lokanta, yemek yenilen yer",
+  "origin": "other",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde لوقانطه yazımı da geçer; İtalyanca kökenli."
+ },
+ {
+  "lemma": "yan",
+  "pos": "NOUN",
+  "arabic": "يان",
+  "arabicSource": "model",
+  "meaning": "yan, yakın çevre",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "parça",
+  "pos": "NOUN",
+  "arabic": "پارچه",
+  "arabicSource": "corpus",
+  "meaning": "parça, bölüm",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "biri",
+  "pos": "PRON",
+  "arabic": "برى",
+  "arabicSource": "corpus",
+  "meaning": "biri, birisi",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yine",
+  "pos": "ADV",
+  "arabic": "ينه",
+  "arabicSource": "corpus",
+  "meaning": "yine, tekrar",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "toprak",
+  "pos": "NOUN",
+  "arabic": "طوپراق",
+  "arabicSource": "corpus",
+  "meaning": "toprak, yer",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "zavallı",
+  "pos": "ADJ",
+  "arabic": "زواللى",
+  "arabicSource": "corpus",
+  "meaning": "zavallı, acınacak durumda olan",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "Arapça zevâl kökünden Türkçe -lı ekiyle."
+ },
+ {
+  "lemma": "maksat",
+  "pos": "NOUN",
+  "arabic": "مقصد",
+  "arabicSource": "corpus",
+  "meaning": "amaç, gaye, niyet",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ne",
+  "pos": "ADV",
+  "arabic": "نه",
+  "arabicSource": "corpus",
+  "meaning": "ne kadar, ne (pekiştirme)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "mehtap",
+  "pos": "NOUN",
+  "arabic": "مهتاب",
+  "arabicSource": "corpus",
+  "meaning": "ay ışığı, dolunay",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "güneş",
+  "pos": "NOUN",
+  "arabic": "كونش",
+  "arabicSource": "corpus",
+  "meaning": "güneş",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dudak",
+  "pos": "NOUN",
+  "arabic": "دوداق",
+  "arabicSource": "model",
+  "meaning": "dudak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "biraz",
+  "pos": "ADV",
+  "arabic": "بر آز",
+  "arabicSource": "model",
+  "meaning": "biraz, azıcık",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde بر اَز / بر اًز biçiminde geçer."
+ },
+ {
+  "lemma": "sev",
+  "pos": "VERB",
+  "arabic": "سومك",
+  "arabicSource": "model",
+  "meaning": "sevmek, okşamak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "unut",
+  "pos": "VERB",
+  "arabic": "اونوتمق",
+  "arabicSource": "model",
+  "meaning": "unutmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "uzun",
+  "pos": "ADJ",
+  "arabic": "اوزون",
+  "arabicSource": "corpus",
+  "meaning": "uzun",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ön",
+  "pos": "NOUN",
+  "arabic": "اوك",
+  "arabicSource": "model",
+  "meaning": "ön, ön taraf",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "beyaz",
+  "pos": "ADJ",
+  "arabic": "بياض",
+  "arabicSource": "corpus",
+  "meaning": "beyaz, ak",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "göğüs",
+  "pos": "NOUN",
+  "arabic": "كوكس",
+  "arabicSource": "corpus",
+  "meaning": "göğüs, sine",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "otur",
+  "pos": "VERB",
+  "arabic": "اوطورمق",
+  "arabicSource": "model",
+  "meaning": "oturmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "göre",
+  "pos": "ADP",
+  "arabic": "كوره",
+  "arabicSource": "corpus",
+  "meaning": "göre, uyarınca",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hemen",
+  "pos": "ADV",
+  "arabic": "همان",
+  "arabicSource": "corpus",
+  "meaning": "hemen, derhal; neredeyse",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "son",
+  "pos": "ADJ",
+  "arabic": "صوك",
+  "arabicSource": "corpus",
+  "meaning": "son, en son",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sıra",
+  "pos": "NOUN",
+  "arabic": "صيره",
+  "arabicSource": "corpus",
+  "meaning": "sıra, esna, vakit",
+  "origin": "other",
+  "confidence": "high",
+  "source": "model",
+  "note": "Yunanca kökenli; derlemde 'ara sıra' ve 'sırada' biçimlerinde."
+ },
+ {
+  "lemma": "çam",
+  "pos": "NOUN",
+  "arabic": "چام",
+  "arabicSource": "corpus",
+  "meaning": "çam ağacı",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "deniz",
+  "pos": "NOUN",
+  "arabic": "دكز",
+  "arabicSource": "corpus",
+  "meaning": "deniz",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "uç",
+  "pos": "VERB",
+  "arabic": "اوچمق",
+  "arabicSource": "model",
+  "meaning": "uçmak, havada süzülmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "fırla",
+  "pos": "VERB",
+  "arabic": "فيرلامق",
+  "arabicSource": "model",
+  "meaning": "fırlamak, hızla çıkmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde ettirgen 'fırlatmak' çekimleri de bu başlık altında."
+ },
+ {
+  "lemma": "ses",
+  "pos": "NOUN",
+  "arabic": "سس",
+  "arabicSource": "model",
+  "meaning": "ses",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yeni",
+  "pos": "ADJ",
+  "arabic": "يكى",
+  "arabicSource": "corpus",
+  "meaning": "yeni",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hiç",
+  "pos": "ADV",
+  "arabic": "هيچ",
+  "arabicSource": "corpus",
+  "meaning": "hiç, asla",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hususiyet",
+  "pos": "NOUN",
+  "arabic": "خصوصيت",
+  "arabicSource": "corpus",
+  "meaning": "özellik, ayırt edici nitelik",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dal",
+  "pos": "VERB",
+  "arabic": "طالمق",
+  "arabicSource": "corpus",
+  "meaning": "dalmak, kendini kaptırmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "Derlemde دالمق yazımı da görülür."
+ },
+ {
+  "lemma": "Rum",
+  "pos": "PROPN",
+  "arabic": "روم",
+  "arabicSource": "corpus",
+  "meaning": "Osmanlı topraklarındaki Yunan kökenli halk",
+  "origin": "other",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çek",
+  "pos": "VERB",
+  "arabic": "چكمك",
+  "arabicSource": "corpus",
+  "meaning": "çekmek; acı çekmek; iç çekmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sanki",
+  "pos": "ADV",
+  "arabic": "صانكه",
+  "arabicSource": "corpus",
+  "meaning": "sanki, güya",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hava",
+  "pos": "NOUN",
+  "arabic": "هوا",
+  "arabicSource": "corpus",
+  "meaning": "hava, gökyüzü",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "arkadaş",
+  "pos": "NOUN",
+  "arabic": "آرقداش",
+  "arabicSource": "model",
+  "meaning": "arkadaş, dost",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "karşı",
+  "pos": "ADP",
+  "arabic": "قارشى",
+  "arabicSource": "corpus",
+  "meaning": "karşı, karşısında",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nokta",
+  "pos": "NOUN",
+  "arabic": "نقطه",
+  "arabicSource": "corpus",
+  "meaning": "nokta, husus, yer",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hazin",
+  "pos": "ADJ",
+  "arabic": "حزين",
+  "arabicSource": "corpus",
+  "meaning": "hüzünlü, acıklı, dokunaklı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hem",
+  "pos": "CCONJ",
+  "arabic": "هم",
+  "arabicSource": "corpus",
+  "meaning": "hem, ayrıca",
+  "origin": "fa",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şimdi",
+  "pos": "NOUN",
+  "arabic": "شمدى",
+  "arabicSource": "corpus",
+  "meaning": "şimdi, şu an (şimdiye kadar)",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "istiklal",
+  "pos": "NOUN",
+  "arabic": "استقلال",
+  "arabicSource": "corpus",
+  "meaning": "bağımsızlık",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "nihayet",
+  "pos": "ADV",
+  "arabic": "نهايت",
+  "arabicSource": "corpus",
+  "meaning": "sonunda, nihayet; son",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "nes_tn_76'da 'nihayet vermek' (son vermek) deyiminde geçer."
+ },
+ {
+  "lemma": "mümtaz",
+  "pos": "ADJ",
+  "arabic": "ممتاز",
+  "arabicSource": "corpus",
+  "meaning": "seçkin, üstün, ayrıcalıklı",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "çağır",
+  "pos": "VERB",
+  "arabic": "چاغيرمق",
+  "arabicSource": "model",
+  "meaning": "çağırmak, seslenmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ev",
+  "pos": "NOUN",
+  "arabic": "او",
+  "arabicSource": "model",
+  "meaning": "ev, konut",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "isabet",
+  "pos": "NOUN",
+  "arabic": "اصابت",
+  "arabicSource": "corpus",
+  "meaning": "yerinde olma; hastalık vurma, çarpma",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model",
+  "note": "'Nüzûl isabet etmek' (inme inmek) ve 'isabet etmek' (iyi yapmak) anlamlarında."
+ },
+ {
+  "lemma": "bazı",
+  "pos": "DET",
+  "arabic": "بعض",
+  "arabicSource": "corpus",
+  "meaning": "bazı, birtakım",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "dolaş",
+  "pos": "VERB",
+  "arabic": "طولاشمق",
+  "arabicSource": "model",
+  "meaning": "dolaşmak, gezinmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yani",
+  "pos": "CCONJ",
+  "arabic": "يعنى",
+  "arabicSource": "corpus",
+  "meaning": "yani, başka deyişle",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yarı",
+  "pos": "NOUN",
+  "arabic": "يارى",
+  "arabicSource": "model",
+  "meaning": "yarı, yarım",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yat",
+  "pos": "VERB",
+  "arabic": "ياتمق",
+  "arabicSource": "model",
+  "meaning": "yatmak, uzanmak",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "yatak",
+  "pos": "NOUN",
+  "arabic": "ياتاق",
+  "arabicSource": "corpus",
+  "meaning": "yatak, döşek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "sema",
+  "pos": "NOUN",
+  "arabic": "سما",
+  "arabicSource": "corpus",
+  "meaning": "gök, gökyüzü",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "lokma",
+  "pos": "NOUN",
+  "arabic": "لقمه",
+  "arabicSource": "corpus",
+  "meaning": "lokma, bir ağızlık yemek",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ak",
+  "pos": "VERB",
+  "arabic": "آقمق",
+  "arabicSource": "model",
+  "meaning": "akmak, süzülmek",
+  "origin": "tr",
+  "confidence": "high",
+  "source": "model",
+  "note": "meh_ah_71'de اَفان yazımı اَقان (akan) için dizgi hatasıdır."
+ },
+ {
+  "lemma": "tebessüm",
+  "pos": "NOUN",
+  "arabic": "تبسم",
+  "arabicSource": "corpus",
+  "meaning": "gülümseme",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hakikat",
+  "pos": "NOUN",
+  "arabic": "حقيقت",
+  "arabicSource": "corpus",
+  "meaning": "gerçek, hakikat",
+  "origin": "ar",
+  "confidence": "high",
+  "source": "model"
+ }
+]

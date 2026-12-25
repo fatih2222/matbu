@@ -12,3 +12,7 @@ Read `CLAUDE.md` first; its rules apply to you. Then read the docs in `docs/` th
 Several workers run at the same time in this folder. Write **only the files your task names**; if you need a change elsewhere, put it in your report.
 Another worker's half-written file is not your problem: never fix, revert or delete it. `check.mjs` may fail because of others; make sure your own files are right.
 Never start other agents or background processes.
+
+## Quota can end at any moment
+Write your output file early and save after every batch, always as a complete valid file, so the next worker can continue from it. Research and plans: section by section.
+Be economical: read only the files and pages you need, no repeated reading.

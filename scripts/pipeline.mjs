@@ -12,8 +12,9 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 process.chdir(root)
 const OPUS = 'claude-opus-5-5-high', SONNET = 'claude-sonnet-5-5-high', NEON = 'gemini-4-neon-high', NEONX = 'gemini-4-neon-xhigh', HYDRO = 'gemini-4-hydrogen-high'
 const LIMIT = 10 // workers at once; each takes about 300 MB of memory
-const HYDROX = 'gemini-4-hydrogen-xhigh'
+const HYDROM = 'gemini-4-hydrogen-medium', NEONM = 'gemini-4-neon-medium'
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1))
+// word jobs
 const words = [...range(6, (i) => `glossary-${i}`), ...range(4, (i) => `sentences-${i}`)]
 const file = (w) => `data/${w.replace('-', '/')}.json`
 const job = (name, model, alt, must, deps = [], more = {}) => ({ name, model, alt, must, deps, ...more })
@@ -21,28 +22,26 @@ const build = ['3a-data', '3b-engine', '3c-curriculum', '3d-shell']
 const reviews = ['5a-phone', '5b-tablet', '5c-content', '5d-code', '5e-learner']
 const jobs = [
   job('1a-sources', NEON, SONNET, 'docs/arastirma-kaynaklar.md'),
-  job('1b-orthography', NEONX, OPUS, 'docs/arastirma-yazim.md'),
+  job('1b-orthography', NEON, SONNET, 'docs/arastirma-yazim.md'),
   job('w-pedagogy', NEON, SONNET, 'docs/arastirma-ogretim.md'),
-  job('w-design', OPUS, NEONX, 'docs/tasarim.md', [], { old: true }),
-  // Many small word jobs: Gemini only, so the Claude quota is left for planning and building.
-  ...words.map((w) => job(`w-${w}`, w[0] === 's' ? NEONX : NEON, HYDRO, file(w), [], { old: true, json: true })),
-  ...words.map((w) => job(`x-${w}`, HYDROX, NEONX, file(w), [`w-${w}`], { json: true })),
-  job('2-plan', OPUS, NEONX, 'docs/PLAN.md', ['1a-sources', '1b-orthography', 'w-pedagogy', 'w-design']),
-  job('2b-plan', NEONX, SONNET, 'docs/PLAN-B.md', ['1a-sources', '1b-orthography', 'w-pedagogy', 'w-design']),
-  job('2c-merge', OPUS, NEONX, 'docs/PLAN.md', ['2-plan', '2b-plan']),
-  job('3a-data', NEONX, SONNET, 'scripts/check.mjs', ['2c-merge']),
-  job('3b-engine', NEONX, SONNET, 'tests', ['2c-merge']),
-  job('3c-curriculum', OPUS, NEONX, 'docs/PLAN.md', ['2c-merge']),
-  job('3d-shell', OPUS, NEONX, 'index.html', ['2c-merge']),
-  job('4a-lessons', NEONX, SONNET, 'index.html', build),
-  job('4b-reader', SONNET, NEONX, 'index.html', build),
-  job('4c-integrate', OPUS, NEONX, 'index.html', ['4a-lessons', '4b-reader', ...words.map((w) => `x-${w}`)], { check: true }),
+  job('w-design', OPUS, NEON, 'docs/tasarim.md', [], { old: true }),
+  job('2-plan', NEON, OPUS, 'docs/PLAN.md', ['1a-sources', '1b-orthography', 'w-pedagogy', 'w-design']),
+  job('3a-data', HYDRO, SONNET, 'scripts/check.mjs', ['2-plan']),
+  job('3b-engine', HYDRO, SONNET, 'tests', ['2-plan']),
+  job('3c-curriculum', NEON, OPUS, 'docs/PLAN.md', ['2-plan']),
+  job('3d-shell', NEON, OPUS, 'index.html', ['2-plan']),
+  job('4a-lessons', NEON, SONNET, 'index.html', build),
+  job('4b-reader', NEON, SONNET, 'index.html', build),
+  job('4c-integrate', NEON, OPUS, 'index.html', ['4a-lessons', '4b-reader'], { check: true }),
+  // Word jobs come after the app itself: they are many, and the app works without them.
+  ...words.map((w) => job(`w-${w}`, HYDROM, NEONM, file(w), ['4c-integrate'], { json: true })),
+  ...words.map((w) => job(`x-${w}`, NEONM, HYDRO, file(w), [`w-${w}`], { json: true })),
   job('5a-phone', NEONX, SONNET, 'docs/inceleme-telefon.md', ['4c-integrate']),
   job('5b-tablet', NEON, SONNET, 'docs/inceleme-tablet.md', ['4c-integrate']),
   job('5c-content', SONNET, NEONX, 'docs/inceleme-icerik.md', ['4c-integrate']),
   job('5d-code', NEONX, SONNET, 'docs/inceleme-kod.md', ['4c-integrate']),
   job('5e-learner', NEONX, SONNET, 'docs/inceleme-ogrenci.md', ['4c-integrate']),
-  job('6-fix', OPUS, NEONX, 'index.html', reviews, { check: true }),
+  job('6-fix', OPUS, NEONX, 'index.html', [...reviews, ...words.map((w) => `x-${w}`)], { check: true }),
   job('7-final', NEONX, SONNET, 'docs/durum.md', ['6-fix'], { check: true }),
 ]
 const pool = (m) => (m.startsWith('gemini') ? 'gemini' : 'claude')
@@ -118,6 +117,11 @@ const commit = (msg) => { // local only
 }
 
 const oldRun = Number(process.argv[2]) || 0 // an older run still finishing its workers; its jobs wait for it
+// Spend only quota that expires anyway: .agy/budget.json gives, per pool, the time after which no new job may start.
+let budget = {}
+try { budget = JSON.parse(readFileSync('.agy/budget.json', 'utf8')) } catch {}
+const closed = (p) => budget[p] && Math.max(Date.now(), blocked[p]) > Date.parse(budget[p])
+let paused = false
 const alive = () => { try { process.kill(oldRun, 0); return true } catch { return false } }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 let state = {}
@@ -137,7 +141,9 @@ async function run(j) {
   if (j.old && oldRun) { while (alive()) await sleep(5e3); if (existsSync(`.agy/reports/${j.name}.md`) && valid(j)) return true }
   let model = j.model, failures = 0
   for (let waits = 0; failures < 2 && waits < 8;) {
-    const other = model === j.model ? j.alt : j.model
+    let other = model === j.model ? j.alt : j.model
+    if (closed(pool(model))) { if (closed(pool(other))) { paused = true; return false }; [model, other] = [other, model] }
+    if (closed(pool(other))) other = model
     if (blocked[pool(model)] > Date.now()) {
       if (blocked[pool(other)] <= Date.now()) model = other
       else { waits++; await sleep(Math.min(blocked[pool(model)], blocked[pool(other)]) - Date.now()); continue }
@@ -169,11 +175,11 @@ for (const j of jobs) promises[j.name] = (async () => { // dependencies always s
   if (state[j.name]) return true
   if ((await Promise.all(j.deps.map((d) => promises[d]))).includes(false)) return false
   const good = (await run(j)) && (!j.check || (await verify(j)))
-  if (good) finish(j.name); else { problems.push(j.name); say(`${j.name}: GAVE UP`) }
+  if (good) finish(j.name); else { problems.push(j.name); say(`${j.name}: ${paused ? 'paused, budget time is over' : 'GAVE UP'}`) }
   commit(`${j.name}${good ? '' : ' (incomplete)'}`)
   return good
 })().catch((e) => { problems.push(`${j.name}: ${e.message}`); say(`${j.name}: ${e.message}`); return false })
 await Promise.all(Object.values(promises))
-writeFileSync('.agy/FINISHED', problems.length ? `problems: ${problems.join(', ')}` : 'ok')
+writeFileSync('.agy/FINISHED', problems.length ? `${paused ? 'paused; ' : ''}problems: ${problems.join(', ')}` : 'ok')
 say('finished')
 process.exit(0)
