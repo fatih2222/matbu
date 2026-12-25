@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { loadData } from '../js/engine/data.js'
 import { analyse, cleanText, guess, loadTexts, lookUp, MAX_SAVED, MAX_TEXT, saveTexts, spellKey, spellOut, withText } from '../js/engine/mytext.js'
-import { compareReading } from '../js/engine/text.js'
+import { compareReading, plausible } from '../js/engine/text.js'
 
 const data = await loadData(async (n) => JSON.parse(readFileSync(new URL(`../data/app/${n}.json`, import.meta.url), 'utf8')))
 const words = (t) => analyse(data, t).items.filter((x) => x.type === 'word')
@@ -24,13 +24,23 @@ test('a fixed phrase stays together', () => { const [w] = words('حقوق ملي
 test('unknown words are never presented as found', () => {
   const [w] = words('ققققق'); assert.equal(w.how, 'unknown'); assert.deepEqual([w.words, w.guesses], [[], []]); assert.ok(spellOut(data, 'قاي').every((l) => l.name && l.sound))
 })
-test('guesses on held-out corpus words are right at least 85 % of the time', () => {
-  const by = new Map()
+test('guesses on held-out corpus words: nouns right at least 90 %, verbs 92 %', () => {
+  const by = new Map(), score = { noun: [0, 0], verb: [0, 0] }
   for (const w of data.words) if (w.pos !== 'PHRASE') by.set(spellKey(w.arabic), [...(by.get(spellKey(w.arabic)) || []), w])
-  let all = 0, right = 0
-  for (const [k, ws] of by) { const [g] = guess(data, k); if (!g) continue; all++; if (ws.some((w) => compareReading(g.latin, w.latin) === 'right')) right++ }
-  assert.ok(all > 300 && right / all >= 0.85, `${right} / ${all}`)
+  for (const [k, ws] of by) {
+    const list = guess(data, k, k), [g] = list; if (!g) continue
+    assert.ok(list.every((x) => data.word(x.stem.id) === x.stem && spellKey(x.stem.arabic) !== k && plausible(x.latin, k)), k)
+    const s = score[g.suffix.verb ? 'verb' : 'noun']; s[1]++; if (ws.some((w) => compareReading(g.latin, w.latin) === 'right')) s[0]++
+  }
+  const { noun, verb } = score
+  assert.ok(noun[1] > 800 && noun[0] / noun[1] >= 0.9, `noun ${noun}`); assert.ok(verb[1] > 700 && verb[0] / verb[1] >= 0.92, `verb ${verb}`)
 })
+test('verb forms the corpus lacks: tenses, negation, voice, irregular stems, print variants', () => {
+  const forms = { گيتمشدى: 'gitmişti', 'گيده\u200cجكلر': 'gidecekler', گيدهجكلر: 'gidecekler', 'گورمه\u200cمشدم': 'görmemiştim', 'ياپه\u200cميه\u200cجغز': 'yapamayacağız', ياپيلمشدر: 'yapılmıştır', ييدكدن: 'yedikten', ييورز: 'yiyoruz', ديديلر: 'dediler', ايستردى: 'isterdi', باقارق: 'bakarak', قالماز: 'kalmaz', آليرلر: 'alırlar', اوقور: 'okur', سويلنير: 'söylenir', ايديلير: 'edilir', اولنور: 'olunur' }
+  for (const [ar, latin] of Object.entries(forms)) { const r = lookUp(data, ar); assert.equal(r.how, 'guess', latin); assert.equal(r.guesses[0].latin, latin) }
+  assert.deepEqual(guess(data, 'گلدك').map((g) => g.latin), ['geldik', 'geldin']); assert.deepEqual(guess(data, 'ياپدق').map((g) => g.latin), ['yaptık'])
+})
+test('nouns known only from inflected forms carry other suffixes', () => { for (const [ar, latin] of [['باشمه', 'başıma'], ['عسكرلر', 'askerler'], ['پدرم', 'pederim'], ['گوڭلم', 'gönlüm']]) assert.equal(lookUp(data, ar).guesses[0]?.latin, latin) })
 test('long text is cut and stays fast', () => {
   const t = 'كتابلردن قققق '.repeat(2000), t0 = performance.now(), r = analyse(data, t); assert.ok(performance.now() - t0 < 500); assert.ok(r.items.map((x) => x.text).join('').length <= MAX_TEXT)
 })
