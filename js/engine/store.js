@@ -1,7 +1,7 @@
 // The learner's progress: one JSON value in localStorage, the previous good value beside it.
 export const KEY = 'matbu.progress', BACKUP = 'matbu.progress.previous', VERSION = 1
 
-export const empty = () => ({ app: 'matbu', version: VERSION, lessons: {}, cards: {}, read: {}, days: {}, settings: { theme: 'auto', size: 1, hideLatin: true } })
+export const empty = () => ({ app: 'matbu', version: VERSION, lessons: {}, cards: {}, read: {}, days: {}, exams: {}, settings: { theme: 'auto', size: 1, hideLatin: true, goal: 20 } })
 const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x)
 const num = (x) => Number.isFinite(x)
 
@@ -12,11 +12,12 @@ export function parseState(value) {
   if (!obj(v) || v.app !== 'matbu' || !num(v.version) || v.version > VERSION) return null
   const s = empty()
   for (const [id, c] of Object.entries(obj(v.cards) ? v.cards : {})) if (obj(c) && [c.box, c.due, c.seen, c.wrong, c.last].every(num)) s.cards[id] = { box: Math.min(6, Math.max(0, Math.round(c.box))), due: c.due, seen: c.seen, wrong: c.wrong, last: c.last }
-  for (const k of ['lessons', 'read', 'days']) for (const [id, x] of Object.entries(obj(v[k]) ? v[k] : {})) if (num(x)) s[k][id] = x
+  for (const k of ['lessons', 'read', 'days', 'exams']) for (const [id, x] of Object.entries(obj(v[k]) ? v[k] : {})) if (num(x)) s[k][id] = x
   if (obj(v.settings)) {
     if (['auto', 'light', 'dark'].includes(v.settings.theme)) s.settings.theme = v.settings.theme
     if (num(v.settings.size)) s.settings.size = Math.min(1.6, Math.max(0.8, v.settings.size))
     if (typeof v.settings.hideLatin === 'boolean') s.settings.hideLatin = v.settings.hideLatin
+    if ([10, 20, 40].includes(v.settings.goal)) s.settings.goal = v.settings.goal
   }
   return s
 }
@@ -25,7 +26,7 @@ export function parseState(value) {
 export function mergeStates(a, b) {
   const s = structuredClone(a)
   for (const [id, c] of Object.entries(b.cards)) if (!s.cards[id] || c.last > s.cards[id].last) s.cards[id] = c
-  for (const k of ['lessons', 'read', 'days']) for (const [id, x] of Object.entries(b[k])) s[k][id] = Math.max(x, s[k][id] || 0)
+  for (const k of ['lessons', 'read', 'days', 'exams']) for (const [id, x] of Object.entries(b[k])) s[k][id] = Math.max(x, s[k][id] || 0)
   return s
 }
 

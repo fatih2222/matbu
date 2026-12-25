@@ -2,6 +2,8 @@
 import { ar, bar, esc, icon, on } from './dom.js'
 import { letterCard, runSession } from './session.js'
 import { answer, finishLesson, lessonDone, nextLesson, nextStep, readingList, stats } from '../engine/progress.js'
+import { countWork, unitList } from '../engine/course.js'
+import { weekStrip } from './progress.js'
 import { lessonSession, reviewSession, seeded } from '../engine/exercises.js'
 
 const random = () => seeded(Date.now() & 0x7fffffff)
@@ -18,17 +20,19 @@ export function home(root, { data, store }) {
     read: () => ['Okuma · sırada', 'Sana uygun bir cümle', `${step.sentence.n} kelime`, '', 'Oku'],
     done: () => ['Okuma', 'Bütün cümleleri okudun', 'İstediğin cümleye dönebilirsin.', '', 'Cümlelere git'],
   }[step.kind]()
-  root.innerHTML = `${bar('Matbu')}<div class="home"><div>
+  const goal = state.settings.goal, test = unitList(data, state).find((u) => u.finished && !u.passed)
+  root.innerHTML = `${bar('Matbu', { right: `<a class="icon end" href="#/ayarlar" aria-label="Ayarlar">${icon('settings')}</a>` })}<div class="home"><div>
       <div class="hello"><p class="eyebrow">Bugün</p><h1>${first ? 'Matbu metinleri okumaya buradan başla.' : 'Sıradaki adımın hazır.'}</h1>${first ? '<p class="meta">Arap harflerini sıfırdan, gerçek basılı metinlerdeki kelimelerle öğreneceksin. Günde 10 dakika yeter.</p>' : ''}</div>
       <a class="card next" href="${step.href}"><p class="eyebrow">${esc(card[0])}</p><h2>${esc(card[1])}</h2><p class="meta">${esc(card[2])}</p>${card[3]}<span class="btn primary">${card[4]}</span></a>
-      ${first ? '' : `<div class="card links">${step.kind === 'review' ? `<a href="#/dersler"><span>Dersler <span class="meta">· ${s.lessonsTotal - s.lessons} ders kaldı</span></span>${icon('go')}</a>` : `<a href="#/tekrar"><span>Tekrar <span class="meta">· ${s.due ? `${s.due} kart hazır` : 'şimdilik kart yok'}</span></span>${icon('go')}</a>`}<a href="#/oku"><span>Oku <span class="meta">· ${readable ? `${readable} cümle sana uygun` : 'birkaç ders sonra'}</span></span>${icon('go')}</a></div>`}
+      ${first ? '<p><a class="btn quiet" href="#/sinav/ilk-harfler">Harfleri biliyorsan sınavla atla</a></p>' : `<a class="card goal" href="#/ilerleme"><span class="goal-line"><b>${s.today >= goal ? 'Bugünkü hedef tamam' : `Bugün ${s.today} / ${goal}`}</b><span class="meta">İlerleme</span></span><span class="track"><i style="width:${Math.min(100, 100 * s.today / goal)}%"></i></span>${weekStrip(state, now)}</a>
+      <div class="card links">${test ? `<a href="#/sinav/${test.id}"><span>${test.n}. ünite sınavı <span class="meta">· hazır</span></span>${icon('go')}</a>` : ''}${step.kind === 'review' ? `<a href="#/dersler"><span>Dersler <span class="meta">· ${s.lessonsTotal - s.lessons} ders kaldı</span></span>${icon('go')}</a>` : `<a href="#/tekrar"><span>Tekrar <span class="meta">· ${s.due ? `${s.due} kart hazır` : 'şimdilik kart yok'}</span></span>${icon('go')}</a>`}<a href="#/oku"><span>Oku <span class="meta">· ${readable ? `${readable} cümle sana uygun` : 'birkaç ders sonra'}</span></span>${icon('go')}</a></div>`}
     </div><div><div class="section"><span class="eyebrow">Hurufat kasası</span><span class="meta">${s.letters} / ${s.lettersTotal} harf</span></div>${letterCase(data, state)}
       <p class="meta" style="margin-top:20px">${s.lessonsTotal} dersten ${s.lessons} bitti${s.words ? ` · ${s.words} kelime gördün` : ''}${s.sentences ? ` · ${s.sentences} cümle okudun` : ''}</p><div class="track"><i style="width:${100 * s.lessons / s.lessonsTotal}%"></i></div></div></div>`
 }
 
 export function lessons(root, { data, store }) {
   const state = store.get(), next = nextLesson(data, state)
-  root.innerHTML = `${bar('Dersler', { right: '<a class="btn quiet" href="#/harfler">Harf tablosu</a>' })}<div class="lessons">${data.lessons.map((l) => `<a class="card ${l === next ? 'now' : ''}" href="#/ders/${l.id}"><div><p class="eyebrow">Ders ${l.n}${l === next ? ' · sırada' : ''}</p><h2>${esc(l.title)}</h2>${lessonDone(state, l.id) ? '<p class="meta done">Tamamlandı</p>' : ''}</div>${glyphs(l)}</a>`).join('')}</div>`
+  root.innerHTML = `${bar('Dersler', { right: '<a class="btn quiet" href="#/harfler">Harf tablosu</a>' })}${unitList(data, state).map((u) => `<details class="unit" ${(next ? u.lessons.includes(next) : !u.passed) ? 'open' : ''}><summary class="section"><h2>${u.n}. ${esc(u.title)}</h2><span class="meta">${u.finished ? 'bitti' : `${u.done} / ${u.lessons.length} ders`}</span></summary><p class="meta">${esc(u.about)}</p><div class="lessons">${u.lessons.map((l) => `<a class="card ${l === next ? 'now' : ''}" href="#/ders/${l.id}"><div><p class="eyebrow">Ders ${l.n}${l === next ? ' · sırada' : ''}</p><h2>${esc(l.title)}</h2>${lessonDone(state, l.id) ? '<p class="meta done">Tamamlandı</p>' : ''}</div>${glyphs(l)}</a>`).join('')}<a class="card test ${u.passed ? 'passed' : ''}" href="#/sinav/${u.id}"><div><b>Ünite sınavı</b><p class="meta ${u.passed ? 'done' : ''}">${u.best === null ? (u.finished ? 'Hazır' : u.canTest ? 'Konuyu biliyorsan sınavla geç' : '20 soru') : `${u.passed ? 'Geçtin' : 'En iyi sonucun'}: %${u.best}`}</p></div>${icon(u.passed ? 'check' : 'go')}</a></div></details>`).join('')}`
 }
 
 export function lesson(root, { data, store, id }) {
@@ -37,7 +41,7 @@ export function lesson(root, { data, store, id }) {
   const [intro, ...others] = l.cards.map((c) => ({ kind: 'card', ...c }))
   const steps = [intro, ...l.letters.map((letter) => ({ kind: 'letter', letter })), ...others, ...lessonSession(data, id, random())]
   return runSession(root, {
-    data, title: `Ders ${l.n} · ${l.title}`, steps, exit: '#/dersler',
+    data, title: `Ders ${l.n} · ${l.title}`, steps, exit: '#/dersler', onAnswer: () => store.update((d) => countWork(d, Date.now())),
     onDone({ right, asked }) {
       store.update((d) => finishLesson(d, data, id, Date.now()))
       const next = nextLesson(data, store.get()), sentences = data.sentences.filter((s) => s.stage === l.n - 1).length

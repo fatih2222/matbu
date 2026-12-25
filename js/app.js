@@ -6,10 +6,13 @@ import { esc, icon } from './ui/dom.js'
 import * as learn from './ui/learn.js'
 import * as read from './ui/read.js'
 import { settings, sources } from './ui/settings.js'
+import { drill, exam, practice } from './ui/practice.js'
+import { dictionary, entry } from './ui/dictionary.js'
+import { progress } from './ui/progress.js'
 
 const root = document.getElementById('app'), tabs = document.getElementById('tabs')
-const SCREENS = { home: learn.home, lessons: learn.lessons, lesson: learn.lesson, review: learn.review, letters: learn.letters, reader: read.list, sentence: read.sentence, passage: read.passage, settings, sources }
-const TABS = [['#/', 'home', 'Bugün', ['home']], ['#/dersler', 'lessons', 'Dersler', ['lessons', 'letters']], ['#/tekrar', 'review', 'Tekrar', ['review']], ['#/oku', 'reader', 'Oku', ['reader']], ['#/ayarlar', 'settings', 'Ayarlar', ['settings', 'sources']]]
+const SCREENS = { home: learn.home, lessons: learn.lessons, lesson: learn.lesson, review: learn.review, letters: learn.letters, reader: read.list, sentence: read.sentence, passage: read.passage, settings, sources, practice, drill, exam, dictionary, entry, progress }
+const TABS = [['#/', 'home', 'Bugün', ['home', 'progress', 'settings', 'sources']], ['#/dersler', 'lessons', 'Dersler', ['lessons', 'letters', 'exam']], ['#/calis', 'practice', 'Çalış', ['practice', 'drill', 'review']], ['#/oku', 'reader', 'Oku', ['reader']], ['#/sozluk', 'dictionary', 'Sözlük', ['dictionary', 'entry']]]
 const demo = new URLSearchParams(location.search).has('demo')
 let data, store, cleanup
 

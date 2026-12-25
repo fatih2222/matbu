@@ -3,11 +3,12 @@ import { bar, esc, icon, notice, on } from './dom.js'
 export function settings(root, { store, applySettings }) {
   const s = store.get().settings, problem = store.problem()
   const choice = (name, options) => `<div class="row">${options.map(([v, label]) => `<button class="btn" data-do="set" data-name="${name}" data-value='${JSON.stringify(v)}' aria-pressed="${s[name] === v}">${label}</button>`).join('')}</div>`
-  root.innerHTML = `${bar('Ayarlar')}<section class="stage">
+  root.innerHTML = `${bar('Ayarlar', { left: `<a class="icon" href="#/" aria-label="Geri">${icon('back')}</a>` })}<section class="stage">
     ${problem ? `<div class="error">${{ blocked: 'Tarayıcı kayıt yapmaya izin vermiyor. İlerlemen bu pencere kapanınca kaybolur.', full: 'Cihazda yer kalmadığı için son değişiklikler kaydedilemedi. Yedek al.', restored: 'Kayıt bozulmuştu, bir önceki sağlam kayda dönüldü.', unreadable: 'Eski kayıt okunamadı. Varsa yedeğini içe aktar.' }[problem]}</div>` : ''}
     <div class="field"><h2>Görünüm</h2>${choice('theme', [['auto', 'Cihaz gibi'], ['light', 'Açık'], ['dark', 'Koyu']])}</div>
     <div class="field"><h2>Okuma yazısının boyu</h2>${choice('size', [[0.875, 'Küçük'], [1, 'Orta'], [1.2, 'Büyük']])}</div>
     <div class="field"><h2>Cümle açılınca okunuşu</h2>${choice('hideLatin', [[true, 'Gizli'], [false, 'Görünsün']])}</div>
+    <div class="field"><h2>Günlük hedef</h2><p class="meta">Cevapladığın her soru ve okuduğun her cümle bir çalışma sayılır.</p>${choice('goal', [[10, '10'], [20, '20'], [40, '40']])}</div>
     <div class="field"><h2>Yedek</h2><p class="meta">İlerlemen yalnız bu cihazda durur. Başka cihaza taşımak ya da kaybetmemek için yedek al. Yedek yüklemek ilerlemeni silmez, ikisini birleştirir.</p>
       <div class="row"><button class="btn" data-do="export">Yedek al</button><button class="btn" data-do="import">Yedek yükle</button></div><input type="file" accept="application/json,.json" hidden></div>
     <div class="field"><h2>Hakkında</h2><div class="row"><a class="btn quiet" href="#/kaynaklar">Kaynaklar ve lisans</a><button class="btn quiet" data-do="reset">İlerlemeyi sıfırla</button></div><div class="ask-reset"></div></div></section>`

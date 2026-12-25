@@ -1,16 +1,17 @@
 // Sentence list, one sentence with its word card.
 import { ar, badge, bar, esc, icon, on } from './dom.js'
 import { addWord, markKnown, passageKey, passageList, readingList } from '../engine/progress.js'
+import { countWork } from '../engine/course.js'
 import { quizExercise } from '../engine/exercises.js'
 import { runSession } from './session.js'
 import { isKnown } from '../engine/srs.js'
 
 const FEATS = { 'Case=Acc': 'belirtme (-i)', 'Case=Dat': 'yönelme (-e)', 'Case=Loc': 'bulunma (-de)', 'Case=Abl': 'ayrılma (-den)', 'Case=Gen': 'ilgi (-in)', 'Case=Ins': 'araç (ile)', 'Number=Plur': 'çoğul', 'Person[psor]=1': '1. kişi iyelik', 'Person[psor]=2': '2. kişi iyelik', 'Person[psor]=3': '3. kişi iyelik',
   'Tense=Past': 'geçmiş zaman', 'Tense=Fut': 'gelecek zaman', 'Tense=Pres': 'geniş ya da şimdiki zaman', 'Polarity=Neg': 'olumsuz', 'VerbForm=Conv': 'zarf-fiil', 'VerbForm=Part': 'sıfat-fiil', 'VerbForm=Vnoun': 'isim-fiil', 'Mood=Imp': 'emir', 'Mood=Cnd': 'şart', 'Voice=Pass': 'edilgen', 'Voice=Cau': 'ettirgen' }
-const POS = { NOUN: 'isim', VERB: 'fiil', ADJ: 'sıfat', ADV: 'zarf', PRON: 'zamir', DET: 'belirteç', ADP: 'edat', CCONJ: 'bağlaç', SCONJ: 'bağlaç', PROPN: 'özel ad', NUM: 'sayı', INTJ: 'ünlem', AUX: 'yardımcı fiil', PART: 'edat', X: '' }
-const arabicText = (s) => s.tokens.map((t) => (t.p ? { ',': '،', '?': '؟', ';': '؛', '...': '…' }[t.p] || t.p : t.a)).join(' ').replace(/ ([.!،؟؛:…»”)])/g, '$1')
+export const POS = { NOUN: 'isim', VERB: 'fiil', ADJ: 'sıfat', ADV: 'zarf', PRON: 'zamir', DET: 'belirteç', ADP: 'edat', CCONJ: 'bağlaç', SCONJ: 'bağlaç', PROPN: 'özel ad', NUM: 'sayı', INTJ: 'ünlem', AUX: 'yardımcı fiil', PART: 'edat', X: '' }
+export const arabicText = (s) => s.tokens.map((t) => (t.p ? { ',': '،', '?': '؟', ';': '؛', '...': '…' }[t.p] || t.p : t.a)).join(' ').replace(/ ([.!،؟؛:…»”)])/g, '$1')
 /** The corpus stores verb stems; learners know verbs with -mek/-mak. */
-const dictionary = (w) => w.pos !== 'VERB' ? w.lemma : w.lemma + (/[aıouâû][^aıoueiöüâîû]*$/.test(w.lemma) ? 'mak' : 'mek')
+export const dictionaryForm = (w) => w.pos !== 'VERB' ? w.lemma : w.lemma + (/[aıouâû][^aıoueiöüâîû]*$/.test(w.lemma) ? 'mak' : 'mek')
 let shown = 60, mode = null, modeFrom = null, tab = 'cumle'
 
 const switcher = () => `<div class="switch" role="group" aria-label="Ne okuyacaksın">${[['cumle', 'Cümleler'], ['parca', 'Parçalar']].map(([k, label]) => `<button data-do="tab" data-tab="${k}" aria-pressed="${tab === k}">${label}</button>`).join('')}</div>`
@@ -61,8 +62,8 @@ function reader(root, { data, store, parts, draw, actions }) {
     const feats = (t.f || '').split('|').map((f) => FEATS[f]).filter(Boolean), kind = w ? [POS[w.pos], ...feats].filter(Boolean).join(' · ') : ''
     return `<div class="word open" role="dialog" aria-label="Kelime"><div class="head"><span class="latin">${esc(t.l)}</span>${ar(t.a)}</div>
       ${t.bad ? `<p class="meta">${badge.unsure} Bu kelimenin yazımı ile okunuşu kaynakta tutmuyor; dizgi hatası olabilir.</p>` : ''}
-      <dl>${w?.meaning ? `<dt>Anlamı</dt><dd>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</dd>` : ''}${w && w.pos !== 'PHRASE' && dictionary(w) !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(dictionary(w))}</dd>` : ''}${kind ? `<dt>Dil bilgisi</dt><dd>${esc(kind)}</dd>` : ''}</dl>
-      <div class="row">${w ? `<button class="btn" data-do="know" aria-pressed="${!!known}">Biliyorum</button><button class="btn" data-do="learn" ${store.get().cards[`k:${w.id}`] ? 'disabled' : ''}>${store.get().cards[`k:${w.id}`] ? 'Tekrar listende' : 'Tekrara ekle'}</button>` : ''}<button class="btn quiet close" data-do="shut">Kapat</button></div></div>`
+      <dl>${w?.meaning ? `<dt>Anlamı</dt><dd>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</dd>` : ''}${w && w.pos !== 'PHRASE' && dictionaryForm(w) !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(dictionaryForm(w))}</dd>` : ''}${kind ? `<dt>Dil bilgisi</dt><dd>${esc(kind)}</dd>` : ''}</dl>
+      <div class="row">${w ? `<button class="btn" data-do="know" aria-pressed="${!!known}">Biliyorum</button><button class="btn" data-do="learn" ${store.get().cards[`k:${w.id}`] ? 'disabled' : ''}>${store.get().cards[`k:${w.id}`] ? 'Tekrar listende' : 'Tekrara ekle'}</button>` : ''}${w ? `<a class="btn quiet" href="#/sozluk/${encodeURIComponent(w.id)}">Sözlükte aç</a>` : ''}<button class="btn quiet close" data-do="shut">Kapat</button></div></div>`
   }
   const paint = () => { document.body.classList.toggle('sheet', open !== null); root.innerHTML = draw(ui) }
   const wordId = () => tokens[open].w
@@ -95,7 +96,7 @@ export function sentence(root, { data, store, id }) {
         <div class="row" style="margin-top:16px"><button class="btn primary" data-do="read">${store.get().read[id] ? 'Sonraki cümle' : 'Okudum, sonraki'}</button></div>
         <div class="pager">${at > 0 ? `<a class="btn quiet" href="#/oku/${order[at - 1]}">Önceki</a>` : '<span></span>'}${at >= 0 && at < order.length - 1 ? `<a class="btn quiet" href="#/oku/${order[at + 1]}">Atla</a>` : ''}</div>
         ${source(id)}</div>${ui.word()}</div>`,
-    actions: { read: () => { store.update((d) => { d.read[id] ||= Date.now() }); location.hash = nextId ? `#/oku/${nextId}` : '#/oku' } },
+    actions: { read: () => { store.update((d) => { if (!d.read[id]) countWork(d, Date.now()); d.read[id] ||= Date.now() }); location.hash = nextId ? `#/oku/${nextId}` : '#/oku' } },
   })
 }
 
