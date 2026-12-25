@@ -5,7 +5,7 @@ import { compareReading, letters, plausible } from '../js/engine/text.js'
 import { STEPS, due, newCard, review } from '../js/engine/srs.js'
 import { BACKUP, KEY, createStore, empty, mergeStates, parseState } from '../js/engine/store.js'
 import { loadData } from '../js/engine/data.js'
-import { addWord, answer, difficulty, finishLesson, markKnown, nextStep, passageKey, passageList, readingList, stats } from '../js/engine/progress.js'
+import { addWord, answer, dayKey, difficulty, finishLesson, markKnown, moveCards, nextStep, passageKey, passageList, readingList, stats } from '../js/engine/progress.js'
 import { check, lessonSession, meaningExercise, reviewSession, seeded, shapes } from '../js/engine/exercises.js'
 import { parseRoute } from '../js/engine/router.js'
 import { demoState } from '../js/engine/demo.js'
@@ -140,3 +140,18 @@ test('an old word at box 2 is asked for its meaning in the review', () => {
   const [e] = reviewSession(data, s, NOW, seeded(2)); assert.equal(e.kind, 'quiz'); assert.equal(e.card, `k:${id}`)
 })
 function after27() { const s = empty(); for (const l of data.lessons) s.lessons[l.id] = 1; return s }
+test('a corrected reading keeps its card', () => {
+  const [from, to] = Object.entries(data.report.renamed)[0], s = empty(); s.cards[`k:${from}`] = newCard(NOW)
+  assert.ok(!data.word(from) && data.word(to)); assert.ok(moveCards(s, data.report.renamed)); assert.deepEqual(Object.keys(s.cards), [`k:${to}`]); assert.ok(!moveCards(s, data.report.renamed))
+})
+test('a backup brings its settings to a new phone only; blocked storage stays blocked', () => {
+  const old = empty(); old.settings.goal = 40; old.cards.x = newCard(NOW)
+  const used = empty(); used.cards.y = newCard(NOW)
+  assert.equal(mergeStates(empty(), old).settings.goal, 40); assert.equal(mergeStates(used, old).settings.goal, used.settings.goal)
+  const no = () => { throw new Error('no') }, s = createStore({ getItem: no, setItem: no }); s.update((d) => { d.read.a = 1 }); assert.equal(s.problem(), 'blocked')
+})
+test('the streak counts calendar days', () => {
+  const s = empty(), at = new Date(2026, 9, 25, 23, 30)
+  for (const back of [0, 1, 2, 4]) s.days[dayKey(new Date(2026, 9, 25 - back, 12))] = 5
+  assert.equal(stats(data, s, +at).streak, 3); assert.equal(stats(data, s, +new Date(2026, 9, 26, 0, 10)).streak, 3)
+})

@@ -50,7 +50,7 @@ export function attach(stem, suffix, stemArabic, borrowed = false) {
   // hayal-i, kabul-ü, saat-i: borrowed words that take front vowels
   const thin = (borrowed && /[aâuû]l$/.test(word) && /[او]ل$/.test(stemArabic)) || /(saat|dikkat|sıhhat|harp|harf|vakit)$/.test(word)
   if (isVowel(suffix[0] === 'I' || suffix[0] === 'A' ? 'a' : suffix[0])) {
-    if (SHORTENED.test(word) || (/^.[^اوىه]{2}$/.test(stemArabic) && /[aeıioöuü][^aeıioöuü][ıiuü][^aeıioöuü]$/.test(word))) word = word.slice(0, -2) + word.at(-1) // vakit-i > vakti
+    if ((stemArabic && SHORTENED.test(word)) || (/^.[^اوىه]{2}$/.test(stemArabic) && /[aeıioöuü][^aeıioöuü][ıiuü][^aeıioöuü]$/.test(word))) word = word.slice(0, -2) + word.at(-1) // vakit-i > vakti
     const c = word.at(-1), a = stemArabic.at(-1), soft = c === 'p' && a === 'ب' ? 'b' : c === 'ç' && a === 'ج' ? 'c' : c === 't' && a === 'د' ? 'd' : c === 'k' && a === 'ك' && word.at(-2) === 'n' ? 'g' : c === 'k' && a === 'ك' && [...word].filter(isVowel).length > 1 ? 'ğ' : c
     word = word.slice(0, -1) + soft
   }

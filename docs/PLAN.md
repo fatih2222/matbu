@@ -6,7 +6,7 @@
 - **Motor (DOM'suz, testli):** `js/engine/` text (karşılaştırma, `plausible`), srs, store (kayıt, yedek, birleştirme), progress (sıradaki adım, zorluk), exercises, lines (satır okuma), course (üniteler, sınav, hedef, takvim, serbest çalışma), dictionary (arama), router, data, demo.
 - **Ekranlar:** `js/ui/` session (ders ve tekrar akışı), learn (bugün, dersler, ders, tekrar, harfler), read (liste, cümle, kelime kartı), practice (Çalış, sınav), dictionary (sözlük), progress (ilerleme), settings. Görünüm: `css/app.css`, kuralları `docs/tasarim.md`.
 - **Yollar:** `#/`, `#/dersler`, `#/ders/<id>`, `#/tekrar`, `#/oku`, `#/oku/<id>`, `#/harfler`, `#/calis`, `#/calis/<tür>`, `#/sinav/<ünite>`, `#/sozluk`, `#/sozluk/<kelime>`, `#/ilerleme`, `#/ayarlar`, `#/kaynaklar`. `?demo=1` örnek ilerleme, kaydetmez.
-- **Yeni dosya eklenince** `sw.js` içindeki `FILES` listesine de eklenir; önbellek düzeni değişirse `CACHE` adı artar.
+- **Yeni dosya eklenince** `sw.js` içindeki `FILES` listesine de eklenir; her değişiklikten sonra `node scripts/check.mjs --stamp` `CACHE` adını yeniler (yenilenmezse güncelleme telefona hiç gitmez). Uygulama hep kayıtlı kopyayla açılır; yeni sürüm arkada iner, bir sonraki açılışta başlar.
 
 - **Yapay zekânın yazdıkları:** kelime anlamları (`data/glossary`, 3.405 kelime biçimi) ve bugünkü Türkçe karşılıklar (`modern.json`, 432 cümle; emin olunmayanlar `low`).
   Anlamı boş kalanlar çoğunlukla bugün de kullanılan kelimelerdir. Derslerde yalnız `OLD` listesindeki eski kelimelerin anlamı gösterilir.

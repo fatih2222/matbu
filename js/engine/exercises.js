@@ -89,12 +89,12 @@ export function lessonSession(data, lessonId, rng) {
 /** Due cards, at most `max`; the stronger the card, the harder the exercise. */
 export function reviewSession(data, state, now, rng, max = 20) {
   const upto = Math.max(0, ...data.lessons.filter((l) => state.lessons[l.id]).map((l) => l.n - 1))
-  return due(state.cards, now).map((id) => {
+  return due(state.cards, now).filter((id) => id.startsWith('h:') ? data.letter(id.slice(2)) : data.word(id.slice(2))).slice(0, max).map((id) => {
     const box = state.cards[id].box, key = id.slice(2)
-    if (id.startsWith('h:')) return data.letter(key) && letterExercise(data, key, upto, rng, box % 2 ? 'glyph' : 'sound')
+    if (id.startsWith('h:')) return letterExercise(data, key, upto, rng, box % 2 ? 'glyph' : 'sound')
     const w = data.word(key)
-    return w && ((box === 2 && w.old && meaningExercise(data, key, rng)) || wordExercise(data, key, Math.max(upto, w.stage), rng, box === 0 ? 'read' : box === 1 ? 'spell' : box === 2 ? 'build' : 'type'))
-  }).filter(Boolean).slice(0, max)
+    return (box === 2 && w.old && meaningExercise(data, key, rng)) || wordExercise(data, key, Math.max(upto, w.stage), rng, box === 0 ? 'read' : box === 1 ? 'spell' : box === 2 ? 'build' : 'type')
+  })
 }
 /** 'right' | 'near' | 'wrong'. given: an option, typed text, or the list of letters for build. */
 export function check(exercise, given, data) {
