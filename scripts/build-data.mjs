@@ -1,0 +1,80 @@
+// Builds data/app/*.json from the corpus, the curriculum and the reading help. Run: node scripts/build-data.mjs
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs'
+import { readCorpus, fixes } from './corpus.mjs'
+import { plausible, letters, normLatin } from '../js/engine/text.js'
+import { LETTERS, LESSONS } from '../data/curriculum.mjs'
+
+const read = (f) => { const u = new URL(`../data/${f}`, import.meta.url); return existsSync(u) ? JSON.parse(readFileSync(u, 'utf8')) : [] }
+const glossary = new Map([1, 2, 3, 4, 5, 6].flatMap((i) => read(`glossary/${i}.json`)).map((g) => [`${g.lemma}|${g.pos}`, g]))
+const help = new Map([1, 2, 3, 4].flatMap((i) => read(`sentences/${i}.json`)).map((s) => [s.id, s]))
+const corpus = readCorpus()
+const group = (c) => (c === 'ي' ? 'ى' : 'أإ'.includes(c) ? 'آ' : 'ؤء'.includes(c) ? 'ئ' : c === 'ة' ? 'ه' : 'گڭ'.includes(c) ? 'ك' : c)
+const stageOf = new Map(LESSONS.flatMap((l, i) => l.letters.map((c) => [c, i])))
+const lettersOf = (a) => [...new Set(letters(a).map(group))]
+const stage = (a) => Math.max(...lettersOf(a).map((c) => stageOf.get(c) ?? 99))
+
+// ---- words: one entry per spelling + reading
+const words = new Map()
+const lower = (t) => (t.pos === 'PROPN' ? t.latin : t.latin.toLocaleLowerCase('tr'))
+let bad = 0, missing = 0
+for (const s of corpus) for (const t of s.tokens) {
+  if (t.punct) continue
+  if (!t.arabic) { missing++; continue }
+  if (!plausible(t.latin, t.arabic) || stage(t.arabic) > 90) { t.bad = true; bad++; continue }
+  const key = `${normLatin(t.latin)}|${t.arabic}`
+  const w = words.get(key) || { latin: lower(t), arabic: t.arabic, lemma: t.lemma, pos: t.pos, count: 0, sid: s.id }
+  w.count++; words.set(key, w); t.key = key
+}
+// Izafet phrases ("nazar-ı dikkat"): two neighbouring words, the first ending in -ı/-i, both spelled plausibly.
+for (const s of corpus) s.tokens.forEach((t, i) => {
+  const n = s.tokens[i + 1]
+  if (!t.key || !n?.key || !/[^-]-y?[ıiuü]$/.test(t.latin) || n.latin.includes('-')) return
+  const latin = `${lower(t)} ${lower(n)}`, arabic = `${t.arabic} ${n.arabic}`, key = `${normLatin(latin)}|${arabic}`
+  const w = words.get(key) || { latin, arabic, lemma: latin, pos: 'PHRASE', count: 0, sid: s.id }
+  w.count++; words.set(key, w)
+})
+const list = [...words.values()].sort((a, b) => b.count - a.count || a.latin.localeCompare(b.latin, 'tr') || (a.arabic < b.arabic ? -1 : 1))
+list.forEach((w) => {
+  w.id = `${normLatin(w.latin).replace(/ /g, '_')}~${w.arabic}` // stable across rebuilds: saved progress refers to it
+  w.stage = stage(w.arabic); w.letters = lettersOf(w.arabic)
+  const g = glossary.get(`${w.lemma}|${w.pos}`)
+  if (g?.meaning) { w.meaning = g.meaning; w.origin = g.origin; w.sure = g.confidence }
+})
+
+// ---- lessons: example words from the corpus, only letters taught so far
+// Readings that are right in their sentence but confusing on their own (French words, archaic or cut forms).
+const SKIP = new Set(['de~دو', 'dö~دو', 'da~دا', 'reddi~رد', 'ti~تى', 'jân~ژان', 'an~ان', 'dûn~دون', 'olur~ولور', 'para~پارا', 'mavri~ماورى', 'mira~ميرا', 'rum~روم'])
+const used = new Set()
+const lessons = LESSONS.map((l, i) => {
+  const p = l.pick || {}, fresh = new Set(l.letters)
+  const fits = list.filter((w) => w.stage <= i && !SKIP.has(w.id) && w.pos !== 'PROPN' && (p.phrase ? w.pos === 'PHRASE' && letters(w.arabic).length <= 9 : !/\s/.test(w.arabic)) && (!p.suffixed || w.lemma !== w.latin) && letters(w.arabic).length >= (p.min || 2) && letters(w.arabic).length <= (p.max || (p.phrase ? 9 : 8))
+    && normLatin(w.latin).length >= (p.minLatin || 1) && (fresh.size ? w.letters.some((c) => fresh.has(c)) && !w.latin.includes('-') : true)
+    && (!p.latin || new RegExp(p.latin).test(w.latin)) && (!p.arabic || new RegExp(p.arabic).test(w.arabic)) && (!p.pos || w.pos === p.pos) && w.count >= (p.minCount || 1))
+  const chosen = []
+  const take = (w) => { if (w && !chosen.includes(w) && !chosen.some((c) => c.latin === w.latin)) chosen.push(w) }
+  for (const c of l.letters) fits.filter((w) => w.letters.includes(c) && !used.has(w.id)).slice(0, 3).forEach(take)
+  for (const w of [...fits.filter((w) => !used.has(w.id)), ...fits]) if (chosen.length < 12) take(w)
+  chosen.forEach((w) => used.add(w.id))
+  chosen.sort((a, b) => letters(a.arabic).length - letters(b.arabic).length || b.count - a.count)
+  const { pick, ...rest } = l
+  return { ...rest, n: i + 1, words: chosen.map((w) => w.id) }
+})
+
+// ---- sentences for the reader
+const sentences = corpus.map((s) => {
+  const real = s.tokens.filter((t) => !t.punct)
+  const doubtful = real.filter((t) => t.bad || !t.arabic).length
+  const h = help.get(s.id)
+  return { id: s.id, n: real.length, doubtful, stage: Math.max(0, ...real.filter((t) => t.key).map((t) => words.get(t.key).stage)),
+    tokens: s.tokens.map((t) => t.punct ? { p: t.punct } : { l: t.latin, a: t.arabic, ...(t.key ? { w: words.get(t.key).id } : { bad: true }), ...(t.feats ? { f: t.feats } : {}) }),
+    ...(h ? { modern: h.modern, note: h.note, izafet: h.izafet, sure: h.confidence, problem: h.problem } : {}) }
+}).filter((s) => s.n >= 2 && s.tokens.every((t) => t.p || t.a) && s.doubtful / s.n <= 0.1 && !(s.problem && s.sure === 'high' && /kesik|uygun değil/i.test(s.problem)))
+  .sort((a, b) => a.n - b.n || (a.id < b.id ? -1 : 1))
+
+mkdirSync(new URL('../data/app', import.meta.url), { recursive: true })
+const put = (name, v) => writeFileSync(new URL(`../data/app/${name}.json`, import.meta.url), JSON.stringify(v))
+put('letters', LETTERS); put('lessons', lessons); put('words', list.map(({ letters, ...w }) => w)); put('sentences', sentences)
+const report = { tokens: corpus.flatMap((s) => s.tokens).filter((t) => !t.punct).length, missing, doubtful: bad, normalised: fixes, words: list.length, withMeaning: list.filter((w) => w.meaning).length, sentences: sentences.length, withModern: sentences.filter((s) => s.modern).length }
+put('report', report)
+console.log(JSON.stringify(report))
+if (process.argv.includes('--show')) for (const l of lessons) console.log(`${l.n} ${l.id}: ${l.words.map((id) => { const w = list.find((x) => x.id === id); return `${w.latin}=${w.arabic}` }).join('  ')}`)
