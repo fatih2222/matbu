@@ -43,10 +43,16 @@ export function readingList(data, state) {
   return data.sentences.map((s) => ({ sentence: s, readable: s.stage <= r, done: !!state.read[s.id], difficulty: difficulty(data, state, s) }))
     .sort((a, b) => b.readable - a.readable || a.difficulty - b.difficulty || a.sentence.n - b.sentence.n)
 }
+/** Passages share state.read with the sentences, under their own prefix. */
+export const passageKey = (id) => `parca:${id}`
+export function passageList(data, state) {
+  const r = reached(data, state)
+  return data.passages.map((p) => ({ passage: p, readable: p.stage <= r, done: !!state.read[passageKey(p.id)] }))
+}
 export function stats(data, state, now) {
   let streak = 0
   for (let d = state.days[dayKey(now)] ? 0 : 1; state.days[dayKey(now - d * 86400e3)]; d++) streak++
   const ids = Object.keys(state.cards)
   return { lessons: Object.keys(state.lessons).filter((id) => data.lesson(id)).length, lessonsTotal: data.lessons.length, letters: ids.filter((i) => i.startsWith('h:')).length, lettersTotal: data.letters.length,
-    words: ids.filter((i) => i.startsWith('k:')).length, wordsKnown: ids.filter((i) => i.startsWith('k:') && isKnown(state.cards[i])).length, sentences: Object.keys(state.read).length, due: due(state.cards, now).length, today: state.days[dayKey(now)] || 0, streak }
+    words: ids.filter((i) => i.startsWith('k:')).length, wordsKnown: ids.filter((i) => i.startsWith('k:') && isKnown(state.cards[i])).length, sentences: Object.keys(state.read).filter((id) => data.sentence(id)).length, passages: data.passages.filter((p) => state.read[passageKey(p.id)]).length, due: due(state.cards, now).length, today: state.days[dayKey(now)] || 0, streak }
 }

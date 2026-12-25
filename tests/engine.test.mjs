@@ -5,7 +5,7 @@ import { compareReading, letters, plausible } from '../js/engine/text.js'
 import { STEPS, due, newCard, review } from '../js/engine/srs.js'
 import { BACKUP, KEY, createStore, empty, mergeStates, parseState } from '../js/engine/store.js'
 import { loadData } from '../js/engine/data.js'
-import { addWord, answer, difficulty, finishLesson, markKnown, nextStep, readingList, stats } from '../js/engine/progress.js'
+import { addWord, answer, difficulty, finishLesson, markKnown, nextStep, passageKey, passageList, readingList, stats } from '../js/engine/progress.js'
 import { check, lessonSession, reviewSession, seeded, shapes } from '../js/engine/exercises.js'
 import { parseRoute } from '../js/engine/router.js'
 import { demoState } from '../js/engine/demo.js'
@@ -97,6 +97,16 @@ test('letter shapes stay joined and routes are parsed', () => {
   assert.equal(shapes(data.letter('ب')).middle, '\u200dب\u200d'); assert.equal(shapes(data.letter('د')).first, undefined)
   assert.deepEqual(parseRoute('#/ders/kef'), { screen: 'lesson', id: 'kef' }); assert.deepEqual(parseRoute('#/oku/nes_tn_1'), { screen: 'sentence', id: 'nes_tn_1' })
   assert.deepEqual(parseRoute('#/yok'), { screen: 'home', id: null }); assert.deepEqual(parseRoute(''), { screen: 'home', id: null })
+})
+test('passages: sentences exist, questions have one answer, finishing is counted apart from sentences', () => {
+  assert.ok(data.passages.length >= 12); assert.equal(new Set(data.passages.map((p) => p.id)).size, data.passages.length)
+  for (const p of data.passages) {
+    assert.ok(p.sentences.length >= 3 && p.sentences.every((id) => data.sentence(id)), p.id); assert.ok(p.quiz.length >= 2 && p.intro && p.from, p.id)
+    for (const q of p.quiz) { assert.equal(new Set(q.options).size, 3, q.q); assert.equal(q.answer, 0); assert.ok(q.why) }
+  }
+  const s = createStore(null), before = stats(data, s.get(), NOW); s.update((d) => { d.read[passageKey(data.passages[0].id)] = NOW })
+  const after = stats(data, s.get(), NOW); assert.equal(after.sentences, before.sentences); assert.equal(after.passages, 1); assert.ok(passageList(data, s.get())[0].done)
+  assert.deepEqual(parseRoute('#/parca/kulube'), { screen: 'passage', id: 'kulube' }); assert.equal(parseRoute('#/parca').screen, 'reader')
 })
 test('every sentence has a reading and help, every lesson word a meaning', () => {
   for (const s of data.sentences) { assert.ok(s.latin.length > 5, s.id); assert.ok(s.modern || s.same, s.id) }

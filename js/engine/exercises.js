@@ -55,7 +55,7 @@ export function wordExercise(data, id, upto, rng, kind) {
   if (kind === 'spell') return ex('spell', card, { word: id, options: wordOptions(data, w, upto, rng, true).map((x) => x.arabic), answer: w.arabic })
   return ex('read', card, { word: id, options: wordOptions(data, w, upto, rng, false).map((x) => x.latin), answer: w.latin })
 }
-const quizExercise = (q, rng) => ex('quiz', null, { q: q.q, options: shuffle(q.options, rng), answer: q.options[q.answer], why: q.why })
+export const quizExercise = (q, rng) => ex('quiz', null, { q: q.q, options: shuffle(q.options, rng), answer: q.options[q.answer], why: q.why })
 
 /** The exercises of one lesson, easy to hard, 12-20 of them. */
 export function lessonSession(data, lessonId, rng) {

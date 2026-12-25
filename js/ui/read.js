@@ -1,6 +1,8 @@
 // Sentence list, one sentence with its word card.
 import { ar, badge, bar, esc, icon, on } from './dom.js'
-import { addWord, markKnown, readingList } from '../engine/progress.js'
+import { addWord, markKnown, passageKey, passageList, readingList } from '../engine/progress.js'
+import { quizExercise } from '../engine/exercises.js'
+import { runSession } from './session.js'
 import { isKnown } from '../engine/srs.js'
 
 const FEATS = { 'Case=Acc': 'belirtme (-i)', 'Case=Dat': 'yönelme (-e)', 'Case=Loc': 'bulunma (-de)', 'Case=Abl': 'ayrılma (-den)', 'Case=Gen': 'ilgi (-in)', 'Case=Ins': 'araç (ile)', 'Number=Plur': 'çoğul', 'Person[psor]=1': '1. kişi iyelik', 'Person[psor]=2': '2. kişi iyelik', 'Person[psor]=3': '3. kişi iyelik',
@@ -9,62 +11,117 @@ const POS = { NOUN: 'isim', VERB: 'fiil', ADJ: 'sıfat', ADV: 'zarf', PRON: 'zam
 const arabicText = (s) => s.tokens.map((t) => (t.p ? { ',': '،', '?': '؟', ';': '؛', '...': '…' }[t.p] || t.p : t.a)).join(' ').replace(/ ([.!،؟؛:…»”)])/g, '$1')
 /** The corpus stores verb stems; learners know verbs with -mek/-mak. */
 const dictionary = (w) => w.pos !== 'VERB' ? w.lemma : w.lemma + (/[aıouâû][^aıoueiöüâîû]*$/.test(w.lemma) ? 'mak' : 'mek')
-let shown = 60, mode = null
+let shown = 60, mode = null, tab = 'cumle'
 
+const switcher = () => `<div class="switch" role="group" aria-label="Ne okuyacaksın">${[['cumle', 'Cümleler'], ['parca', 'Parçalar']].map(([k, label]) => `<button data-do="tab" data-tab="${k}" aria-pressed="${tab === k}">${label}</button>`).join('')}</div>`
+function passages(root, { data, store }) {
+  const all = passageList(data, store.get()), ready = all.filter((x) => x.readable), rest = all.length - ready.length
+  root.innerHTML = `${bar('Oku')}${switcher()}<p class="meta">Birbirini izleyen birkaç cümle ve sonunda iki soru.</p>
+    ${ready.length ? `<div class="passages">${ready.map(({ passage: p, done }) => `<a class="card" href="#/parca/${p.id}"><span><b>${esc(p.title)}</b><span class="meta">${esc(p.from)}<br>${p.sentences.length} cümle, ${p.n} kelime</span></span>${done ? `<span class="done">${icon('check')}<span class="sr">okundu</span></span>` : icon('go')}</a>`).join('')}</div>` : ''}
+    ${rest ? `<p class="meta" style="margin-top:20px">${ready.length ? `${rest} parça daha var.` : `${rest} parça seni bekliyor.`} Bütün harfleri öğrenince açılırlar.</p>` : ''}`
+}
 export function list(root, { data, store }) {
+  const change = (b) => { tab = b.dataset.tab; list(root, { data, store }); root.querySelector(`[data-tab="${tab}"]`).focus({ preventScroll: true }) }
+  if (tab === 'parca') { passages(root, { data, store }); return on(root, { tab: change }) }
   const state = store.get(), all = readingList(data, state), ready = all.filter((x) => x.readable), rest = all.filter((x) => !x.readable)
   const row = (x) => { const words = x.sentence.tokens.filter((t) => t.w), known = words.filter((t) => isKnown(state.cards[`k:${t.w}`])).length
     return `<a href="#/oku/${x.sentence.id}">${ar(arabicText(x.sentence))}<span class="meta">${x.sentence.n} kelime${known ? ` · ${known} tanesini biliyorsun` : ''}${x.done ? ' · okundu' : ''}</span></a>` }
   const unread = ready.filter((x) => !x.done), read = ready.filter((x) => x.done)
   const part = (title, items, note) => items.length ? `<div class="section"><span class="eyebrow">${title}</span><span class="meta">${note || items.length}</span></div><div class="sentences">${items.slice(0, shown).map(row).join('')}</div>${items.length > shown ? '<button class="btn" data-do="more" style="margin-top:16px">Daha fazla göster</button>' : ''}` : ''
-  root.innerHTML = `${bar('Oku')}${ready.length ? '' : '<div class="empty"><h2>Okumaya hazır cümle henüz yok.</h2><p>Birkaç ders daha bitirince burada cümleler çıkacak.</p></div><p style="text-align:center"><a class="btn primary" href="#/dersler">Derslere git</a></p>'}
+  root.innerHTML = `${bar('Oku')}${switcher()}${ready.length ? '' : '<div class="empty"><h2>Okumaya hazır cümle henüz yok.</h2><p>Birkaç ders daha bitirince burada cümleler çıkacak.</p></div><p style="text-align:center"><a class="btn primary" href="#/dersler">Derslere git</a></p>'}
     ${part('Sana uygun', unread, 'kolaydan zora')}${part('Okudukların', read)}${ready.length ? part('Daha öğrenmediğin harfler var', rest) : ''}`
-  on(root, { more: () => { const y = scrollY; shown += 60; list(root, { data, store }); scrollTo(0, y) } })
+  on(root, { tab: change, more: () => { const y = scrollY; shown += 60; list(root, { data, store }); scrollTo(0, y) } })
 }
 
-export function sentence(root, { data, store, id }) {
-  const s = data.sentence(id)
-  if (!s) { root.innerHTML = `${bar('Cümle bulunamadı')}<p class="empty">Bu adreste bir cümle yok.</p><a class="btn primary" href="#/oku">Cümlelere git</a>`; return }
-  const order = readingList(data, store.get()).filter((x) => x.readable).map((x) => x.sentence.id), at = order.indexOf(id)
-  const nextId = readingList(data, store.get()).find((x) => x.readable && !x.done && x.sentence.id !== id)?.sentence.id
+const PUNCT = { ',': '،', '?': '؟', ';': '؛', '...': '…' }, MODES = ['kapalı', 'cümle', 'kelime altı']
+/** Text with tappable words and the word card. `parts` are sentences; draw(ui) returns the whole screen. */
+function reader(root, { data, store, parts, draw, actions }) {
+  const tokens = parts.flatMap((s) => s.tokens), start = parts.map((_, k) => parts.slice(0, k).reduce((n, s) => n + s.tokens.length, 0))
   let open = null, modern = false
   mode ??= store.get().settings.hideLatin ? 0 : 1
-  const MODES = ['kapalı', 'cümle', 'kelime altı']
   const word = (t, i) => `<button data-do="word" data-i="${i}" aria-pressed="${open === i}" ${t.bad ? 'class="bad"' : ''} lang="ota">${esc(t.a)}</button>`
-
+  const line = (s, k) => s.tokens.map((t, i) => t.p ? `${/^[.!?,;:…”»)]/.test(t.p) ? '' : ' '}<span>${esc(PUNCT[t.p] || t.p)}</span>` : ` ${word(t, start[k] + i)}`).join('')
+  const under = (s, k) => s.tokens.map((t, i) => t.p ? '' : `<div>${word(t, start[k] + i)}<span>${esc(t.l)}</span></div>`).join('')
+  const ui = {
+    word: wordCard, get modern() { return modern }, tokens,
+    /** gaps: set of sentence ids that follow missing sentences. */
+    text(gaps = new Set()) {
+      const gap = (s) => gaps.has(s.id) ? '<span class="gap">…</span> ' : ''
+      if (mode === 2) return parts.map((s, k) => `<div class="under">${gap(s)}${under(s, k)}</div>`).join('')
+      if (mode === 1) return parts.map((s, k) => `<p class="line" lang="ota" dir="rtl">${gap(s)}${line(s, k)}</p><p class="reading latin">${esc(s.latin)}</p>`).join('')
+      return `<p class="line" lang="ota" dir="rtl">${parts.map((s, k) => gap(s) + line(s, k)).join(' ')}</p>`
+    },
+    modeButton: () => `<button class="btn quiet" data-do="mode">Okunuş: ${MODES[mode]}</button>`,
+    doubt: () => parts.some((s) => s.doubtful) ? '<p class="meta">Altı noktalı kelimelerin yazımı kaynakta şüpheli.</p>' : '',
+  }
   function wordCard() {
     if (open === null) return `<div class="word"><p class="eyebrow">Kelime</p><p class="text">Bir kelimeye dokun; okunuşu ve anlamı burada çıkar.</p></div>`
-    const t = s.tokens[open], w = t.w && data.word(t.w), known = w && isKnown(store.get().cards[`k:${w.id}`])
+    const t = tokens[open], w = t.w && data.word(t.w), known = w && isKnown(store.get().cards[`k:${w.id}`])
     const feats = (t.f || '').split('|').map((f) => FEATS[f]).filter(Boolean), kind = w ? [POS[w.pos], ...feats].filter(Boolean).join(' · ') : ''
     return `<div class="word open" role="dialog" aria-label="Kelime"><div class="head"><span class="latin">${esc(t.l)}</span>${ar(t.a)}</div>
       ${t.bad ? `<p class="meta">${badge.unsure} Bu kelimenin yazımı ile okunuşu kaynakta tutmuyor; dizgi hatası olabilir.</p>` : ''}
       <dl>${w?.meaning ? `<dt>Anlamı</dt><dd>${esc(w.meaning)} ${w.sure === 'low' ? badge.unsure : badge.ai}</dd>` : ''}${w && w.pos !== 'PHRASE' && dictionary(w) !== w.latin ? `<dt>Sözlük biçimi</dt><dd class="latin">${esc(dictionary(w))}</dd>` : ''}${kind ? `<dt>Dil bilgisi</dt><dd>${esc(kind)}</dd>` : ''}</dl>
       <div class="row">${w ? `<button class="btn" data-do="know" aria-pressed="${!!known}">Biliyorum</button><button class="btn" data-do="learn" ${store.get().cards[`k:${w.id}`] ? 'disabled' : ''}>${store.get().cards[`k:${w.id}`] ? 'Tekrar listende' : 'Tekrara ekle'}</button>` : ''}<button class="btn quiet close" data-do="shut">Kapat</button></div></div>`
   }
-  function draw() {
-    document.body.classList.toggle('sheet', open !== null)
-    const punct = (p) => `<span>${esc({ ',': '،', '?': '؟', ';': '؛', '...': '…' }[p] || p)}</span>`
-    const text = mode === 2 ? `<div class="under">${s.tokens.map((t, i) => t.p ? '' : `<div>${word(t, i)}<span>${esc(t.l)}</span></div>`).join('')}</div>`
-      : `<p class="line" lang="ota" dir="rtl">${s.tokens.map((t, i) => t.p ? `${/^[.!?,;:…”»)]/.test(t.p) ? '' : ' '}${punct(t.p)}` : ` ${word(t, i)}`).join('')}</p>`
-    root.innerHTML = `${bar(at >= 0 ? `${at + 1} / ${order.length}` : 'Cümle', { h1: false, left: `<a class="icon" href="#/oku" aria-label="Geri">${icon('back')}</a>`, right: `<button class="btn quiet" data-do="mode">Okunuş: ${MODES[mode]}</button>` })}
-      <div class="reader"><div>${text}${mode === 1 ? `<p class="reading latin">${esc(s.latin)}</p>` : ''}
-        ${s.same ? '<p class="reading meta">Bugünkü Türkçesi de aynı.</p>' : ''}${s.modern ? (modern ? `<div class="reading"><p class="eyebrow">Bugünkü Türkçesi</p><p>${esc(s.modern)}</p><p class="meta">${s.sure === 'low' ? badge.unsure : badge.ai}</p></div>` : '<p><button class="btn quiet" data-do="modern">Bugünkü Türkçesini göster</button></p>') : ''}
-        ${s.doubtful ? '<p class="meta">Altı noktalı kelimenin yazımı kaynakta şüpheli.</p>' : ''}
-        <div class="row" style="margin-top:16px"><button class="btn primary" data-do="read">${store.get().read[id] ? 'Sonraki cümle' : 'Okudum, sonraki'}</button></div>
-        <div class="pager">${at > 0 ? `<a class="btn quiet" href="#/oku/${order[at - 1]}">Önceki</a>` : '<span></span>'}${at >= 0 && at < order.length - 1 ? `<a class="btn quiet" href="#/oku/${order[at + 1]}">Atla</a>` : ''}</div>
-        <p class="meta">Kaynak: UD_Ottoman_Turkish-BOUN · ${esc(id)} · CC BY-SA 4.0</p></div>${wordCard()}</div>`
-  }
-  const wordId = () => s.tokens[open].w
-  const keep = (f) => { const y = scrollY; f(); draw(); scrollTo(0, y) }
+  const paint = () => { document.body.classList.toggle('sheet', open !== null); root.innerHTML = draw(ui) }
+  const wordId = () => tokens[open].w
+  const keep = (f) => { const y = scrollY; f(); paint(); scrollTo(0, y) }
   on(root, {
     word: (b) => { const i = +b.dataset.i; keep(() => { open = open === i ? null : i }); if (open !== null && innerWidth < 900) root.querySelector(`[data-i="${i}"]`).scrollIntoView({ block: 'center' }); root.querySelector(`[data-i="${i}"]`).focus({ preventScroll: true }) },
     shut: () => keep(() => { open = null }), mode: () => keep(() => { mode = (mode + 1) % 3 }), modern: () => keep(() => { modern = true }),
     know: () => keep(() => store.update((d) => { const k = `k:${wordId()}`; if (isKnown(d.cards[k])) d.cards[k] = { ...d.cards[k], box: 0, due: Date.now() }; else markKnown(d, wordId(), Date.now()) })),
     learn: () => keep(() => store.update((d) => addWord(d, wordId(), Date.now()))),
-    read: () => { store.update((d) => { d.read[id] ||= Date.now() }); location.hash = nextId ? `#/oku/${nextId}` : '#/oku' },
+    ...actions,
   })
   const esckey = (e) => { if (e.key === 'Escape' && open !== null) keep(() => { open = null }) }
   document.addEventListener('keydown', esckey)
-  draw()
+  paint()
   return () => { document.removeEventListener('keydown', esckey); document.body.classList.remove('sheet') }
+}
+const back = `<a class="icon" href="#/oku" aria-label="Geri">${icon('back')}</a>`
+const source = (what) => `<p class="meta">Kaynak: UD_Ottoman_Turkish-BOUN · ${esc(what)} · CC BY-SA 4.0</p>`
+
+export function sentence(root, { data, store, id }) {
+  const s = data.sentence(id)
+  if (!s) { root.innerHTML = `${bar('Cümle bulunamadı')}<p class="empty">Bu adreste bir cümle yok.</p><a class="btn primary" href="#/oku">Cümlelere git</a>`; return }
+  const all = readingList(data, store.get()), order = all.filter((x) => x.readable).map((x) => x.sentence.id), at = order.indexOf(id)
+  const nextId = all.find((x) => x.readable && !x.done && x.sentence.id !== id)?.sentence.id
+  return reader(root, { data, store, parts: [s],
+    draw: (ui) => `${bar(at >= 0 ? `${at + 1} / ${order.length}` : 'Cümle', { h1: false, left: back, right: ui.modeButton() })}
+      <div class="reader"><div>${ui.text()}
+        ${s.same ? '<p class="reading meta">Bugünkü Türkçesi de aynı.</p>' : ''}${s.modern ? (ui.modern ? `<div class="reading"><p class="eyebrow">Bugünkü Türkçesi</p><p>${esc(s.modern)}</p><p class="meta">${s.sure === 'low' ? badge.unsure : badge.ai}</p></div>` : '<p><button class="btn quiet" data-do="modern">Bugünkü Türkçesini göster</button></p>') : ''}
+        ${ui.doubt()}
+        <div class="row" style="margin-top:16px"><button class="btn primary" data-do="read">${store.get().read[id] ? 'Sonraki cümle' : 'Okudum, sonraki'}</button></div>
+        <div class="pager">${at > 0 ? `<a class="btn quiet" href="#/oku/${order[at - 1]}">Önceki</a>` : '<span></span>'}${at >= 0 && at < order.length - 1 ? `<a class="btn quiet" href="#/oku/${order[at + 1]}">Atla</a>` : ''}</div>
+        ${source(id)}</div>${ui.word()}</div>`,
+    actions: { read: () => { store.update((d) => { d.read[id] ||= Date.now() }); location.hash = nextId ? `#/oku/${nextId}` : '#/oku' } },
+  })
+}
+
+export function passage(root, { data, store, id }) {
+  const p = data.passage(id)
+  if (!p) { root.innerHTML = `${bar('Parça bulunamadı')}<p class="empty">Bu adreste bir parça yok.</p><a class="btn primary" href="#/oku">Parçalara git</a>`; return }
+  tab = 'parca'
+  const parts = p.sentences.map((x) => data.sentence(x)), gaps = new Set(p.gaps)
+  let cleanup = null
+  const quiz = () => {
+    cleanup?.()
+    cleanup = runSession(root, { data, title: p.title, exit: '#/oku', steps: p.quiz.map((q) => quizExercise(q, Math.random)), onDone: ({ right, asked }) => {
+      store.update((d) => { d.read[passageKey(id)] ||= Date.now() })
+      const next = passageList(data, store.get()).find((x) => x.readable && !x.done)
+      root.innerHTML = `${bar(p.title, { h1: false, left: back })}<section class="stage"><h1>Parça bitti.</h1><p class="text">${asked} sorudan ${right} tanesini bildin.</p>
+        <div class="row">${next ? `<a class="btn primary" href="#/parca/${next.passage.id}">Sıradaki: ${esc(next.passage.title)}</a>` : ''}<a class="btn" href="#/oku">Parçalara dön</a></div></section>`
+      scrollTo(0, 0)
+    } })
+    root.focus({ preventScroll: true })
+  }
+  cleanup = reader(root, { data, store, parts,
+    draw: (ui) => `${bar('Parça', { h1: false, left: back, right: ui.modeButton() })}
+      <div class="reader"><div><h1>${esc(p.title)}</h1><p class="meta">${esc(p.from)}</p><p class="intro">${esc(p.intro)}</p>${ui.text(gaps)}
+        ${ui.modern ? `<div class="reading"><p class="eyebrow">Bugünkü Türkçesi</p><p>${parts.map((s) => (gaps.has(s.id) ? '… ' : '') + esc(s.modern || s.latin)).join(' ')}</p><p class="meta">${badge.ai}${parts.some((s) => s.sure === 'low') ? ` ${badge.unsure}` : ''}</p></div>` : '<p><button class="btn quiet" data-do="modern">Bugünkü Türkçesini göster</button></p>'}
+        ${ui.doubt()}<div class="row" style="margin-top:16px"><button class="btn primary" data-do="quiz">Okudum, soruları çöz</button></div>
+        ${source(`${p.sentences[0]} – ${p.sentences.at(-1)}`)}</div>${ui.word()}</div>`,
+    actions: { quiz },
+  })
+  return () => cleanup?.()
 }

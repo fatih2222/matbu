@@ -3,6 +3,7 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs'
 import { readCorpus, fixes } from './corpus.mjs'
 import { plausible, letters, normLatin } from '../js/engine/text.js'
 import { LETTERS, LESSONS } from '../data/curriculum.mjs'
+import { PASSAGES } from '../data/passages.mjs'
 
 const read = (f) => { const u = new URL(`../data/${f}`, import.meta.url); return existsSync(u) ? JSON.parse(readFileSync(u, 'utf8')) : [] }
 const glossary = new Map([1, 2, 3, 4, 5, 6, 7, 8].flatMap((i) => read(`glossary/${i}.json`)).map((g) => [`${g.lemma}|${g.pos}`, g]))
@@ -84,9 +85,18 @@ const sentences = corpus.map((s) => {
 }).filter((s) => s.n >= 2 && s.tokens.every((t) => t.p || t.a) && s.doubtful / s.n <= 0.1 && !help.get(s.id)?.drop)
   .sort((a, b) => a.n - b.n || (a.id < b.id ? -1 : 1))
 
+// ---- passages: runs of sentences from the reader
+const byId = new Map(sentences.map((s) => [s.id, s]))
+const passages = PASSAGES.map(({ ids, ...p }) => {
+  const list = ids.flatMap((run) => { const [text, range] = run.split(':'), [a, b = a] = range.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => `${text}_${a + i}`) })
+  for (const id of list) if (!byId.has(id)) throw new Error(`passages.mjs: ${p.id} needs ${id}, which is not in the reader`)
+  const number = (id) => +id.split('_').at(-1)
+  return { ...p, sentences: list, gaps: list.filter((id, i) => i && number(id) !== number(list[i - 1]) + 1), n: list.reduce((n, id) => n + byId.get(id).n, 0), stage: Math.max(...list.map((id) => byId.get(id).stage)) }
+}).sort((a, b) => a.stage - b.stage || a.n - b.n)
+
 mkdirSync(new URL('../data/app', import.meta.url), { recursive: true })
 const put = (name, v) => writeFileSync(new URL(`../data/app/${name}.json`, import.meta.url), JSON.stringify(v))
-put('letters', LETTERS); put('lessons', lessons); put('words', list.map(({ letters, ...w }) => w)); put('sentences', sentences)
+put('letters', LETTERS); put('lessons', lessons); put('words', list.map(({ letters, ...w }) => w)); put('sentences', sentences); put('passages', passages)
 const report = { tokens: corpus.flatMap((s) => s.tokens).filter((t) => !t.punct).length, missing, doubtful: bad, normalised: fixes, words: list.length, withMeaning: list.filter((w) => w.meaning).length, sentences: sentences.length, withModern: sentences.filter((s) => s.modern || s.same).length }
 put('report', report)
 console.log(JSON.stringify(report))
