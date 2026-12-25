@@ -1,6 +1,7 @@
 // Runs a list of steps: explanation cards and exercises. Used by lessons and by the review.
 import { ar, bar, esc, icon, on, rich } from './dom.js'
 import { check, shapes } from '../engine/exercises.js'
+import { letters } from '../engine/text.js'
 
 const QUESTION = { sound: 'Bu hangi harf?', glyph: 'Bu harfi bul', read: 'Nasıl okunur?', spell: 'Hangisi böyle yazılır?', type: 'Okunuşunu yaz', build: 'Harfleri sırala', quiz: '' }
 
@@ -56,7 +57,7 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit })
     const thing = { sound: () => ar(e.shape, 'big'), glyph: () => `<span class="latin">${esc(data.letter(e.letter).name)}</span>`, read: () => ar(w.arabic), type: () => ar(w.arabic), spell: () => `<span class="latin">${esc(w.latin)}</span>`, build: () => `<span class="latin">${esc(w.latin)}</span>`, quiz: () => `<p class="ask">${rich(e.q)}</p>` }[e.kind]()
     const arabicOptions = e.kind === 'glyph' || e.kind === 'spell'
     const label = (o) => e.kind === 'sound' ? esc(data.letter(o).name) : arabicOptions ? ar(o) : rich(o)
-    const answer = e.options ? `<div class="options ${e.kind === 'read' || e.kind === 'quiz' ? 'one' : ''}">${e.options.map((o, i) => `<button class="opt" data-do="pick" data-i="${i}">${label(o)}</button>`).join('')}</div>`
+    const answer = e.options ? `<div class="options ${e.kind === 'read' || e.kind === 'quiz' || (e.kind === 'spell' && e.options.some((o) => letters(o).length > 7)) ? 'one' : ''}">${e.options.map((o, i) => `<button class="opt" data-do="pick" data-i="${i}">${label(o)}</button>`).join('')}</div>`
       : e.kind === 'type' ? `<form><label class="sr" for="typed">Okunuşu</label><input id="typed" class="type" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Latin harfleriyle"><div class="row"><button type="button" class="btn quiet" data-do="unknown">Bilmiyorum</button><button class="btn primary" data-do="submit">Kontrol et</button></div></form>`
       : `<div class="slot" aria-live="polite"></div><div class="tiles">${e.tiles.map((t) => `<button class="ar" data-do="tile" data-key="${t.key}" lang="ota" aria-label="${esc(data.letter(t.ch === 'ي' ? 'ى' : t.ch)?.name || t.ch)}">${esc(t.ch)}</button>`).join('')}</div><div class="row"><button class="btn" data-do="undo">Geri al</button><button class="btn primary" data-do="submit" disabled>Kontrol et</button></div>`
     frame(`${QUESTION[e.kind] ? `<p class="ask">${QUESTION[e.kind]}</p>` : ''}<div class="thing">${thing}</div><div class="answer">${answer}</div>`, 'ex')

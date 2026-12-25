@@ -1,5 +1,8 @@
 {
  "readings": [
+  {"id": "nes_tn_74", "corpus": "mektup", "latin": "mektep", "lemma": "mektep", "pos": "NOUN"},
+  {"id": "nes_tn_79", "corpus": "hissiyat-ı", "latin": "hassasiyet-i", "lemma": "hassasiyet", "pos": "NOUN"},
+  {"id": "nes_tn_14", "corpus": "evveliyatta", "latin": "evveliyette", "lemma": "evveliyet", "pos": "NOUN"},
   {"id": "ay_ah_3", "corpus": "soyulan", "latin": "soluyan", "lemma": "solu", "pos": "VERB"},
   {"id": "nes_tn_64", "corpus": "nice", "latin": "bence", "lemma": "bence", "pos": "ADV"},
   {"id": "nes_tn_82", "corpus": "Safiyyet", "latin": "Zayıf", "lemma": "zayıf", "pos": "ADJ"},

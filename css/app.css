@@ -175,7 +175,7 @@ body.focus main { padding-bottom: 32px; }
 .field .row { margin-top: 10px; }
 .table { width: 100%; border-collapse: collapse; }
 .table td, .table th { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; font-weight: 400; }
-.table .ar { font-size: 30px; line-height: 1.5; font-weight: 400; white-space: nowrap; }
+.table .ar { font-size: 30px; line-height: 1.5; font-weight: 400; }
 .prose p, .prose ul { margin-bottom: 14px; max-width: 65ch; }
 .prose li { padding-left: 16px; position: relative; }
 .prose li::before { content: '–'; position: absolute; left: 0; }

@@ -23,6 +23,7 @@ for (const l of lessons) {
   if (!l.cards.length || !l.quiz.length || l.words.length < 4) bad(`lesson ${l.id}: too little content`)
   if (new Set(l.words).size !== l.words.length) bad(`lesson ${l.id}: repeated word`)
   for (const id of l.words) { const w = W.get(id); if (!w) bad(`lesson ${l.id}: unknown word ${id}`); else if (w.stage > l.n - 1) bad(`lesson ${l.id}: ${w.latin} uses untaught letters`) }
+  for (const c of [l, ...l.cards]) if (c.title.includes('[[')) bad(`lesson ${l.id}: Arabic letters in the title "${c.title}"`) // titles are shown as plain text
   for (const q of l.quiz) if (new Set(q.options).size !== q.options.length || q.answer !== 0) bad(`lesson ${l.id}: quiz options`)
 }
 for (const l of L) if (!seen.has(l.ch)) bad(`letter ${l.ch} is never taught`)
@@ -32,7 +33,7 @@ for (const w of words) if (w.pos !== 'PHRASE' && !spellings.has(w.arabic) && !pl
 for (const s of sentences) for (const t of s.tokens) if (!t.p && (!t.a || !t.l || (t.w && !W.has(t.w)))) bad(`sentence ${s.id}: broken token`)
 
 // Every Ottoman word shown in a lesson text must occur in the corpus; the few others are listed with their source.
-const ALLOWED = new Set(['لر', 'لا', 'دن', 'دم', 'مش', 'يور', 'سه', 'مق', 'مك', 'وب', 'در', 'دى', 'نك', 'ده', 'او', 'اي', 'كل', 'اول', 'ديغى', 'ديكى', 'هرق', 'هرك', 'هجق', 'هجك', 'ال', 'لرده', 'لاردا', 'لردن'])
+const ALLOWED = new Set(['لر', 'لا', 'دن', 'دم', 'مش', 'يور', 'سه', 'مق', 'مك', 'وب', 'در', 'دى', 'نك', 'ده', 'او', 'اي', 'كل', 'اول', 'ديغى', 'ديكى', 'هرق', 'هرك', 'هجق', 'هجك', 'ال', 'ان', 'است', 'انه', 'لرده', 'لاردا', 'لردن'])
 const attested = new Set(readCorpus().flatMap((s) => s.tokens.filter((t) => t.arabic).flatMap((t) => [t.arabic, ...t.arabic.split(/\s/)])).map((a) => letters(a).join('')))
 for (const l of LESSONS) {
   const texts = [...l.cards.flatMap((c) => [c.show || '', ...[...c.body.matchAll(/\[\[(.*?)\]\]/g)].map((m) => m[1])]), ...l.quiz.flatMap((q) => [q.q, ...q.options, q.why].flatMap((t) => [...t.matchAll(/\[\[(.*?)\]\]/g)].map((m) => m[1])))]

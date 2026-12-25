@@ -55,6 +55,22 @@ export function wordExercise(data, id, upto, rng, kind) {
   if (kind === 'spell') return ex('spell', card, { word: id, options: wordOptions(data, w, upto, rng, true).map((x) => x.arabic), answer: w.arabic })
   return ex('read', card, { word: id, options: wordOptions(data, w, upto, rng, false).map((x) => x.latin), answer: w.latin })
 }
+/** What does it mean? Asked for old words only; null when the meaning is unknown or uncertain. Shown as a quiz, counted on the word's card. */
+export function meaningExercise(data, id, rng) {
+  const w = data.word(id), asked = shortMeaning(w)
+  if (!asked) return null
+  const out = [], mates = data.lessons.find((l) => l.meanings && l.words.includes(id))?.words.map((x) => data.word(x)) || [] // same pattern, so the shape gives nothing away
+  for (const x of [...shuffle(mates, rng), ...shuffle(data.words.filter((x) => x.old && x.pos !== 'PROPN' && (x.pos === 'PHRASE') === (w.pos === 'PHRASE')), rng)]) {
+    const m = shortMeaning(x)
+    if (m && ![w, ...out].some((o) => sharesStem(m, shortMeaning(o)))) out.push(x)
+    if (out.length === 2) break
+  }
+  return out.length < 2 ? null : ex('quiz', `k:${id}`, { q: `[[${w.arabic}]] “${w.latin}” ne demektir?`, options: shuffle([asked, ...out.map(shortMeaning)], rng), answer: asked, why: `“${w.latin}”: ${w.meaning}.` })
+}
+/** The first sense, without remarks in brackets. */
+const shortMeaning = (w) => w.meaning && w.sure !== 'low' ? w.meaning.replace(/\s*\(.*?\)/g, '').split(';')[0].trim() : ''
+/** Two meanings with a common word ("bakış", "bakışlar") could both be right. */
+const sharesStem = (a, b) => { const s = (t) => normLatin(t).replace(/ç/g, 'c').split(' ').filter((x) => x.length > 2).map((x) => x.slice(0, 3)); return s(a).some((x) => s(b).includes(x)) }
 export const quizExercise = (q, rng) => ex('quiz', null, { q: q.q, options: shuffle(q.options, rng), answer: q.options[q.answer], why: q.why })
 
 /** The exercises of one lesson, easy to hard, 12-20 of them. */
@@ -66,7 +82,8 @@ export function lessonSession(data, lessonId, rng) {
   l.quiz.forEach((q) => out.push(quizExercise(q, rng)))
   w.slice(5, 9).forEach((id, i) => out.push(wordExercise(data, id, upto, rng, i % 2 ? 'spell' : 'read')))
   shuffle(w.slice(0, 7), rng).slice(0, 2).forEach((id) => out.push(wordExercise(data, id, upto, rng, 'build')))
-  shuffle(w, rng).slice(0, 3).forEach((id) => out.push(wordExercise(data, id, upto, rng, 'type')))
+  if (l.meanings) shuffle(w, rng).slice(0, 5).forEach((id) => { const e = meaningExercise(data, id, rng); if (e) out.push(e) })
+  shuffle(w, rng).slice(0, l.meanings ? 2 : 3).forEach((id) => out.push(wordExercise(data, id, upto, rng, 'type')))
   return out
 }
 /** Due cards, at most `max`; the stronger the card, the harder the exercise. */
@@ -76,7 +93,7 @@ export function reviewSession(data, state, now, rng, max = 20) {
     const box = state.cards[id].box, key = id.slice(2)
     if (id.startsWith('h:')) return data.letter(key) && letterExercise(data, key, upto, rng, box % 2 ? 'glyph' : 'sound')
     const w = data.word(key)
-    return w && wordExercise(data, key, Math.max(upto, w.stage), rng, box === 0 ? 'read' : box === 1 ? 'spell' : box === 2 ? 'build' : 'type')
+    return w && ((box === 2 && w.old && meaningExercise(data, key, rng)) || wordExercise(data, key, Math.max(upto, w.stage), rng, box === 0 ? 'read' : box === 1 ? 'spell' : box === 2 ? 'build' : 'type'))
   }).filter(Boolean).slice(0, max)
 }
 /** 'right' | 'near' | 'wrong'. given: an option, typed text, or the list of letters for build. */

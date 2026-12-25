@@ -42,7 +42,7 @@ export function lesson(root, { data, store, id }) {
       store.update((d) => finishLesson(d, data, id, Date.now()))
       const next = nextLesson(data, store.get()), sentences = data.sentences.filter((s) => s.stage === l.n - 1).length
       root.innerHTML = `${bar(`Ders ${l.n}`, { h1: false, left: `<a class="icon" href="#/" aria-label="Kapat">${icon('close')}</a>` })}<section class="stage"><h1>Ders bitti.</h1><p class="text">${asked} sorudan ${right} tanesini bildin. ${l.letters.length ? `${l.letters.length} harf ve ` : ''}${l.words.length} kelime tekrar listene eklendi.${sentences ? ` Artık ${sentences} cümle daha okuyabilirsin.` : ''}</p>
-        <div class="card"><p class="eyebrow">Bu dersin kelimeleri</p><table class="table">${l.words.map((x) => data.word(x)).map((w) => `<tr><td class="latin">${esc(w.latin)}</td><td>${w.old && w.meaning ? `<span class="meta">${esc(w.meaning)}</span>` : ''}</td><td style="text-align:right">${ar(w.arabic)}</td></tr>`).join('')}</table></div>
+        <div class="card"><p class="eyebrow">Bu dersin kelimeleri</p><table class="table">${l.words.map((x) => data.word(x)).map((w) => `<tr><td><span class="latin">${esc(w.latin)}</span>${w.old && w.meaning ? `<br><span class="meta">${esc(w.meaning)}</span>` : ''}</td><td style="text-align:right">${ar(w.arabic)}</td></tr>`).join('')}</table></div>
         <div class="row" style="margin-top:20px">${next ? `<a class="btn primary" href="#/ders/${next.id}">Sonraki ders</a>` : '<a class="btn primary" href="#/oku">Okumaya geç</a>'}<a class="btn quiet" href="#/">Bugünlük yeter</a></div></section>`
       scrollTo(0, 0)
     },

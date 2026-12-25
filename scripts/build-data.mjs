@@ -6,7 +6,7 @@ import { LETTERS, LESSONS } from '../data/curriculum.mjs'
 import { PASSAGES } from '../data/passages.mjs'
 
 const read = (f) => { const u = new URL(`../data/${f}`, import.meta.url); return existsSync(u) ? JSON.parse(readFileSync(u, 'utf8')) : [] }
-const glossary = new Map([1, 2, 3, 4, 5, 6, 7, 8].flatMap((i) => read(`glossary/${i}.json`)).map((g) => [`${g.lemma}|${g.pos}`, g]))
+const glossary = new Map([1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => read(`glossary/${i}.json`)).map((g) => [`${g.lemma}|${g.pos}`, g]))
 // The corpus gives one word several parts of speech; share the meaning between them, but never with a verb.
 const sameWord = new Map([...glossary.values()].filter((g) => g.pos !== 'VERB' && g.meaning).reverse().map((g) => [normLatin(g.lemma), g]))
 const help = new Map(read('sentences/modern.json').map((s) => [s.id, s])) // modern Turkish, written by AI; { drop } leaves a broken sentence out
@@ -68,6 +68,13 @@ const lessons = LESSONS.map((l, i) => {
   const fits = list.filter((w) => w.stage <= i && !SKIP.has(w.id) && w.pos !== 'PROPN' && (p.phrase ? w.pos === 'PHRASE' && letters(w.arabic).length <= 9 : !/\s/.test(w.arabic) && !/-y?[ıiuü]$/.test(w.latin)) && (!p.suffixed || w.lemma !== w.latin) && letters(w.arabic).length >= (p.min || 2) && letters(w.arabic).length <= (p.max || (p.phrase ? 9 : 8))
     && normLatin(w.latin).length >= (p.minLatin || 1) && (fresh.size ? w.letters.some((c) => fresh.has(c)) && !w.latin.includes('-') : true)
     && (!p.latin || new RegExp(p.latin).test(w.latin)) && (!p.arabic || new RegExp(p.arabic).test(w.arabic)) && (!p.pos || w.pos === p.pos) && w.count >= (p.minCount || 1))
+  if (p.words) { // hand-picked by their Latin form; the most frequent spelling
+    const picked = p.words.map((x) => list.find((w) => w.latin === x && w.stage <= i && (w.pos === 'PHRASE') === !!p.phrase && !/\s/.test(p.phrase ? '' : w.arabic)))
+    p.words.forEach((x, k) => { if (!picked[k]?.meaning) throw new Error(`curriculum: ${l.id} needs "${x}" with a meaning`) })
+    picked.forEach((w) => { w.old = true; used.add(w.id) })
+    const { pick, ...rest } = l
+    return { ...rest, n: i + 1, words: picked.map((w) => w.id) }
+  }
   const chosen = []
   const take = (w) => { if (w && !chosen.includes(w) && !chosen.some((c) => c.latin === w.latin)) chosen.push(w) }
   for (const c of l.letters) fits.filter((w) => w.letters.includes(c) && !used.has(w.id)).slice(0, 3).forEach(take)

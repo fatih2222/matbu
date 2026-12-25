@@ -6,7 +6,7 @@ import { STEPS, due, newCard, review } from '../js/engine/srs.js'
 import { BACKUP, KEY, createStore, empty, mergeStates, parseState } from '../js/engine/store.js'
 import { loadData } from '../js/engine/data.js'
 import { addWord, answer, difficulty, finishLesson, markKnown, nextStep, passageKey, passageList, readingList, stats } from '../js/engine/progress.js'
-import { check, lessonSession, reviewSession, seeded, shapes } from '../js/engine/exercises.js'
+import { check, lessonSession, meaningExercise, reviewSession, seeded, shapes } from '../js/engine/exercises.js'
 import { parseRoute } from '../js/engine/router.js'
 import { demoState } from '../js/engine/demo.js'
 
@@ -120,3 +120,23 @@ test('a saved card whose word left the app is not counted as waiting', () => {
   assert.notEqual(nextStep(data, s.get(), NOW).kind, 'review')
   assert.equal(reviewSession(data, s.get(), NOW, seeded(1)).length, 0)
 })
+
+test('meaning questions have one right answer and count on the card of the word', () => {
+  const stems = (t) => t.replace(/ç/g, 'c').split(/[ ,]+/).filter((x) => x.length > 2).map((x) => x.slice(0, 3))
+  let asked = 0
+  for (const l of data.lessons.filter((x) => x.meanings)) {
+    assert.ok(l.words.length >= 10); assert.ok(l.words.every((id) => data.word(id).old && data.word(id).meaning))
+    for (const id of l.words) for (let seed = 0; seed < 4; seed++) {
+      const e = meaningExercise(data, id, seeded(seed)); assert.ok(e, id); asked++
+      assert.equal(e.card, `k:${id}`); assert.equal(new Set(e.options).size, 3); assert.equal(check(e, e.answer, data), 'right')
+      for (const o of e.options) if (o !== e.answer) { assert.equal(check(e, o, data), 'wrong'); assert.ok(!stems(o).some((x) => stems(e.answer).includes(x)), `${e.answer} / ${o}`) }
+    }
+    const list = lessonSession(data, l.id, seeded(7)); assert.ok(list.length >= 12 && list.length <= 20); assert.ok(list.filter((e) => e.kind === 'quiz' && e.card).length >= 4)
+  }
+  assert.ok(asked > 300)
+})
+test('an old word at box 2 is asked for its meaning in the review', () => {
+  const id = data.lessons.find((l) => l.meanings).words[0], s = after27(); s.cards[`k:${id}`] = { box: 2, due: NOW - 1, seen: 3, wrong: 0, last: 1 }
+  const [e] = reviewSession(data, s, NOW, seeded(2)); assert.equal(e.kind, 'quiz'); assert.equal(e.card, `k:${id}`)
+})
+function after27() { const s = empty(); for (const l of data.lessons) s.lessons[l.id] = 1; return s }

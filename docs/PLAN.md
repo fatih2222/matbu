@@ -13,7 +13,7 @@
 - **`scripts/pipeline.mjs`** kalan işleri bitmiş eski işçi akışıdır; yeniden çalıştırılmaz (sözlük dosyalarının üstüne yazar).
 
 ## 0.1 için kabul ölçütleri
-1. Harf bilmeyen biri ilk dersten başlayıp hiç yönlendirme almadan 20 dersi bitirebilir. 2. Derste öğretilmemiş harf sorulmaz. 3. Her seçenekli soruda tek doğru vardır.
+1. Harf bilmeyen biri ilk dersten başlayıp hiç yönlendirme almadan 27 dersi bitirebilir (20 harf ve ek, 7 kelime kalıbı). 2. Derste öğretilmemiş harf sorulmaz. 3. Her seçenekli soruda tek doğru vardır.
 4. İlerleme kapanınca kaybolmaz, yedekle taşınır. 5. İnternetsiz açılır. 6. Kaynaktan gelmeyen bilgi işaretlidir. 7. 360 px telefonda ve 1200x640 tablette taşma yoktur.
 
 ## Satır okuma (mantığı hazır, ekranı yok)
