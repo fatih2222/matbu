@@ -1,4 +1,4 @@
-// The reference guide: topic list, one topic, number practice and the calendar converter. Content: js/engine/guide.js.
+// The reference guide: one topic, number practice and the calendar converter. Content: js/engine/guide.js.
 import { ar, badge, bar, esc, icon, on, rich } from './dom.js'
 import { runSession } from './session.js'
 import { countWork } from '../engine/course.js'
@@ -45,16 +45,11 @@ function practice(root, { data, store }) {
   })
 }
 
-const ICONS = { ekler: 'book', izafet: 'spark', arapca: 'grid', farsca: 'lessons', kelimeler: 'dictionary', rakamlar: 'hash', noktalama: 'reader', takvim: 'calendar' }
-
 export function guide(root, { data, store, id }) {
   if (id === PRACTICE) return practice(root, { data, store })
   const t = id && TOPICS.find((x) => x.id === id)
-  if (!t) {
-    root.innerHTML = `${bar('Rehber', { left: back('#/sozluk') })}<p class="meta" style="margin-bottom:14px">Okurken takıldığında dönüp bakacağın kısa sayfalar.</p><div class="drills">${TOPICS.map((x) => `<a class="card drill" href="#/rehber/${x.id}"><span class="ic-badge">${icon(ICONS[x.id] || 'book')}</span><span class="drill-body"><b>${esc(x.title)}</b><span class="meta">${esc(x.about)}</span></span><span class="chev">${icon('go')}</span></a>`).join('')}</div>`
-    return
-  }
-  root.innerHTML = `${bar(t.title, { left: back('#/rehber') })}<section class="stage guide">${t.digits ? digits() : ''}${t.converter ? converter() : ''}${t.parts.map(part(data)).join('')}<p class="g-foot">${badge.ai}</p></section>`
+  if (!t) return
+  root.innerHTML = `${bar(t.title, { left: back('#/konular') })}<section class="stage guide">${t.digits ? digits() : ''}${t.converter ? converter() : ''}${t.parts.map(part(data)).join('')}<p class="g-foot">${badge.ai}</p></section>`
   if (!t.converter) return
   const listen = () => {
     root.querySelectorAll('.g-fields input, .g-fields select').forEach((f) => { f.oninput = () => { given[f.name] = f.value; root.querySelector('.g-result').innerHTML = result() } })

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { loadData } from '../js/engine/data.js'
-import { analyse, cleanText, guess, loadTexts, lookUp, MAX_SAVED, MAX_TEXT, saveTexts, spellKey, spellOut, withText } from '../js/engine/mytext.js'
+import { analyse, cleanText, guess, loadTexts, lookUp, MAX_SAVED, MAX_TEXT, saveTexts, spellKey, withText } from '../js/engine/mytext.js'
 import { compareReading, plausible } from '../js/engine/text.js'
 
 const data = await loadData(async (n) => JSON.parse(readFileSync(new URL(`../data/app/${n}.json`, import.meta.url), 'utf8')))
@@ -22,7 +22,7 @@ test('every corpus word is recognised with all its readings, the most frequent f
 })
 test('a fixed phrase stays together', () => { const [w] = words('حقوق مليه'); assert.equal(w.how, 'corpus'); assert.equal(w.words[0].pos, 'PHRASE'); assert.equal(words('حقوق\nمليه').length, 2) })
 test('unknown words are never presented as found', () => {
-  const [w] = words('ققققق'); assert.equal(w.how, 'unknown'); assert.deepEqual([w.words, w.guesses], [[], []]); assert.ok(spellOut(data, 'قاي').every((l) => l.name && l.sound))
+  const [w] = words('ققققق'); assert.equal(w.how, 'unknown'); assert.deepEqual([w.words, w.guesses], [[], []])
 })
 test('guesses on held-out corpus words: nouns right at least 90 %, verbs 92 %', () => {
   const by = new Map(), score = { noun: [0, 0], verb: [0, 0] }

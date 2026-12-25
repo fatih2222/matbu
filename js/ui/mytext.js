@@ -1,6 +1,6 @@
 // The learner's own text: paste it, read it word by word. Nothing is sent anywhere; texts stay in this browser.
 import { ar, badge, bar, esc, icon, on } from './dom.js'
-import { analyse, cleanText, loadTexts, MAX_TEXT, saveTexts, spellOut, withText } from '../engine/mytext.js'
+import { analyse, cleanText, loadTexts, MAX_TEXT, saveTexts, withText } from '../engine/mytext.js'
 import { addWord } from '../engine/progress.js'
 import { arabicText } from './read.js'
 
@@ -17,8 +17,8 @@ export function mytext(root, { data, store }) {
       ${asking === i ? '<div class="mytext-ask" role="alert"><p class="meta" style="color:var(--ink)">Bu metin silinsin mi?</p><div class="row"><button class="btn danger" data-do="remove">Sil</button><button class="btn quiet" data-do="keep">Vazgeç</button></div></div>' : ''}</li>`).join('')}</ul>` : ''
   const write = () => {
     document.body.classList.remove('focus')
-    root.innerHTML = `${bar('Kendi metnin', { left: `<a class="icon" href="#/oku" aria-label="Geri">${icon('back')}</a>` })}<section class="stage">
-      <p class="text" style="margin-top:0">Arap harfli bir metni yapıştır. Uygulama tanıdığı kelimeleri gösterir, ötekilerin harflerini açar.</p>
+    root.innerHTML = `${bar('Kendi metnin', { left: `<a class="icon" href="#/" aria-label="Geri">${icon('back')}</a>` })}<section class="stage">
+      <p class="text" style="margin-top:0">Arap harfli bir metni yapıştır. Kelimelere dokununca okunuşunu ve anlamını gösterir.</p>
       <label class="sr" for="mine">Arap harfli metin</label><textarea id="mine" class="mytext-input" lang="ota" dir="rtl" maxlength="${MAX_TEXT}" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="متن">${esc(draft)}</textarea>
       <p class="meta mytext-hint" role="status">${note || `Metin cihazından çıkmaz. En çok ${MAX_TEXT.toLocaleString('tr')} harf.`}</p>
       <div class="row"><button class="btn" data-do="sample">Örnek cümle koy</button><button class="btn primary mytext-go" data-do="read">Oku</button></div>${saved()}</section>`
@@ -49,7 +49,7 @@ export function mytext(root, { data, store }) {
       : x.how === 'corpus' ? `${x.words.length > 1 ? '<p class="meta" style="margin-top:8px">Bu yazım birkaç türlü okunur; cümleye uyanı seç.</p>' : ''}${x.words.slice(0, 4).map((w) => wordRow(w, 'corpus')).join('')}`
       : x.how === 'near' ? `<p class="meta" style="margin-top:8px">Tam bu yazım derlemde yok. Çok benzeyen bir yazım: ${ar(x.words[0].arabic)}</p>${x.words.slice(0, 3).map((w) => wordRow(w, 'near')).join('')}`
       : x.how === 'guess' ? `${x.guesses.map((g) => `<p style="margin-top:8px"><b class="latin">${esc(g.latin)}</b> ${badgeGuess}</p>`).join('')}<p class="meta" style="margin-top:4px">Bilinen bir kelimeye ek getirerek bulundu, yanlış olabilir. Dayandığı kelime:</p>${[...new Map(x.guesses.map((g) => [g.stem.id, g.stem])).values()].map((w) => wordRow(w, 'corpus')).join('')}`
-      : `<p class="meta" style="margin-top:8px">Bu kelime derlemde yok. Harflerinden okumayı dene; kısa ünlüler çoğu zaman yazılmaz.</p><dl class="mytext-letters">${spellOut(data, x.text).map((l) => `<div><dt>${ar(l.ch)}</dt><dd>${esc(l.name)}<span class="meta">${esc(l.sound)}</span></dd></div>`).join('')}</dl>`
+      : '<p class="meta" style="margin-top:8px">Bu kelime derlemde yok.</p>'
     return `<div class="sheet-backdrop" data-do="shut" aria-hidden="true"></div><div class="word open mytext-card" role="dialog" aria-label="Kelime"><div class="sheet-handle" aria-hidden="true"></div><div class="head"><p class="eyebrow">Kelime</p>${ar(x.text)}</div>${inside}<div class="row"><button class="btn quiet" data-do="shut">Kapat</button></div></div>`
   }
   const show = () => {

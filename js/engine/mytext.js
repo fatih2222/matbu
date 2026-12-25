@@ -252,8 +252,6 @@ export function analyse(data, text) {
   const words = items.filter((x) => x.type === 'word'), count = (...how) => words.filter((x) => how.includes(x.how)).length
   return { items, words: words.length, known: count('corpus'), guessed: count('near', 'guess') }
 }
-/** The letters of a word with their names and sounds, for words the app cannot read. */
-export const spellOut = (data, arabic) => [...spellKey(arabic)].map((c) => { const l = data.letter(c); return { ch: c, name: l?.name || '', sound: l?.sound || '' } })
 
 /** Saved texts: [{ id, text, at }], newest first. Never throws. */
 export function loadTexts(storage) {

@@ -5,8 +5,9 @@ import { compareReading, letters, plausible } from '../js/engine/text.js'
 import { STEPS, due, newCard, review } from '../js/engine/srs.js'
 import { BACKUP, KEY, createStore, empty, mergeStates, parseState } from '../js/engine/store.js'
 import { loadData } from '../js/engine/data.js'
-import { addWord, answer, dayKey, difficulty, finishLesson, markKnown, moveCards, nextStep, passageKey, passageList, readingList, stats } from '../js/engine/progress.js'
-import { check, lessonSession, meaningExercise, reviewSession, seeded, shapes } from '../js/engine/exercises.js'
+import { addWord, answer, dayKey, difficulty, dueCards, finishLesson, markKnown, moveCards, passageKey, passageList, readingList, startText, stats } from '../js/engine/progress.js'
+import { check, lessonSession, meaningExercise, reviewSession, seeded } from '../js/engine/exercises.js'
+import { unitList, weakCards } from '../js/engine/course.js'
 import { parseRoute } from '../js/engine/router.js'
 import { demoState } from '../js/engine/demo.js'
 
@@ -60,15 +61,18 @@ test('merging keeps the more recent card and the union of the rest', () => {
   const m = mergeStates(a, b); assert.equal(m.cards.k.box, 4); assert.equal(m.lessons.l, 3); assert.equal(m.read.s, 2)
 })
 
-test('every lesson gives a full, answerable session with one right option', () => {
+test('every topic gives a full, answerable session with one right option and no letter or build exercises', () => {
+  assert.equal(data.lessons.length, 13)
+  const allWords = data.lessons.flatMap((l) => l.words)
+  assert.equal(new Set(allWords).size, allWords.length)
   for (const l of data.lessons) for (const seed of [1, 2, 3]) {
     const list = lessonSession(data, l.id, seeded(seed))
-    assert.ok(list.length >= 9 && list.length <= 24, `${l.id}: ${list.length}`)
+    assert.ok(list.length >= 12 && list.length <= 20, `${l.id}: ${list.length}`)
     for (const e of list) {
+      assert.ok(!['sound', 'glyph', 'build'].includes(e.kind), e.kind)
       assert.equal(check(e, e.answer, data), 'right')
       if (e.options) { assert.ok(e.options.length >= 2, `${l.id} ${e.kind}`); assert.equal(new Set(e.options).size, e.options.length); assert.equal(e.options.filter((o) => check(e, o, data) === 'right').length, 1, `${l.id} ${e.kind}`) }
       if (e.kind === 'read') for (const o of e.options) if (o !== e.answer) assert.ok(!data.readings(data.word(e.word).arabic).has(o), `${o} is also right`)
-      if (e.kind === 'glyph' || e.kind === 'sound') for (const o of e.options) assert.ok(data.lessons.slice(0, l.n).some((x) => x.letters.includes(o)), 'untaught letter offered')
     }
   }
 })
@@ -76,28 +80,114 @@ test('typing accepts every reading of the same spelling', () => {
   const w = data.words.find((x) => x.latin === 'de' && x.arabic === 'ده')
   assert.equal(check({ kind: 'type', word: w.id, answer: 'de' }, 'da', data), 'right')
 })
-test('finishing a lesson fills the repetition; next step follows', () => {
+test('finishing a topic fills word repetition; reviewing updates streak and today count', () => {
   const s = createStore(null); let now = NOW
-  assert.equal(nextStep(data, s.get(), now).lesson.id, data.lessons[0].id)
   s.update((d) => finishLesson(d, data, data.lessons[0].id, now))
-  assert.equal(nextStep(data, s.get(), now).lesson.id, data.lessons[1].id)
-  s.update((d) => finishLesson(d, data, data.lessons[1].id, now)); now += DAY
-  assert.equal(nextStep(data, s.get(), now).kind, 'review')
+  assert.ok(Object.keys(s.get().cards).every((id) => id.startsWith('k:')))
+  now += DAY
   const list = reviewSession(data, s.get(), now, seeded(4)); assert.ok(list.length > 0 && list.length <= 20)
+  assert.ok(list.every((e) => !['sound', 'glyph', 'build'].includes(e.kind)))
   s.update((d) => list.forEach((e) => answer(d, e.card, 'right', now)))
   assert.equal(stats(data, s.get(), now).streak, 1); assert.equal(stats(data, s.get(), now).today, list.length)
 })
-test('reading list: readable first, and knowing words makes a sentence easier', () => {
-  const s = createStore(null, demoState(data, NOW)), list = readingList(data, s.get())
-  assert.ok(list[0].readable); assert.ok(list.findIndex((x) => !x.readable) > 30); assert.ok(!list.slice(list.findIndex((x) => !x.readable)).some((x) => x.readable))
-  const one = list.find((x) => x.readable && x.sentence.n > 4).sentence, before = difficulty(data, s.get(), one)
-  s.update((d) => one.tokens.forEach((t) => t.w && markKnown(d, t.w, NOW))); assert.ok(difficulty(data, s.get(), one) < before)
+
+test('every passage and sentence is open for an empty state, ordered easiest first; knowing words lowers difficulty', () => {
+  const s = createStore(null)
+  const passages = passageList(data, s.get()), sentences = readingList(data, s.get())
+  assert.equal(passages.length, data.passages.length); assert.equal(sentences.length, data.sentences.length)
+  assert.ok(passages.every((x, i) => !i || passages[i - 1].difficulty <= x.difficulty))
+  assert.ok(sentences.every((x, i) => !i || sentences[i - 1].difficulty <= x.difficulty))
+  const one = sentences.find((x) => x.sentence.n > 4).sentence, before = difficulty(data, s.get(), one)
+  s.update((d) => one.tokens.forEach((t) => t.w && markKnown(d, t.w, NOW)))
+  assert.ok(difficulty(data, s.get(), one) < before)
 })
-test('letter shapes stay joined and routes are parsed', () => {
-  assert.equal(shapes(data.letter('ب')).middle, '\u200dب\u200d'); assert.equal(shapes(data.letter('د')).first, undefined)
-  assert.deepEqual(parseRoute('#/ders/kef'), { screen: 'lesson', id: 'kef' }); assert.deepEqual(parseRoute('#/oku/nes_tn_1'), { screen: 'sentence', id: 'nes_tn_1' })
-  assert.deepEqual(parseRoute('#/yok'), { screen: 'home', id: null }); assert.deepEqual(parseRoute(''), { screen: 'home', id: null })
+
+test('start text: last opened unfinished passage or sentence, otherwise easiest unread passage', () => {
+  const s = empty(), passages = passageList(data, s), sentences = readingList(data, s)
+  const first = startText(data, s)
+  assert.equal(first.kind, 'passage'); assert.equal(first.passage.id, passages[0].passage.id); assert.equal(first.resume, false)
+  // Last opened unfinished passage wins over easiest unread
+  s.lastRead = passageKey(passages[3].passage.id)
+  const resumedPassage = startText(data, s)
+  assert.equal(resumedPassage.kind, 'passage'); assert.equal(resumedPassage.passage.id, passages[3].passage.id); assert.equal(resumedPassage.resume, true)
+  // Once finished, falls back to easiest unread passage
+  s.read[passageKey(passages[3].passage.id)] = NOW
+  assert.equal(startText(data, s).passage.id, passages[0].passage.id); assert.equal(startText(data, s).resume, false)
+  // Last opened unfinished sentence wins over easiest unread passage
+  s.lastRead = sentences[5].sentence.id
+  const resumedSentence = startText(data, s)
+  assert.equal(resumedSentence.kind, 'sentence'); assert.equal(resumedSentence.sentence.id, sentences[5].sentence.id); assert.equal(resumedSentence.resume, true)
+  // Once sentence is finished, falls back to easiest unread passage
+  s.read[sentences[5].sentence.id] = NOW
+  assert.equal(startText(data, s).passage.id, passages[0].passage.id)
+  // Removed or unknown lastRead falls back cleanly
+  s.lastRead = 'parca:yok-boyle-bir-parca'
+  assert.equal(startText(data, s).passage.id, passages[0].passage.id)
+  // When all passages are read, picks easiest unread sentence
+  for (const p of data.passages) s.read[passageKey(p.id)] = NOW
+  const fallbackSentence = startText(data, s)
+  assert.equal(fallbackSentence.kind, 'sentence'); assert.equal(fallbackSentence.sentence.id, sentences[0].sentence.id); assert.equal(fallbackSentence.resume, false)
 })
+
+test('old progress with letter cards and removed lessons loads cleanly, ignores removed items and never deletes them', () => {
+  const wId = data.lessons[0].words[0], sId = data.sentences[0].id, pId = data.passages[0].id
+  const old = {
+    app: 'matbu', version: 1,
+    lessons: { 'ilk-harfler': NOW - 5 * DAY, kef: NOW - 4 * DAY, 'ekler-1': NOW - 2 * DAY },
+    cards: {
+      'h:ا': { box: 1, due: NOW - DAY, seen: 5, wrong: 3, last: NOW - DAY },
+      'h:ك': { box: 0, due: NOW - DAY, seen: 4, wrong: 2, last: NOW - DAY },
+      [`k:${wId}`]: { box: 3, due: NOW - 1000, seen: 6, wrong: 0, last: NOW - DAY },
+    },
+    read: { [sId]: NOW - DAY, [passageKey(pId)]: NOW - DAY },
+    days: { [dayKey(NOW)]: 15 },
+    exams: { 'ilk-harfler': 95, kef: 85, 'eski-cogullar': 90 },
+    settings: { theme: 'dark', size: 1.2, hideLatin: false, goal: 40 },
+  }
+  const st = memory({ [KEY]: JSON.stringify(old) }), store = createStore(st)
+  const state = store.get()
+  assert.equal(store.problem(), null)
+  // Useful data is kept
+  assert.equal(state.settings.theme, 'dark'); assert.equal(state.settings.goal, 40)
+  assert.ok(state.cards[`k:${wId}`]); assert.ok(state.read[sId]); assert.ok(state.read[passageKey(pId)]); assert.equal(state.exams['eski-cogullar'], 90)
+  // Removed letter cards and removed lessons are NOT counted or shown
+  const s = stats(data, state, NOW)
+  assert.equal(s.lessons, 1); assert.equal(s.words, 1); assert.equal(s.wordsKnown, 1); assert.equal(s.due, 1); assert.equal(s.sentences, 1); assert.equal(s.passages, 1); assert.equal(s.today, 15)
+  assert.deepEqual(dueCards(data, state, NOW), [`k:${wId}`])
+  assert.deepEqual(reviewSession(data, state, NOW, seeded(1)).map((e) => e.card), [`k:${wId}`])
+  assert.deepEqual(weakCards(data, state), [])
+  assert.equal(unitList(data, state)[0].done, 1); assert.equal(unitList(data, state)[1].best, 90)
+  // Removed data is NOT deleted from storage even after a new update or backup export
+  store.update((d) => { d.days[dayKey(NOW)] = 16 })
+  const saved = JSON.parse(st.m[KEY])
+  assert.ok(saved.cards['h:ا'] && saved.cards['h:ك'] && saved.lessons['ilk-harfler'] && saved.lessons.kef && saved.exams.kef === 85)
+  // Importing old backup into a fresh store preserves everything
+  const fresh = createStore(memory())
+  assert.equal(fresh.importText(JSON.stringify(old)), true)
+  assert.ok(fresh.get().cards['h:ا'] && fresh.get().cards[`k:${wId}`] && fresh.get().lessons['ilk-harfler'])
+})
+
+test('routes and old addresses map to sensible screens', () => {
+  assert.deepEqual(parseRoute(''), { screen: 'reader', id: null })
+  assert.deepEqual(parseRoute('#/'), { screen: 'reader', id: null })
+  assert.deepEqual(parseRoute('#/oku'), { screen: 'reader', id: null })
+  assert.deepEqual(parseRoute('#/oku/nes_tn_1'), { screen: 'sentence', id: 'nes_tn_1' })
+  assert.deepEqual(parseRoute('#/parca/kulube'), { screen: 'passage', id: 'kulube' })
+  assert.deepEqual(parseRoute('#/parca'), { screen: 'reader', id: null })
+  assert.deepEqual(parseRoute('#/konular'), { screen: 'topics', id: null })
+  assert.deepEqual(parseRoute('#/ders/ekler-1'), { screen: 'lesson', id: 'ekler-1' })
+  assert.deepEqual(parseRoute('#/dersler'), { screen: 'topics', id: null })
+  assert.deepEqual(parseRoute('#/harfler'), { screen: 'topics', id: null })
+  assert.deepEqual(parseRoute('#/harfler/%D8%A7'), { screen: 'topics', id: null })
+  assert.deepEqual(parseRoute('#/ciz'), { screen: 'practice', id: null })
+  assert.deepEqual(parseRoute('#/ciz/%D8%A7'), { screen: 'practice', id: null })
+  assert.deepEqual(parseRoute('#/eslestir'), { screen: 'practice', id: null })
+  assert.deepEqual(parseRoute('#/calis/harf'), { screen: 'practice', id: null })
+  assert.deepEqual(parseRoute('#/rehber'), { screen: 'topics', id: null })
+  assert.deepEqual(parseRoute('#/rehber/rakamlar'), { screen: 'guide', id: 'rakamlar' })
+  assert.deepEqual(parseRoute('#/yok'), { screen: 'reader', id: null })
+})
+
 test('passages: sentences exist, questions have one answer, finishing is counted apart from sentences', () => {
   assert.ok(data.passages.length >= 12); assert.equal(new Set(data.passages.map((p) => p.id)).size, data.passages.length)
   for (const p of data.passages) {
@@ -105,9 +195,10 @@ test('passages: sentences exist, questions have one answer, finishing is counted
     for (const q of p.quiz) { assert.equal(new Set(q.options).size, 3, q.q); assert.equal(q.answer, 0); assert.ok(q.why) }
   }
   const s = createStore(null), before = stats(data, s.get(), NOW); s.update((d) => { d.read[passageKey(data.passages[0].id)] = NOW })
-  const after = stats(data, s.get(), NOW); assert.equal(after.sentences, before.sentences); assert.equal(after.passages, 1); assert.ok(passageList(data, s.get())[0].done)
-  assert.deepEqual(parseRoute('#/parca/kulube'), { screen: 'passage', id: 'kulube' }); assert.equal(parseRoute('#/parca').screen, 'reader')
+  const after = stats(data, s.get(), NOW); assert.equal(after.sentences, before.sentences); assert.equal(after.passages, 1)
+  assert.ok(passageList(data, s.get()).find((x) => x.passage.id === data.passages[0].id).done)
 })
+
 test('every sentence has a reading and help, every lesson word a meaning', () => {
   for (const s of data.sentences) { assert.ok(s.latin.length > 5, s.id); assert.ok(s.modern || s.same, s.id) }
   for (const l of data.lessons) for (const id of l.words) assert.ok(data.word(id).meaning, id)
@@ -115,9 +206,8 @@ test('every sentence has a reading and help, every lesson word a meaning', () =>
 
 test('a saved card whose word left the app is not counted as waiting', () => {
   const s = createStore(null)
-  s.update((d) => { for (const l of data.lessons) d.lessons[l.id] = NOW; d.cards['k:gone~x'] = { ...newCard(NOW), due: NOW - DAY } })
+  s.update((d) => { d.cards['k:gone~x'] = { ...newCard(NOW), due: NOW - DAY } })
   assert.equal(stats(data, s.get(), NOW).due, 0); assert.equal(stats(data, s.get(), NOW).words, 0)
-  assert.notEqual(nextStep(data, s.get(), NOW).kind, 'review')
   assert.equal(reviewSession(data, s.get(), NOW, seeded(1)).length, 0)
 })
 
@@ -135,23 +225,30 @@ test('meaning questions have one right answer and count on the card of the word'
   }
   assert.ok(asked > 300)
 })
+
 test('an old word at box 2 is asked for its meaning in the review', () => {
-  const id = data.lessons.find((l) => l.meanings).words[0], s = after27(); s.cards[`k:${id}`] = { box: 2, due: NOW - 1, seen: 3, wrong: 0, last: 1 }
+  const id = data.lessons.find((l) => l.meanings).words[0], s = empty()
+  s.cards[`k:${id}`] = { box: 2, due: NOW - 1, seen: 3, wrong: 0, last: 1 }
   const [e] = reviewSession(data, s, NOW, seeded(2)); assert.equal(e.kind, 'quiz'); assert.equal(e.card, `k:${id}`)
 })
-function after27() { const s = empty(); for (const l of data.lessons) s.lessons[l.id] = 1; return s }
+
 test('a corrected reading keeps its card', () => {
   const [from, to] = Object.entries(data.report.renamed)[0], s = empty(); s.cards[`k:${from}`] = newCard(NOW)
   assert.ok(!data.word(from) && data.word(to)); assert.ok(moveCards(s, data.report.renamed)); assert.deepEqual(Object.keys(s.cards), [`k:${to}`]); assert.ok(!moveCards(s, data.report.renamed))
 })
+
 test('a backup brings its settings to a new phone only; blocked storage stays blocked', () => {
   const old = empty(); old.settings.goal = 40; old.cards.x = newCard(NOW)
   const used = empty(); used.cards.y = newCard(NOW)
   assert.equal(mergeStates(empty(), old).settings.goal, 40); assert.equal(mergeStates(used, old).settings.goal, used.settings.goal)
   const no = () => { throw new Error('no') }, s = createStore({ getItem: no, setItem: no }); s.update((d) => { d.read.a = 1 }); assert.equal(s.problem(), 'blocked')
 })
-test('the streak counts calendar days', () => {
+
+test('the streak counts calendar days and demo works for ordinary and finished progress', () => {
   const s = empty(), at = new Date(2026, 9, 25, 23, 30)
   for (const back of [0, 1, 2, 4]) s.days[dayKey(new Date(2026, 9, 25 - back, 12))] = 5
   assert.equal(stats(data, s, +at).streak, 3); assert.equal(stats(data, s, +new Date(2026, 9, 26, 0, 10)).streak, 3)
+  const mid = demoState(data, NOW, 5), done = demoState(data, NOW, 27)
+  assert.equal(stats(data, mid, NOW).lessons, 5); assert.ok(stats(data, mid, NOW).due > 0); assert.ok(startText(data, mid).resume)
+  assert.equal(stats(data, done, NOW).lessons, data.lessons.length); assert.equal(stats(data, done, NOW).passages, data.passages.length)
 })

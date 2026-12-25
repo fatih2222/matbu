@@ -15,20 +15,21 @@ const code = [...walk('js'), ...walk('scripts'), ...walk('tests'), ...(existsSyn
 for (const f of code) { const r = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' }); if (r.status) bad(`${f}: ${r.stderr.split('\n').slice(0, 5).join(' ')}`) }
 
 const json = (n) => JSON.parse(readFileSync(`data/app/${n}.json`, 'utf8'))
-const [L, lessons, words, sentences] = ['letters', 'lessons', 'words', 'sentences'].map(json)
+const [lessons, words, sentences] = ['lessons', 'words', 'sentences'].map(json)
 const W = new Map(words.map((w) => [w.id, w]))
 if (W.size !== words.length) bad('duplicate word ids')
-const seen = new Set()
+const usedWords = new Set()
 for (const l of lessons) {
-  l.letters.forEach((c) => seen.add(c))
   if (!l.cards.length || !l.quiz.length || l.words.length < 4) bad(`lesson ${l.id}: too little content`)
   if (new Set(l.words).size !== l.words.length) bad(`lesson ${l.id}: repeated word`)
-  for (const id of l.words) { const w = W.get(id); if (!w) bad(`lesson ${l.id}: unknown word ${id}`); else if (w.stage > l.n - 1) bad(`lesson ${l.id}: ${w.latin} uses untaught letters`) }
+  for (const id of l.words) {
+    if (!W.has(id)) bad(`lesson ${l.id}: unknown word ${id}`)
+    else if (usedWords.has(id)) bad(`lesson ${l.id}: word ${id} used in another lesson`)
+    usedWords.add(id)
+  }
   for (const c of [l, ...l.cards]) if (c.title.includes('[[')) bad(`lesson ${l.id}: Arabic letters in the title "${c.title}"`) // titles are shown as plain text
   for (const q of l.quiz) if (new Set(q.options).size !== q.options.length || q.answer !== 0) bad(`lesson ${l.id}: quiz options`)
 }
-for (const l of L) if (!seen.has(l.ch)) bad(`letter ${l.ch} is never taught`)
-if (seen.size !== L.length) bad('a lesson teaches a letter that has no description')
 const spellings = new Set(JSON.parse(readFileSync('data/corrections.json', 'utf8')).spellings) // checked by hand
 for (const w of words) if (w.pos !== 'PHRASE' && !spellings.has(w.arabic) && !plausible(w.latin, w.arabic)) bad(`word ${w.latin} = ${w.arabic}: spelling does not fit`)
 for (const s of sentences) for (const t of s.tokens) if (!t.p && (!t.a || !t.l || (t.w && !W.has(t.w)))) bad(`sentence ${s.id}: broken token`)

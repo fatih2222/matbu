@@ -15,9 +15,9 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const server = http.createServer((q, s) => {
   const u = new URL(q.url, 'http://x')
   if (u.pathname === '/__frame') { // headless Edge refuses narrow windows, so the phone is a frame
-    const [, route, clicks = []] = list[+u.searchParams.get('i')]
+    const [, route, clicks = [], query = '?demo=1'] = list[+u.searchParams.get('i')]
     s.setHeader('content-type', 'text/html')
-    return s.end(`<body style="margin:0"><iframe id="f" style="border:0;width:${W}px;height:${H}px" src="/index.html?demo=20${route}"></iframe><script>
+    return s.end(`<body style="margin:0"><iframe id="f" style="border:0;width:${W}px;height:${H}px" src="/index.html${query}${route}"></iframe><script>
       const clicks=${JSON.stringify(clicks)},f=document.getElementById('f');let n=0
       const go=()=>{const d=f.contentDocument;if(!d.querySelector('#app .bar'))return setTimeout(go,50);if(n>=clicks.length)return;const b=d.querySelector(clicks[n]);if(b){b.click();n++}setTimeout(go,150)};f.onload=go</script>`)
   }

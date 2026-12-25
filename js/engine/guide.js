@@ -70,7 +70,7 @@ export const TOPICS = [
       { a: 'ا ن · · ا ·', r: '“in-i-â-”', ex: [['انقلاب', 'inkılap', 'devrim']] },
       { a: 'ا س ت · · ا ·', r: '“isti-â-”', ex: [['استقلال', 'istiklal', 'bağımsızlık']] },
     ] },
-    { p: 'Kalıplardaki her nokta bir kök harfin yerini gösterir. 21-25. derslerde bunların alıştırmaları var.' },
+    { p: 'Kalıplardaki her nokta bir kök harfin yerini gösterir. Eski kelime kalıpları konularında bunların alıştırmaları var.' },
   ] },
   { id: 'farsca', title: 'Farsça ekler', about: 'Başa ve sona gelen parçalar', parts: [
     { p: 'Farsça ekler kelimenin başına ya da sonuna gelir ve anlamı hep aynı yönde değiştirir.' },

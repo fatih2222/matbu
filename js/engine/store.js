@@ -1,11 +1,11 @@
 // The learner's progress: one JSON value in localStorage, the previous good value beside it.
 export const KEY = 'matbu.progress', BACKUP = 'matbu.progress.previous', VERSION = 1
 
-export const empty = () => ({ app: 'matbu', version: VERSION, lessons: {}, cards: {}, read: {}, days: {}, exams: {}, settings: { theme: 'auto', size: 1, hideLatin: true, goal: 20 } })
+export const empty = () => ({ app: 'matbu', version: VERSION, lessons: {}, cards: {}, read: {}, days: {}, exams: {}, lastRead: null, settings: { theme: 'auto', size: 1, hideLatin: true, goal: 20 } })
 const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x)
 const num = (x) => Number.isFinite(x)
 
-/** Returns a clean state, or null when the value is not a Matbu progress file. Unknown and broken entries are dropped. */
+/** Returns a clean state, or null when the value is not a Matbu progress file. Unknown and broken entries are dropped; old letter/lesson keys stay untouched. */
 export function parseState(value) {
   let v = value
   if (typeof v === 'string') { try { v = JSON.parse(v) } catch { return null } }
@@ -13,6 +13,7 @@ export function parseState(value) {
   const s = empty()
   for (const [id, c] of Object.entries(obj(v.cards) ? v.cards : {})) if (obj(c) && [c.box, c.due, c.seen, c.wrong, c.last].every(num)) s.cards[id] = { box: Math.min(6, Math.max(0, Math.round(c.box))), due: c.due, seen: c.seen, wrong: c.wrong, last: c.last }
   for (const k of ['lessons', 'read', 'days', 'exams']) for (const [id, x] of Object.entries(obj(v[k]) ? v[k] : {})) if (num(x)) s[k][id] = x
+  if (typeof v.lastRead === 'string' && v.lastRead && v.lastRead.length < 120) s.lastRead = v.lastRead
   if (obj(v.settings)) {
     if (['auto', 'light', 'dark'].includes(v.settings.theme)) s.settings.theme = v.settings.theme
     if (num(v.settings.size)) s.settings.size = Math.min(1.6, Math.max(0.8, v.settings.size))
@@ -27,6 +28,7 @@ export function mergeStates(a, b) {
   const s = structuredClone(a)
   for (const [id, c] of Object.entries(b.cards)) if (!s.cards[id] || c.last > s.cards[id].last) s.cards[id] = c
   for (const k of ['lessons', 'read', 'days', 'exams']) for (const [id, x] of Object.entries(b[k])) s[k][id] = Math.max(x, s[k][id] || 0)
+  s.lastRead ||= b.lastRead || null
   if (!Object.keys(a.cards).length && !Object.keys(a.read).length) s.settings = structuredClone(b.settings) // a new phone
   return s
 }

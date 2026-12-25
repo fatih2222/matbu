@@ -2,6 +2,8 @@ import { loadData } from './engine/data.js'
 import { createStore, KEY } from './engine/store.js'
 import { demoState } from './engine/demo.js'
 import { moveCards } from './engine/progress.js'
+import { units } from './engine/course.js'
+import { TOPICS } from './engine/guide.js'
 import { parseRoute } from './engine/router.js'
 import { esc, icon } from './ui/dom.js'
 import * as learn from './ui/learn.js'
@@ -12,12 +14,20 @@ import { dictionary, entry } from './ui/dictionary.js'
 import { progress } from './ui/progress.js'
 import { guide } from './ui/guide.js'
 import { mytext } from './ui/mytext.js'
-import { trace } from './ui/trace.js'
-import { match } from './ui/match.js'
 
 const root = document.getElementById('app'), tabs = document.getElementById('tabs')
-const SCREENS = { home: learn.home, lessons: learn.lessons, lesson: learn.lesson, review: learn.review, letters: learn.letters, reader: read.list, sentence: read.sentence, passage: read.passage, settings, sources, practice, drill, exam, dictionary, entry, progress, guide, mytext, trace, match }
-const TABS = [['#/', 'home', 'Bugün', ['home', 'progress', 'settings', 'sources']], ['#/dersler', 'lessons', 'Dersler', ['lessons', 'letters', 'exam']], ['#/calis', 'practice', 'Çalış', ['practice', 'drill', 'review', 'trace', 'match']], ['#/oku', 'reader', 'Oku', ['reader', 'mytext']], ['#/sozluk', 'dictionary', 'Sözlük', ['dictionary', 'entry', 'guide']]]
+const SCREENS = {
+  reader: read.list, sentence: read.sentence, passage: read.passage, mytext,
+  practice, drill, review: learn.review,
+  topics: learn.topics, lesson: learn.lesson, exam, guide,
+  dictionary, entry, progress, settings, sources,
+}
+const TABS = [
+  ['#/', 'reader', 'Oku', ['reader', 'mytext', 'progress', 'settings', 'sources']],
+  ['#/calis', 'practice', 'Çalış', ['practice', 'drill', 'review']],
+  ['#/konular', 'lessons', 'Konular', ['topics', 'exam', 'guide']],
+  ['#/sozluk', 'dictionary', 'Sözlük', ['dictionary', 'entry']],
+]
 const demo = new URLSearchParams(location.search).has('demo')
 let data, store, cleanup
 
@@ -28,7 +38,10 @@ function applySettings() {
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(el).getPropertyValue('--paper').trim()
 }
 function render() {
-  const { screen, id } = parseRoute(location.hash)
+  let { screen, id } = parseRoute(location.hash)
+  if (screen === 'lesson' && !data.lesson(id)) { screen = 'topics'; id = null }
+  if (screen === 'exam' && !units(data).some((u) => u.id === id)) { screen = 'topics'; id = null }
+  if (screen === 'guide' && id !== 'sayi-calis' && !TOPICS.some((t) => t.id === id)) { screen = 'topics'; id = null }
   cleanup?.(); cleanup = null; root.onclick = null
   document.body.className = `${['lesson', 'sentence', 'passage'].includes(screen) ? 'focus' : ''} ${['sentence', 'passage'].includes(screen) ? 'reading' : ''}`
   tabs.innerHTML = TABS.map(([href, i, label, on]) => `<a href="${href}" ${on.includes(screen) ? 'aria-current="page"' : ''}><span class="tab-i">${icon(i)}</span><span>${label}</span></a>`).join('')
@@ -37,7 +50,7 @@ function render() {
 }
 /** Back from the background: the day may have changed. Only screens without half-done work. */
 function refresh() {
-  if (document.hidden || !['home', 'practice', 'progress'].includes(parseRoute(location.hash).screen)) return
+  if (document.hidden || !['reader', 'practice', 'progress'].includes(parseRoute(location.hash).screen)) return
   const y = scrollY; render(); scrollTo(0, y)
 }
 function fail(title) {
@@ -46,7 +59,8 @@ function fail(title) {
 }
 try {
   data = await loadData()
-  store = demo ? createStore(null, demoState(data, Date.now(), Math.max(14, +new URLSearchParams(location.search).get('demo') || 0))) : createStore(safeStorage())
+  const n = +new URLSearchParams(location.search).get('demo')
+  store = demo ? createStore(null, demoState(data, Date.now(), n > 1 ? n : 5)) : createStore(safeStorage())
   if (Object.keys(data.report.renamed || {}).some((id) => store.get().cards[`k:${id}`])) store.update((d) => moveCards(d, data.report.renamed))
   applySettings(); render()
   addEventListener('hashchange', render)

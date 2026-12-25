@@ -4,13 +4,11 @@ export const ar = (text, cls = '') => `<span class="ar ${cls}" lang="ota" dir="r
 /** Lesson text: [[...]] is Arabic script. */
 export const rich = (s) => s.split(/(\[\[.*?\]\])/).map((p) => p.startsWith('[[') ? ar(p.slice(2, -2)) : esc(p)).join('')
 const PATHS = {
-  home: 'M3.5 11.5L12 4l8.5 7.5V20a1 1 0 01-1 1H4.5a1 1 0 01-1-1z M9.5 21v-6.5h5V21',
   lessons: 'M4 5.5A1.5 1.5 0 015.5 4H10a2 2 0 012 2v14a2 2 0 00-2-2H5.5A1.5 1.5 0 014 16.5z M20 5.5A1.5 1.5 0 0018.5 4H14a2 2 0 00-2 2v14a2 2 0 012-2h4.5a1.5 1.5 0 001.5-1.5z',
   review: 'M20 12a8 8 0 11-2.5-5.8 M20 4v4.5h-4.5',
   reader: 'M5.5 3.5h13A1.5 1.5 0 0120 5v14a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 19V5a1.5 1.5 0 011.5-1.5z M8.5 8.5h7 M8.5 12h7 M8.5 15.5h4',
   practice: 'M12 4a8 8 0 100 16 8 8 0 000-16z M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z',
   dictionary: 'M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13z M15.5 15.5L20 20',
-  chart: 'M5 20v-7 M12 20V5 M19 20v-11',
   settings: 'M4 7h9 M17 7h3 M4 17h3 M11 17h9 M15 5v4 M9 15v4',
   close: 'M6 6l12 12 M18 6L6 18',
   back: 'M15 5l-7 7 7 7',
