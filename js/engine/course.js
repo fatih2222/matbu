@@ -7,7 +7,7 @@ import { lineSession, readyLines } from './lines.js'
 
 /** Each group runs from its first lesson to the first lesson of the next one. */
 const UNITS = [
-  ['ekler-1', 'Ekler ve tamlamalar', 'Ekler, izafet, Arapça kelimeler ve metne geçiş'],
+  ['ekler-1', 'Ekler ve tamlamalar', 'Ekler, izafet ve Arapça kelimeler'],
   ['eski-cogullar', 'Eski kelime kalıpları', 'Eski kelimeleri kalıbından tanıma'],
 ]
 const PASS = 80

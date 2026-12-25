@@ -21,6 +21,9 @@ export function cleanArabic(raw, latin) {
   return a
 }
 
+/** Pieces the corpus splits off are joined as the print has them: the izafet hemze sits on the he (نقطه ء -> نقطهٔ), "اجر اى" is one word. */
+const joinIzafet = (a) => a && a.replace(/ه ?ء(?=\s|$)/g, 'هٔ').replace(/ر اى$/, 'راى')
+
 export function readCorpus() {
   const out = []
   for (const part of ['train', 'test']) for (const block of readFileSync(new URL(`../data/source/ota_boun-ud-${part}.conllu`, import.meta.url), 'utf8').replace(/\r/g, '').split(/\n\n+/)) {
@@ -30,7 +33,9 @@ export function readCorpus() {
     for (const line of block.split('\n')) {
       const c = line.split('\t')
       if (!/^\d+$/.test(c[0])) continue
-      tokens.push(c[3] === 'PUNCT' ? { punct: c[1] } : { latin: c[1], arabic: cleanArabic(c[9], c[1]), lemma: c[2], pos: c[3], feats: c[5] === '_' ? '' : c[5] })
+      if (c[3] === 'PUNCT') { tokens.push({ punct: c[1] }); continue }
+      const split = cleanArabic(c[9], c[1]), arabic = joinIzafet(split)
+      tokens.push({ latin: c[1], arabic, ...(split === arabic ? {} : { split }), lemma: c[2], pos: c[3] })
     }
     out.push({ id, latin: block.match(/^# text = (.*)$/m)[1], tokens })
   }

@@ -170,8 +170,8 @@
  {"lemma": "sahip-i kalem", "pos": "PHRASE", "meaning": "kalem sahibi, yazar", "confidence": "high", "source": "model"},
  {"lemma": "Salib-i Ahmer'i", "pos": "PHRASE", "meaning": "Kızılhaç", "confidence": "high", "source": "model"},
  {"lemma": "sana-i bediada", "pos": "PHRASE", "meaning": "güzel sanatlar", "confidence": "high", "source": "model"},
- {"lemma": "sanai-i nefise", "pos": "PHRASE", "meaning": "güzel sanatlar", "confidence": "high", "source": "model"},
- {"lemma": "sanai-i nefiseyi", "pos": "PHRASE", "meaning": "güzel sanatlar", "confidence": "high", "source": "model"},
+ {"lemma": "sanayi-i nefise", "pos": "PHRASE", "meaning": "güzel sanatlar", "confidence": "high", "source": "model"},
+ {"lemma": "sanayi-i nefiseyi", "pos": "PHRASE", "meaning": "güzel sanatlar", "confidence": "high", "source": "model"},
  {"lemma": "sarf-ı mesâi", "pos": "PHRASE", "meaning": "emek harcama", "confidence": "high", "source": "model"},
  {"lemma": "sarf-ı mesâiden", "pos": "PHRASE", "meaning": "emek harcama", "confidence": "high", "source": "model"},
  {"lemma": "servet-i sıhhatin", "pos": "PHRASE", "meaning": "sağlık zenginliği", "confidence": "high", "source": "model"},
@@ -275,7 +275,7 @@
  {"lemma": "Lâkayd", "pos": "NOUN", "meaning": "ilgisiz, umursamaz", "confidence": "high", "source": "model"},
  {"lemma": "lakayt", "pos": "ADJ", "meaning": "ilgisiz, umursamaz", "confidence": "high", "source": "model"},
  {"lemma": "levs", "pos": "NOUN", "meaning": "pislik, kir", "confidence": "high", "source": "model"},
- {"lemma": "liva", "pos": "NOUN", "meaning": "sancak: ilden küçük yönetim bölgesi", "confidence": "high", "source": "model"},
+ {"lemma": "liva", "pos": "NOUN", "meaning": "ilden küçük yönetim bölgesi, sancak", "confidence": "high", "source": "model"},
  {"lemma": "mabet", "pos": "NOUN", "meaning": "tapınak", "confidence": "high", "source": "model"},
  {"lemma": "mademki", "pos": "ADV", "meaning": "değil mi ki", "confidence": "high", "source": "model"},
  {"lemma": "mail", "pos": "ADJ", "meaning": "eğik; eğilimli", "confidence": "high", "source": "model"},
@@ -396,5 +396,9 @@
  {"lemma": "mazîk-i ıztırabın", "pos": "PHRASE", "meaning": "azap veren dar yer", "confidence": "high", "source": "model"},
  {"lemma": "meslek-i hakikîlerini", "pos": "PHRASE", "meaning": "gerçek yolları", "confidence": "high", "source": "model"},
  {"lemma": "sanayi-i bediada", "pos": "PHRASE", "meaning": "güzel sanatlar", "confidence": "high", "source": "model"},
- {"lemma": "ulyâ-yı medeniyete", "pos": "PHRASE", "meaning": "uygarlığın en yükseği", "confidence": "high", "source": "model"}
+ {"lemma": "ulyâ-yı medeniyete", "pos": "PHRASE", "meaning": "uygarlığın en yükseği", "confidence": "high", "source": "model"},
+ {"lemma": "pîr-i marîzin", "pos": "PHRASE", "meaning": "hasta ihtiyar", "confidence": "high", "source": "model"},
+ {"lemma": "ömr-i beşerin", "pos": "PHRASE", "meaning": "insan ömrü", "confidence": "high", "source": "model"},
+ {"lemma": "havlı", "pos": "NOUN", "meaning": "avlu", "confidence": "high", "source": "model"},
+ {"lemma": "küll", "pos": "NOUN", "meaning": "bütün", "confidence": "high", "source": "model"}
 ]

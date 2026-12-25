@@ -32,7 +32,7 @@ export const TOPICS = [
       { a: 'ر', r: '-ar, -er, -ır, -ir…', ex: [['ايدر', 'eder']] },
       { a: 'ه‌جق، ه‌جك', r: '-acak, -ecek', ex: [['اوله‌جق', 'olacak'], ['ايده‌جك', 'edecek']] },
       { a: 'سه', r: '-sa, -se', ex: [['اولسه', 'olsa']] },
-      { a: 'ن', r: '-an, -en', ex: [['ايدن', 'eden'], ['كلن', 'gelen']] },
+      { a: 'ان، ن', r: '-an, -en', ex: [['اولان', 'olan'], ['ياشايان', 'yaşayan'], ['ايدن', 'eden'], ['كلن', 'gelen']], note: 'Kalın kelimede çoğunlukla elifle, ince kelimede yalnız nun' },
       { a: 'ديغى، ديكى', r: '-dığı, -diği, -duğu, -düğü', ex: [['اولديغى', 'olduğu'], ['سوديكى', 'sevdiği']], note: 'Kalın kelimede gayın, ince kelimede kef' },
       { a: 'وب', r: '-ıp, -ip, -up, -üp', ex: [['چيقوب', 'çıkıp'], ['دوروب', 'durup']] },
       { a: 'ه‌رق، ه‌رك', r: '-arak, -erek', ex: [['اوله‌رق', 'olarak'], ['ايده‌رك', 'ederek']] },
@@ -44,7 +44,7 @@ export const TOPICS = [
   ] },
   { id: 'izafet', title: 'İzafet', about: 'Araya giren, çoğu zaman yazılmayan “-i”', parts: [
     { p: 'Farsça tamlamada önce asıl kelime, sonra onu niteleyen gelir. Aradaki -ı ya da -i okunur ama çoğu zaman yazılmaz. Anlamı sondan başa çevir.', ex: [['حقوق مليه', 'hukuk-ı milliye', 'millî haklar'], ['امر واقع', 'emr-i vâki', 'oldubitti'], ['نسل جديد', 'Nesl-i Cedid', 'yeni nesil']] },
-    { h: 'İlk kelime he ile biterse', p: 'Araya küçük bir hemze konabilir. Basımda konmamış da olabilir; ikisi de “-i” okunur.', ex: [['نقطه ء نظرندن', 'nokta-i nazarından', 'bakış açısından'], ['چهره آتى', 'çehre-i âtî', 'geleceğin yüzü']] },
+    { h: 'İlk kelime he ile biterse', p: 'Araya küçük bir hemze konabilir. Basımda konmamış da olabilir; ikisi de “-i” okunur.', ex: [['نقطهٔ نظرندن', 'nokta-i nazarından', 'bakış açısından'], ['چهره آتى', 'çehre-i âtî', 'geleceğin yüzü']] },
     { h: 'İlk kelime elifle biterse', p: 'Bir [[ى]] eklenir, “-yı, -yi” okunur.', ex: [['اداى كين', 'edâ-yı kîn', 'kin dolu tavır']] },
     { h: 'Türkçe ek en sona gelir', p: 'Ek yalnız ikinci kelimeye değil, tamlamanın bütününe aittir.', ex: [['ولايات شرقيه‌نك', 'vilâyât-ı şarkiyenin', 'doğu illerinin']] },
     { h: 'Metinde nasıl çözülür?', list: ['Sondaki Türkçe eki ayır.', 'Yan yana iki eski kelime kaldıysa arasına -ı ya da -i koyup oku.', 'İkinci kelimeyi önce söyleyerek bugünkü Türkçeye çevir.'] },
@@ -113,7 +113,10 @@ export const TOPICS = [
     { h: 'Rumi takvim', p: 'Devlet işlerinde ve gazetelerde kullanıldı. Güneş yılıdır ve yılbaşı 1 Mart’tır. Kabaca 584 eklersin; ocak ve şubat için 585.' },
     { p: '1917’de günler miladi takvime eşitlendi: 15 Şubat 1332’nin ertesi günü 1 Mart 1333 sayıldı. 1334’ten başlayarak yılbaşı da 1 Ocak oldu. Miladi yıla 1926’da geçildi.' },
     { h: 'Hicri takvim', p: 'Ay yılıdır, güneş yılından yaklaşık 11 gün kısadır. Bu yüzden yıl farkı sabit değildir ve bir Hicri yıl genellikle iki miladi yıla yayılır. Buradaki sonuç hesapla bulunur, bir iki gün oynayabilir.' },
-    { h: 'Rumi ay adları', list: ['Teşrinievvel: ekim', 'Teşrinisani: kasım', 'Kânunuevvel: aralık', 'Kânunusani: ocak', 'Öteki aylar bugünkü adlarını taşır.'] },
+    { h: 'Rumi ay adları', rows: [ // spellings: en.wikipedia.org/wiki/Rumi_calendar
+      { a: 'مارت', r: 'Mart' }, { a: 'نيسان', r: 'Nisan' }, { a: 'مايس', r: 'Mayıs' }, { a: 'حزيران', r: 'Haziran' }, { a: 'تموز', r: 'Temmuz' }, { a: 'اغستوس', r: 'Ağustos' }, { a: 'ايلول', r: 'Eylül' },
+      { a: 'تشرين اول', r: 'Teşrinievvel', note: 'Ekim' }, { a: 'تشرين ثانى', r: 'Teşrinisani', note: 'Kasım' }, { a: 'كانون اول', r: 'Kânunuevvel', note: 'Aralık' }, { a: 'كانون ثانى', r: 'Kânunusani', note: 'Ocak' }, { a: 'شباط', r: 'Şubat' },
+    ] },
   ] },
 ]
 

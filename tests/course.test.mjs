@@ -16,7 +16,7 @@ const after = (n) => { const s = empty(); data.lessons.slice(0, n).forEach((l) =
 test('two groups cover every topic once', () => {
   const all = units(data)
   assert.equal(all.length, 2)
-  assert.equal(all[0].lessons.length, 6); assert.equal(all[1].lessons.length, 7)
+  assert.equal(all[0].lessons.length, 5); assert.equal(all[1].lessons.length, 7)
   assert.deepEqual(all.flatMap((u) => u.lessons), data.lessons)
 })
 test('group tests: 20 different questions on their own group, one right answer each, no letter or build exercises', () => {

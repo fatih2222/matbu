@@ -1,33 +1,33 @@
-// The topics. Example words are NOT listed here: scripts/build-data.mjs picks them from the corpus.
-// `pick` narrows the choice for rule lessons (regular expressions on the Latin and the Arabic form).
+// The topics. `pick.words` are hand-picked corpus words (their Latin form); without it scripts/build-data.mjs picks
+// frequent ones (regular expressions on the Latin and the Arabic form). An ending taught on a card has at least two words.
 // In texts, [[...]] marks Arabic script.
 
 const card = (title, body, show) => ({ title, body, ...(show ? { show } : {}) })
 const ask = (q, options, why) => ({ q, options, answer: 0, why }) // the first option is the right one; the app shuffles
 
 export const LESSONS = [
-  { id: 'ekler-1', title: 'Ekler: çoğul ve hâl', pick: { latin: '(l[ae]r|l[ae]r[ıi]|[dt][ae]|[dt][ae]n|[ıiuü]n)$', notPos: 'VERB', min: 3, minLatin: 4, suffixed: true }, cards: [
-    card('Ekler tek kalıpla yazılır', 'Biz “-lar” ve “-ler” diye ayırırız, Osmanlıca ikisini de [[لر]] yazar. Ekin sesi kelimeye uyar, yazısı değişmez.', 'اونلر بونلر'),
-    card('Bulunma ve ayrılma', '“-da, -de” hep [[ده]], “-dan, -den” hep [[دن]] yazılır. “-ta, -tan” diye okunsa da harf dal kalır.', 'يرده بوندن'),
-    card('İlgi eki', '“-ın, -in, -un, -ün, -nın, -nin” sağır kefle biter: [[ك]] ya da [[نك]].', 'بونلرك'),
+  { id: 'ekler-1', title: 'Ekler: çoğul ve hâl', pick: { words: ['kadınlar', 'saatler', 'adamlar', 'yerde', 'yolda', 'bizde', 'güneşten', 'uzaktan', 'eskiden', 'ihtiyarın', 'çocuğun', 'masanın'] }, cards: [
+    card('Ekler tek kalıpla yazılır', 'Biz “-lar” ve “-ler” diye ayırırız, Osmanlıca ikisini de [[لر]] yazar. Ekin sesi kelimeye uyar, yazısı değişmez: [[اونلر]] “onlar”, [[بونلر]] “bunlar”.', 'اونلر بونلر'),
+    card('Bulunma ve ayrılma', '“-da, -de” hep [[ده]], “-dan, -den” hep [[دن]] yazılır. “-ta, -tan” diye okunsa da harf dal kalır: [[يرده]] “yerde”, [[بوندن]] “bundan”.', 'يرده بوندن'),
+    card('İlgi eki', '“-ın, -in, -un, -ün, -nın, -nin” sağır kefle biter: [[ك]] ya da [[نك]]. [[بونلرك]] “bunların”.', 'بونلرك'),
   ], quiz: [ask('“-larda” ekinin yazılışı hangisi?', ['لرده', 'لاردا', 'لردن'], '[[لر]] ve [[ده]] kalıpları arka arkaya gelir.')] },
 
-  { id: 'ekler-2', title: 'Ekler: fiiller', pick: { latin: '([dt][ıiuü]|m[ıiuü]ş|[ıiuü]yor|s[ae]|[dt][ıiuü]m|[dt][ıiuü]l[ae]r)$', pos: 'VERB', min: 4, minLatin: 5 }, cards: [
+  { id: 'ekler-2', title: 'Ekler: fiiller', pick: { words: ['başladı', 'getirdi', 'çıktı', 'okudum', 'gördüm', 'olmuş', 'etmiş', 'ediyor', 'çalışıyor', 'olsa', 'olursa', 'ederse'] }, cards: [
     card('Geçmiş zaman', '“-dı, -di, -du, -dü, -tı…” hep [[دى]] yazılır: [[كلدى]] “geldi”, [[ايتدى]] “etti”. “-dım” ise [[دم]].', 'كلدى ايتدى'),
     card('-miş ve -yor', '“-mış, -miş, -muş, -müş” hep [[مش]], “-yor” [[يور]]: [[اولمش]] “olmuş”, [[ايدييور]] “ediyor”.', 'اولمش ايدييور'),
     card('Şart', '“-sa, -se” [[سه]] yazılır: [[اولسه]] “olsa”.', 'اولسه'),
   ], quiz: [ask('[[كلمش]] nasıl okunur?', ['gelmiş', 'kelimiz', 'gelme'], '[[كل]] gel, [[مش]] -miş.')] },
 
-  { id: 'ekler-3', title: 'Ekler: bağlayan ekler', pick: { latin: '([ae]r[ae]k|[ıiuü]p|[ae]c[ae]k|[dt][ıiuü]ğ[ıiuü]|[dt][ıiuü]r|m[ae][kğ])$', min: 4, minLatin: 5, suffixed: true }, cards: [
-    card('-arak ve -acak', '“-arak” [[ه‌رق]], “-erek” [[ه‌رك]], “-acak” [[ه‌جق]], “-ecek” [[ه‌جك]] yazılır: [[ايده‌جك]] “edecek”. Aradaki [[ه]] sonrakine bağlanmaz.', 'اوله‌رق ايده‌جك'),
+  { id: 'ekler-3', title: 'Ekler: bağlayan ekler', pick: { words: ['olarak', 'ederek', 'gülerek', 'edecek', 'olacak', 'kalacak', 'çıkıp', 'durup', 'başlayıp', 'değildir', 'vardır', 'yoktur'] }, cards: [
+    card('-arak ve -acak', '“-arak” [[ه‌رق]], “-erek” [[ه‌رك]], “-acak” [[ه‌جق]], “-ecek” [[ه‌جك]] yazılır: [[اوله‌رق]] “olarak”, [[ايده‌جك]] “edecek”. Aradaki [[ه]] sonrakine bağlanmaz.', 'اوله‌رق ايده‌جك'),
     card('-ıp', '“-ıp, -ip, -up, -üp” hep [[وب]] yazılır: [[دوروب]] “durup”.', 'دوروب'),
     card('-dır', '“-dır, -dir, -tır…” kısaca [[در]]: [[بودر]] “budur”, [[يوقدر]] “yoktur”.', 'بودر يوقدر'),
   ], quiz: [ask('Sonu [[ه‌رك]] ile biten bir fiili nasıl okursun?', ['-erek', '-ecek', '-erler'], '[[ه‌رك]] -erek, [[ه‌جك]] -ecek.')] },
 
-  { id: 'izafet', title: 'İzafet: “-i” ile bağlanan kelimeler', pick: { phrase: true }, cards: [
+  { id: 'izafet', title: 'İzafet: “-i” ile bağlanan kelimeler', pick: { phrase: true, words: ['nev-i beşer', 'atf-ı nazar', 'vilâyât-ı şarkiye', 'câlib-i hürmet', 'ehemmiyet-i fikriye', 'hakk-ı beka', 'kabil-i tenâvül', 'levha-i inkırâz', 'meclis-i edebi', 'redd-i ilhak', 'sâhib-i âile', 'temîn-i maksat'] }, cards: [
     card('Ters sıralı tamlama', 'Farsça tamlamada önce asıl kelime, sonra niteleyen gelir. “Edebiyat-ı hazıra”: şimdiki edebiyat. Sondan başa çevir.', 'ادبيات حاضرة'),
-    card('-ı ve -i çoğunlukla yazılmaz', 'Aradaki -ı ya da -i okunur ama harfi yoktur. Yan yana duran iki eski kelime görünce izafet olabileceğini düşün.', 'ادبيات'),
-    card('Bazen işareti vardır', 'Ünlüyle biten kelimede küçük bir hemze ya da ye görülebilir: “-i, -yi”.'),
+    card('-ı ve -i çoğunlukla yazılmaz', 'Aradaki -ı ya da -i okunur ama harfi yoktur. Yan yana duran iki eski kelime görünce izafet olabileceğini düşün: [[حقوق مليه]] “hukuk-ı milliye”, millî haklar.', 'حقوق مليه'),
+    card('Bazen işareti vardır', 'Ünlüyle biten kelimede küçük bir hemze ya da ye görülebilir: [[منظرهٔ عموميه]] “manzara-i umumiye”, genel görünüş; [[اداى كين]] “edâ-yı kîn”, kin dolu tavır.', 'منظرهٔ عموميه'),
   ], quiz: [ask('“Lisan-ı Osmanî” ne demektir?', ['Osmanlı dili', 'Dilin Osmanlısı', 'Osmanlı lisesi'], 'Lisan dil, Osmanî Osmanlıya ait: Osmanlı dili.')] },
 
   { id: 'arapca-kelimeler', title: 'Arapça kökenli kelimeler', pick: { arabic: '[عحضظثذ]', min: 3, max: 6 }, cards: [
@@ -36,14 +36,7 @@ export const LESSONS = [
     card('İkiz harf bir kez yazılır', '“Millet” iki l ile söylenir, bir [[ل]] ile yazılır.', 'ملت'),
   ], quiz: [ask('[[ملت]] kelimesinde kaç l yazılıdır?', ['Bir', 'İki', 'Hiç'], 'İkizleşen harf bir kez yazılır.')] },
 
-  { id: 'metne-gecis', title: 'Metne geçiş', pick: { min: 2, minCount: 8 }, cards: [
-    card('Rakamlar soldan sağa', 'Sayılar yazının içinde soldan sağa okunur: [[١٩٠٨]] 1908. [[٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩]]', '١٢٣٤٥٦٧٨٩٠'),
-    card('Noktalama', 'Virgül [[،]] ve soru işareti [[؟]] ters döner. Eski baskılarda noktalama seyrektir.', '، ؟'),
-    card('Kelimeyi bütün gör', 'En sık kelimeleri harf harf değil, bir bakışta tanımaya çalış. Buradaki kelimeler metinlerin en sıkları.', 'بر و بو ايله'),
-  ], quiz: [ask('[[١٩٠٨]] hangi yıldır?', ['1908', '8091', '1809'], 'Rakamlar soldan sağa okunur.')] },
-
-  // Recognising Arabic and Persian words by their pattern. `words` are hand-picked corpus words (their Latin form);
-  // `meanings` also asks what they mean.
+  // Recognising Arabic and Persian words by their pattern. `meanings` also asks what they mean.
   { id: 'eski-cogullar', title: 'Eski çoğullar', meanings: true, pick: { words: ["ma'lumât", 'teşkilât', 'zevât', 'harekât', 'teşrihat', 'teferruât', 'efkâr', 'esbâb', 'ahkâm', 'ahval', 'enzâr', 'ahlaf'] }, cards: [
     card('Sondaki “-at”', 'Arapça kelimelerde [[ات]] “-at” çoğul ekidir, bizim “-lar” gibi. [[معلومات]] “malumat”: bilgiler. [[تشكيلات]] “teşkilat”: kurulan şeyler, örgüt. Her -at çoğul değildir: hayat, hakikat.', 'معلومات تشكيلات'),
     card('İçeriden değişen çoğul', 'Bazı çoğullar ek almaz, kelimenin içi değişir. Fikir [[افكار]] “efkâr” olur, sebep [[اسباب]] “esbap” olur. Baştaki ve sondan bir önceki elif ipucudur.', 'افكار اسباب'),
@@ -86,10 +79,10 @@ export const LESSONS = [
   ], quiz: [ask('[[ناتمام]] “natamam” ne demektir?', ['Tamamlanmamış', 'Çok tamam', 'Tamamlayan'], 'Baştaki na- olumsuz yapar.'),
     ask('[[پدرانه]] “pederane” ne demektir?', ['Babaca', 'Babasız', 'Baba evi'], '-ane eki “gibi, -ca” anlamı verir.')] },
 
-  { id: 'kalip-tamlamalar', title: 'Kalıplaşmış tamlamalar', meanings: true, pick: { phrase: true, words: ['nokta-i nazarından', 'efkâr-ı umumiyesini', 'nazar-ı dikkatinden', 'hukuk-ı milliye', 'manzara-i umumiye', 'emr-i vâki', 'murur-ı zaman', 'şayan-ı takdir', 'sanai-i nefiseyi', 'gayr-i meşru', 'sarf-ı mesâi', 'müdâvele-i efkâr'] }, cards: [
+  { id: 'kalip-tamlamalar', title: 'Kalıplaşmış tamlamalar', meanings: true, pick: { phrase: true, words: ['nokta-i nazarından', 'efkâr-ı umumiyesini', 'nazar-ı dikkatinden', 'hukuk-ı milliye', 'manzara-i umumiye', 'emr-i vâki', 'murur-ı zaman', 'şayan-ı takdir', 'sanayi-i nefiseyi', 'gayr-i meşru', 'sarf-ı mesâi', 'müdâvele-i efkâr'] }, cards: [
     card('Tek kelime gibi öğren', 'Bazı tamlamalar o kadar sık kullanılır ki parçalarını düşünmeye gerek kalmaz. [[افكار عموميه]] “efkâr-ı umumiye”: kamuoyu. [[امر واقع]] “emr-i vaki”: oldubitti.', 'امر واقع'),
     card('“Gayr-i” ve “şayan-ı”', '[[غير]] “-olmayan” demektir: [[غير مشروع]] “gayrimeşru”. [[شايان]] “değer” demektir: [[شايان تقدير]] “şayan-ı takdir”, beğenilmeye değer.', 'غير مشروع'),
-    card('Türkçe ekler sona gelir', 'Tamlamanın bütününe Türkçe ek de eklenir: [[نقطه نظرندن]] “nokta-i nazarından”, bakış açısından. Önce eki ayır, sonra tamlamayı oku.', 'نقطه نظرندن'),
+    card('Türkçe ekler sona gelir', 'Tamlamanın bütününe Türkçe ek de eklenir: [[نقطهٔ نظرندن]] “nokta-i nazarından”, bakış açısından. Önce eki ayır, sonra tamlamayı oku.', 'نقطهٔ نظرندن'),
   ], quiz: [ask('[[امر واقع]] “emr-i vaki” ne demektir?', ['Oldubitti', 'Vakitsiz buyruk', 'Gerçek emir'], 'Emir burada “iş” demektir: olmuş iş, oldubitti.'),
     ask('“Şayan-ı dikkat” ne demek olabilir?', ['Dikkate değer', 'Dikkatsiz', 'Dikkat eden'], 'Şayan “değer, layık” demektir.')] },
 ]

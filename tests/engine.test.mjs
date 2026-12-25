@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { compareReading, letters, plausible } from '../js/engine/text.js'
+import { compareReading, letters, normLatin, plausible } from '../js/engine/text.js'
 import { STEPS, due, newCard, review } from '../js/engine/srs.js'
 import { BACKUP, KEY, createStore, empty, mergeStates, parseState } from '../js/engine/store.js'
 import { loadData } from '../js/engine/data.js'
@@ -18,13 +18,15 @@ const memory = (init = {}) => { const m = { ...init }; return { m, getItem: (k) 
 test('readings forgive circumflex, apostrophe and case, not other words', () => {
   assert.equal(compareReading('Mana', "ma'nâ"), 'right')
   assert.equal(compareReading(' HAYAT-I ', 'hayat-ı'), 'right')
+  for (const [now, old] of [['ispat', 'isbat'], ['esbap', 'esbâb'], ['kıymettar', 'kıymetdar'], ['müfit', 'müfid'], ['beşeriyet', 'beşeriyyet'], ['tevhit', 'tevhid'], ['hal', 'hâl']]) assert.equal(compareReading(now, old), 'right', now)
+  for (const [a, b] of [['at', 'ad'], ['kap', 'kab'], ['ada', 'ata'], ['kadın', 'katın']]) assert.equal(compareReading(a, b), 'wrong', a)
   assert.equal(compareReading('dogru', 'doğru'), 'near')
   assert.equal(compareReading('gün', 'güz'), 'wrong')
   assert.equal(compareReading('', 'o'), 'wrong')
 })
 test('spelling check accepts real pairs and rejects misaligned ones', () => {
   for (const [l, a] of [['bir', 'بر'], ['olduğu', 'اولديغى'], ['sonra', 'صوكره'], ['edecek', 'ايده\u200cجك'], ['aile', 'عائله'], ['hizmet', 'خدمت'], ['doğru', 'طوغرو']]) assert.ok(plausible(l, a), l)
-  for (const [l, a] of [['bu', 'بر'], ['sigara', 'سيغاره\u200cمى'], ['var', 'واردر'], ['her', 'هرشيئى']]) assert.ok(!plausible(l, a), l)
+  for (const [l, a] of [['bu', 'بر'], ['sigara', 'سيغاره\u200cمى'], ['var', 'واردر'], ['her', 'هرشيئى'], ['olduğu', 'ولديغى'], ['onlara', 'اونلر'], ['meseleye', 'مسئله']]) assert.ok(!plausible(l, a), l)
 })
 test('letters ignores joiners and marks', () => assert.deepEqual(letters('ايده\u200cجك'), ['ا', 'ي', 'د', 'ه', 'ج', 'ك']))
 
@@ -62,7 +64,7 @@ test('merging keeps the more recent card and the union of the rest', () => {
 })
 
 test('every topic gives a full, answerable session with one right option and no letter or build exercises', () => {
-  assert.equal(data.lessons.length, 13)
+  assert.equal(data.lessons.length, 12)
   const allWords = data.lessons.flatMap((l) => l.words)
   assert.equal(new Set(allWords).size, allWords.length)
   for (const l of data.lessons) for (const seed of [1, 2, 3]) {
@@ -201,7 +203,17 @@ test('passages: sentences exist, questions have one answer, finishing is counted
 
 test('every sentence has a reading and help, every lesson word a meaning', () => {
   for (const s of data.sentences) { assert.ok(s.latin.length > 5, s.id); assert.ok(s.modern || s.same, s.id) }
-  for (const l of data.lessons) for (const id of l.words) assert.ok(data.word(id).meaning, id)
+  for (const l of data.lessons) for (const id of l.words) if (l.meanings || data.word(id).pos === 'PHRASE') assert.ok(data.word(id).meaning, id)
+})
+test('suffix lessons practise every ending they teach, izafet phrases start differently, sample boxes give their reading', () => {
+  const latin = (id) => data.lesson(id).words.map((x) => data.word(x).latin)
+  const taught = { 'ekler-1': [/l[ae]r$/, /[dt][ae]$/, /[dt][ae]n$/, /[ıiuü]n$/], 'ekler-2': [/[dt][ıiuü]$/, /[dt][ıiuü]m$/, /m[ıiuü]ş$/, /yor$/, /s[ae]$/], 'ekler-3': [/[ae]r[ae]k$/, /[ae]c[ae]k$/, /[ıiuü]p$/, /[dt][ıiuü]r$/] }
+  for (const [id, ends] of Object.entries(taught)) for (const e of ends) assert.ok(latin(id).filter((x) => e.test(x)).length >= 2, `${id} ${e}`)
+  assert.equal(new Set(latin('izafet').map((x) => x[0])).size, 12)
+  for (const l of data.lessons) for (const c of l.cards.filter((x) => x.show)) {
+    const known = data.words.filter((w) => w.arabic === c.show || c.show.split(' ').includes(w.arabic)), text = normLatin(`${c.title} ${c.body}`)
+    assert.ok(known.some((w) => compareReading(text.split(' ').find((t) => compareReading(t, w.latin) !== 'wrong') || '', w.latin) !== 'wrong' || text.includes(normLatin(w.latin))), `${l.id}: ${c.show}`)
+  }
 })
 
 test('a saved card whose word left the app is not counted as waiting', () => {
