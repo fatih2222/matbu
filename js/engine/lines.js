@@ -1,7 +1,6 @@
 // Reading short printed lines: 3-6 neighbouring words of a corpus sentence, never invented text.
 // Lines are cut from the loaded sentences, so a content update needs no extra data file. Kinds:
 //   line { line, options[], answer }      a line -> its reading; each wrong option differs in one look-alike word
-//   find { line, latin, word, answer }    a Latin word -> tap it in the line (answer: its position)
 //   gap  { line, at, word, answer }       the reading with one word missing -> type that word
 // exercises.js checks the answers. `line` is { id, sid, from, tokens }.
 import { compareReading, letters, normLatin, plausible } from './text.js'
@@ -10,7 +9,8 @@ import { isKnown } from './srs.js'
 
 const MIN = 3, MAX = 6
 // A line does not start or end with a word that belongs to its neighbour (nor end inside an izafet phrase).
-const NO_START = new Set(['de', 'da', 'ki', 'mi', 'mı', 'ile', 've']), NO_END = new Set(['ve', 'bir', 'o', 'bu'])
+const NO_START = new Set(['de', 'da', 'ki', 'mi', 'mı', 'mu', 'mü', 'ile', 've', 'kadar', 'gibi', 'için', 'sonra', 'evvel', 'önce', 'göre', 'karşı', 'doğru', 'beri', 'dolayı', 'rağmen', 'üzere', 'üzre', 'dair', 'ait', 'başka', 'itibaren', 'dek', 'değin', 'diye', 'binaen', 'nazaran', 'mukabil'])
+const NO_END = new Set(['ve', 'bir', 'o', 'bu'])
 const cache = new WeakMap()
 /** All lines. A line stops at punctuation and at a word whose print is doubtful. */
 export function allLines(data) {
@@ -61,7 +61,7 @@ export function lookalikes(data, token, max = 6) {
     .map((x) => [lookDistance(token.a, x.arabic) + (x.pos === w.pos ? 0 : 0.3), x])
     .filter(([d]) => d > 0 && d <= Math.max(1.3, size * 0.45)).sort((a, b) => a[0] - b[0] || b[1].count - a[1].count)
   const out = []
-  for (const [d, x] of near) { if (out.length === max || (out.length && d > out.best + 0.4)) break; if (!fits(data, x.latin, token.a)) { out.best ??= d; out.push(x) } }
+  for (const [d, x] of near) { if (out.length === max || (out.length && d > out.best + 0.4)) break; if (compareReading(x.latin, token.l) === 'wrong' && !fits(data, x.latin, token.a)) { out.best ??= d; out.push(x) } }
   return out
 }
 const sameCase = (word, like) => /^\p{Lu}/u.test(like) ? word[0].toLocaleUpperCase('tr') + word.slice(1) : word
@@ -81,10 +81,6 @@ export function lineExercise(data, line, rng) {
 }
 /** Positions whose word is worth asking: long enough, and no other word of the line could carry the same reading. */
 const askable = (data, line) => line.tokens.map((_, i) => i).filter((i) => letters(line.tokens[i].a).length > 2 && !line.tokens.some((t, j) => j !== i && fits(data, line.tokens[i].l, t.a)))
-export function findExercise(data, line, rng) {
-  const at = shuffle(askable(data, line), rng)[0]
-  return at === undefined ? null : ex('find', line, { latin: line.tokens[at].l, word: line.tokens[at].w, answer: at })
-}
 /** Only words the learner has met or that are common: vowels are not written, so a rare word cannot be worked out. */
 export function gapExercise(data, line, rng, cards = {}) {
   const fair = (t) => { const w = data.word(t.w); return w.pos !== 'PROPN' && !t.l.includes('-') && (cards[`k:${w.id}`] || w.count >= 3) }
@@ -99,18 +95,20 @@ export function readyLines(data, state) {
     .map((line) => ({ line, ease: line.tokens.reduce((n, t) => n + known(t), 0) / line.tokens.length - line.tokens.length * 0.03 }))
     .sort((a, b) => b.ease - a.ease).map((x) => x.line)
 }
-/** Up to `max` exercises on different sentences: find, then read, then type. A word already in repetition is reviewed too. */
+/** Up to `max` exercises on different sentences: read, then type. A word already in repetition is reviewed too. */
 export function lineSession(data, state, rng, max = 9) {
-  const ready = readyLines(data, state), used = new Set(), out = [[], [], []]
-  const each = Math.ceil(max / 3), pool = shuffle(ready.slice(0, Math.max(60, Math.floor(ready.length / 3))), rng)
+  const ready = readyLines(data, state), used = new Set(), reads = [], gaps = []
+  const wantRead = Math.ceil(max / 2), wantGap = max - wantRead
+  const pool = shuffle(ready.slice(0, Math.max(60, Math.floor(ready.length / 3))), rng)
   for (const line of pool) {
     if (used.has(line.sid)) continue
-    const k = out.findIndex((x) => x.length < each)
-    if (k < 0) break
-    const e = k === 0 ? findExercise(data, line, rng) : k === 1 ? lineExercise(data, line, rng) : gapExercise(data, line, rng, state.cards)
+    if (reads.length >= wantRead && gaps.length >= wantGap) break
+    const needRead = reads.length < wantRead
+    const e = needRead ? lineExercise(data, line, rng) : gapExercise(data, line, rng, state.cards)
     if (!e) continue
     if (e.word && state.cards[`k:${e.word}`]) e.card = `k:${e.word}`
-    used.add(line.sid); out[k].push(e)
+    used.add(line.sid)
+    ;(needRead ? reads : gaps).push(e)
   }
-  return out.flat().slice(0, max)
+  return [...reads, ...gaps]
 }

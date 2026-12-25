@@ -1,18 +1,18 @@
 // Topic groups and their tests, the daily goal, calendar, weak spots and free practice.
 import { isKnown } from './srs.js'
-import { answer, dayKey, finishLesson, lessonDone } from './progress.js'
+import { answer, dayKey, lessonDone } from './progress.js'
 import { meaningExercise, quizExercise, shuffle, wordExercise } from './exercises.js'
 import { numberSession } from './guide.js'
 import { lineSession, readyLines } from './lines.js'
 
 /** Each group runs from its first lesson to the first lesson of the next one. */
 const UNITS = [
-  ['ekler-1', 'Ekler ve tamlamalar', 'Ekler, izafet, Arapça kelimeler ve metne geçiş'],
+  ['ekler-1', 'Ekler ve tamlamalar', 'Ekler, izafet ve Arapça kelimeler'],
   ['eski-cogullar', 'Eski kelime kalıpları', 'Eski kelimeleri kalıbından tanıma'],
 ]
 const PASS = 80
 export function units(data) {
-  const starts = UNITS.map(([id]) => data.lesson(id).n - 1)
+  const starts = UNITS.map(([id]) => data.lessons.findIndex((l) => l.id === id))
   return UNITS.map(([id, title, about], i) => ({ id, n: i + 1, title, about, lessons: data.lessons.slice(starts[i], starts[i + 1]) }))
 }
 /** The group with the learner's state. All groups and tests are freely open. */
@@ -28,25 +28,28 @@ export function examSession(data, unitId, rng, max = 20) {
   if (!u) return []
   const meanings = u.lessons.some((l) => l.meanings), words = shuffle([...new Set(u.lessons.flatMap((l) => l.words))], rng)
   const rules = shuffle(u.lessons.flatMap((l) => l.quiz), rng).slice(0, 4).map((q) => quizExercise(q, rng))
-  const sense = meanings ? words.splice(0, 6).map((id) => meaningExercise(data, id, rng)).filter(Boolean) : []
+  const sense = []
+  if (meanings) for (let i = 0; i < words.length && sense.length < 6; ) {
+    const e = meaningExercise(data, words[i], rng)
+    if (e) { sense.push(e); words.splice(i, 1) } else i++
+  }
   const kinds = ['read', 'spell', 'read', 'type'], rest = words.slice(0, max - rules.length - sense.length).map((id, i) => wordExercise(data, id, rng, kinds[i % 4]))
   return [...rest, ...sense, ...rules]
 }
-/** Saves the best result. Passing also finishes the group's open lessons. Returns { percent, passed, skipped }. */
+/** Saves the best result. Passing marks the group's open lessons done without piling up cards. Returns { percent, passed, skipped }. */
 export function finishExam(draft, data, unitId, right, asked, now) {
   const u = unitList(data, draft).find((x) => x.id === unitId), percent = Math.round(100 * right / asked), passed = percent >= PASS, open = u.lessons.filter((l) => !lessonDone(draft, l.id))
   draft.exams[unitId] = Math.max(percent, draft.exams[unitId] || 0)
   const skipped = passed ? open.length : 0
-  if (skipped) for (const l of open) finishLesson(draft, data, l.id, now)
+  if (skipped) for (const l of open) draft.lessons[l.id] ||= now
   return { percent, passed, skipped }
 }
 
 /** One more thing done today, without touching a card. */
 export const countWork = (draft, now) => { draft.days[dayKey(now)] = (draft.days[dayKey(now)] || 0) + 1 }
-/** Free practice: a mistake counts at once, a right answer moves the card only when it was due. */
+/** Free practice: records the answer on an existing card without advancing it before it is due. */
 export function practise(draft, cardId, grade, now) {
-  const c = cardId && draft.cards[cardId]
-  if (c && (grade === 'wrong' || c.due <= now)) answer(draft, cardId, grade, now); else countWork(draft, now)
+  if (cardId && draft.cards[cardId]) answer(draft, cardId, grade, now); else countWork(draft, now)
 }
 
 const midnight = (now, back) => { const d = new Date(now); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back, 12) }
@@ -63,13 +66,13 @@ export function calendar(state, now, weeks = 5) {
 export const strength = (state, cardId) => { const c = state.cards[cardId]; return !c ? 0 : isKnown(c) ? 3 : c.box >= 1 ? 2 : 1 }
 /** Word cards that go wrong often and are not known yet, the hardest first. Letter cards are ignored. */
 export const weakCards = (data, state) => Object.entries(state.cards)
-  .filter(([id, c]) => id.startsWith('k:') && c.wrong && !isKnown(c) && c.wrong / Math.max(1, c.seen) >= 0.2 && data.word(id.slice(2)))
+  .filter(([id, c]) => id.startsWith('k:') && c.wrong && !isKnown(c) && c.wrong * 3 >= Math.max(1, c.seen) && data.word(id.slice(2)))
   .sort((a, b) => b[1].wrong / Math.max(1, b[1].seen) - a[1].wrong / Math.max(1, a[1].seen) || b[1].wrong - a[1].wrong).map(([id]) => id)
 
 /** What each practice draws from. Frequent words back up a learner with few or no cards. */
 function pools(data, state) {
   const words = Object.keys(state.cards).filter((c) => c.startsWith('k:')).map((c) => data.word(c.slice(2))).filter(Boolean)
-  const asked = (w) => w.old && w.meaning && w.sure !== 'low'
+  const asked = (w) => !!(w.old && w.meaning && w.sure !== 'low')
   const frequent = data.words.filter((w) => !state.cards[`k:${w.id}`] && w.pos !== 'PROPN' && w.pos !== 'PHRASE' && w.count >= 5)
   return { words, frequent, old: words.filter(asked), more: data.words.filter((w) => asked(w) && !state.cards[`k:${w.id}`]) }
 }
@@ -94,6 +97,9 @@ export function practiceSession(data, state, kind, rng, max = 12) {
     const fill = shuffle(p.frequent.slice(0, 120), rng).slice(0, Math.max(0, max - own.length))
     return [...own, ...fill].slice(0, max).map((w) => wordExercise(data, w.id, rng, 'type'))
   }
-  if (kind === 'zor') return weakCards(data, state).slice(0, max).map((id, i) => wordExercise(data, id.slice(2), rng, ['read', 'spell', 'type'][i % 3]))
+  if (kind === 'zor') {
+    const kinds = shuffle(['read', 'spell', 'type'], rng)
+    return shuffle(weakCards(data, state).slice(0, max), rng).map((id, i) => wordExercise(data, id.slice(2), rng, kinds[i % 3]))
+  }
   return []
 }

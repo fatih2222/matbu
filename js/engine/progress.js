@@ -1,5 +1,5 @@
 // What the learner knows and what to read next. `data` is what data.js returns, `state` is store.get().
-import { due, isKnown, newCard, review } from './srs.js'
+import { NEVER, due, isKnown, newCard, review } from './srs.js'
 export const dayKey = (now) => { const d = new Date(now); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 
 export const lessonDone = (state, id) => !!state.lessons[id]
@@ -7,7 +7,14 @@ export const nextLesson = (data, state) => data.lessons.find((l) => !lessonDone(
 
 /** Is this a word card whose word is still in the app? Letter cards and removed words are ignored. */
 const exists = (data) => (id) => id.startsWith('k:') && !!data.word(id.slice(2))
-export const dueCards = (data, state, now) => due(state.cards, now).filter(exists(data))
+const worthRepeating = (w) => !!w && (!!w.old || w.pos === 'PHRASE')
+/** Everyday words dumped into saved progress by an older finishLesson and never reviewed need not be asked again. */
+const staleLessonCard = (data, state, id) => {
+  const c = state.cards[id]
+  if (!c || c.seen > 0 || c.wrong > 0 || worthRepeating(data.word(id.slice(2)))) return false
+  return Object.values(state.lessons).some((t) => c.due === t + 10 * 60e3)
+}
+export const dueCards = (data, state, now) => due(state.cards, now).filter((id) => exists(data)(id) && !staleLessonCard(data, state, id))
 
 /** Corrected readings give a word a new id (report.renamed, old -> new); its card moves along. True when something changed. */
 export function moveCards(state, renamed = {}) {
@@ -21,13 +28,21 @@ export function answer(draft, cardId, grade, now) {
   draft.cards[cardId] = review(draft.cards[cardId] || newCard(now), grade, now)
   draft.days[dayKey(now)] = (draft.days[dayKey(now)] || 0) + 1
 }
-/** Finishing a lesson adds its words to the repetition. */
-export function finishLesson(draft, data, id, now) {
+/** Finishing a lesson adds only words worth repeating (old words, izafet phrases, or words answered wrong). Returns how many were added. */
+export function finishLesson(draft, data, id, now, wrong = []) {
   const l = data.lesson(id)
+  if (!l) return 0
   draft.lessons[id] ||= now
-  for (const x of l.words) draft.cards[`k:${x}`] ||= { ...newCard(now), due: now + 10 * 60e3 }
+  const missed = new Set(wrong)
+  let added = 0
+  for (const x of l.words) {
+    const k = `k:${x}`
+    if (draft.cards[k]) continue
+    if (missed.has(x) || worthRepeating(data.word(x))) { draft.cards[k] = { ...newCard(now), due: now + 10 * 60e3 }; added++ }
+  }
+  return added
 }
-export const markKnown = (draft, wordId, now) => { draft.cards[`k:${wordId}`] = { box: 3, due: now + 7 * 86400e3, seen: 1, wrong: 0, last: now } }
+export const markKnown = (draft, wordId, now) => { draft.cards[`k:${wordId}`] = { box: 3, due: NEVER, seen: 1, wrong: 0, last: now } }
 /** Takes a word out of the repetition. */
 export const removeWord = (draft, wordId) => { delete draft.cards[`k:${wordId}`] }
 export const addWord = (draft, wordId, now) => { draft.cards[`k:${wordId}`] ||= newCard(now) }

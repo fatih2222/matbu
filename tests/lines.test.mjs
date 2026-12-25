@@ -3,21 +3,24 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { loadData } from '../js/engine/data.js'
 import { check, seeded } from '../js/engine/exercises.js'
-import { allLines, lineArabic, lineExercise, lineLatin, lineSession, lookDistance, readyLines } from '../js/engine/lines.js'
+import * as linesMod from '../js/engine/lines.js'
+import { allLines, lineExercise, lineLatin, lineSession, lookDistance, readyLines } from '../js/engine/lines.js'
 import { empty } from '../js/engine/store.js'
 import { newCard } from '../js/engine/srs.js'
-import { compareReading, plausible } from '../js/engine/text.js'
+import { compareReading, normLatin, plausible } from '../js/engine/text.js'
 
 const data = await loadData(async (n) => JSON.parse(readFileSync(new URL(`../data/app/${n}.json`, import.meta.url), 'utf8')))
 const lines = allLines(data)
 
-test('every line is an unbroken, undoubted piece of one sentence', () => {
+test('every line is an unbroken, undoubted piece of one sentence and never starts with a postposition', () => {
   assert.ok(lines.length > 1000); assert.equal(new Set(lines.map((l) => l.id)).size, lines.length)
+  const badStart = new Set(['ve', 'de', 'da', 'kadar', 'gibi', 'için', 'sonra', 'evvel', 'göre', 'karşı', 'doğru', 'beri', 'dolayı', 'rağmen', 'üzere', 'dair'])
   for (const l of lines) {
     const s = data.sentence(l.sid)
     assert.ok(l.tokens.length >= 3 && l.tokens.length <= 6)
     l.tokens.forEach((t, i) => { assert.equal(t, s.tokens[l.from + i]); assert.ok(!t.p && !t.bad && data.word(t.w)) })
-    assert.ok(!/^(ve|de|da) | (ve|bir)$/i.test(lineLatin(l)), lineLatin(l))
+    assert.ok(!badStart.has(normLatin(l.tokens[0].l)), lineLatin(l))
+    assert.ok(!/ (ve|bir)$/i.test(lineLatin(l)), lineLatin(l))
   }
 })
 test('a wrong reading differs in one word, and that word really does not fit the print', () => {
@@ -38,17 +41,18 @@ test('a wrong reading differs in one word, and that word really does not fit the
 test('a dot counts less than another letter', () => {
   assert.equal(lookDistance('بر', 'بر'), 0); assert.ok(lookDistance('بر', 'تر') < lookDistance('بر', 'سر'))
 })
-test('a session is open for an empty state, goes from finding to typing and has one right answer each', () => {
+test('a session is open for an empty state, goes from reading to typing with no find exercises, and has one right answer each', () => {
+  assert.equal('findExercise' in linesMod, false)
   const s = empty()
   assert.equal(readyLines(data, s).length, lines.length)
   for (let seed = 0; seed < 5; seed++) {
-    const list = lineSession(data, s, seeded(seed)), rank = { find: 0, line: 1, gap: 2 }
+    const list = lineSession(data, s, seeded(seed)), rank = { line: 0, gap: 1 }
     assert.equal(list.length, 9)
+    assert.ok(list.every((e) => e.kind === 'line' || e.kind === 'gap'))
     assert.deepEqual(list.map((e) => rank[e.kind]), list.map((e) => rank[e.kind]).sort())
     assert.equal(new Set(list.map((e) => e.line.sid)).size, list.length)
     for (const e of list) {
       assert.equal(check(e, e.answer, data), 'right'); assert.equal(e.card, null)
-      if (e.kind === 'find') { assert.equal(e.line.tokens[e.answer].l, e.latin); e.line.tokens.forEach((t, i) => i !== e.answer && assert.ok(!plausible(e.latin, t.a), lineArabic(e.line))) }
       if (e.kind === 'gap') { assert.equal(check(e, '', data), 'wrong'); assert.equal(compareReading(e.line.tokens[e.at].l, e.answer), 'right') }
     }
   }
