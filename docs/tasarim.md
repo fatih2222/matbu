@@ -41,7 +41,7 @@ Metin kontrastı en az 4.5:1; ölçerken arkadaki ışık (`--glow-1`) da hesaba
 
 ## Simge
 
-`icons/icon.svg`: gece laciverti üstünde üç şekil: okuma lambası, ondan inen ışık, açık kitap. 24 px'te de okunur. `icon-192`, `icon-512`: köşeleri yuvarlak; `icon-180` (iPhone) ve `icon-maskable-512` (Android): zemin kenara kadar, şekiller yuvarlak maskenin içinde.
+`icons/icon.svg`: gece laciverti üstünde üç şekil: baskı silindiri, altından çıkan kâğıt, üstünde چ harfi (Arapçada olmayan bir Osmanlı harfi; kullanıcının isteği). 24 px'te de okunur. `icon-192`, `icon-512`: köşeleri yuvarlak; `icon-180` (iPhone) ve `icon-maskable-512` (Android): zemin kenara kadar, şekiller yuvarlak maskenin içinde.
 
 ## Hareket
 
