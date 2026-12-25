@@ -471,7 +471,7 @@
  {
   "lemma": "cebr",
   "pos": "ADV",
-  "meaning": "zor; cebren: zorla",
+  "meaning": "zorla; cebir: zor",
   "confidence": "high",
   "source": "model"
  },
@@ -744,7 +744,7 @@
  {
   "lemma": "deruh",
   "pos": "NOUN",
-  "meaning": "deruhde etmek: üstlenmek",
+  "meaning": "üstlenme (deruhde etmek: üstlenmek)",
   "confidence": "high",
   "source": "model"
  },
@@ -1465,7 +1465,7 @@
  {
   "lemma": "hây",
   "pos": "NOUN",
-  "meaning": "hây u hûy: gürültü, şamata",
+  "meaning": "gürültü, şamata (hây u hûy)",
   "confidence": "high",
   "source": "model"
  },
@@ -1626,7 +1626,7 @@
  {
   "lemma": "husûle",
   "pos": "NOUN",
-  "meaning": "husule gelmek: ortaya çıkmak",
+  "meaning": "ortaya çıkma (husule gelmek: ortaya çıkmak)",
   "confidence": "high",
   "source": "model"
  },
@@ -1640,7 +1640,7 @@
  {
   "lemma": "hûy",
   "pos": "NOUN",
-  "meaning": "hây u hûy: gürültü, şamata",
+  "meaning": "gürültü, şamata (hây u hûy)",
   "confidence": "high",
   "source": "model"
  },
@@ -2578,7 +2578,7 @@
  {
   "lemma": "meh",
   "pos": "NOUN",
-  "meaning": "mehd: beşik",
+  "meaning": "beşik",
   "confidence": "high",
   "source": "model"
  },
@@ -2669,7 +2669,7 @@
  {
   "lemma": "mesâis",
   "pos": "NOUN",
-  "meaning": "mesai: çalışmalar",
+  "meaning": "çalışmalar, emek",
   "confidence": "high",
   "source": "model"
  },
@@ -2683,7 +2683,7 @@
  {
   "lemma": "meske",
   "pos": "NOUN",
-  "meaning": "mesken: ev",
+  "meaning": "ev",
   "confidence": "high",
   "source": "model"
  },
@@ -2942,7 +2942,7 @@
  {
   "lemma": "mukalli",
   "pos": "NOUN",
-  "meaning": "mukallit: taklitçi",
+  "meaning": "taklitçi",
   "confidence": "high",
   "source": "model"
  },
@@ -3019,7 +3019,7 @@
  {
   "lemma": "muzâfun",
   "pos": "NOUN",
-  "meaning": "muzafun ileyh: tamlayan kelime",
+  "meaning": "tamlayan kelime (muzafun ileyh)",
   "confidence": "high",
   "source": "model"
  },
@@ -3250,7 +3250,7 @@
  {
   "lemma": "mütâlaasınday",
   "pos": "NOUN",
-  "meaning": "mütalaa: düşünce, görüş",
+  "meaning": "düşünce, görüş",
   "confidence": "high",
   "source": "model"
  },
@@ -3264,7 +3264,7 @@
  {
   "lemma": "mütarekenâ",
   "pos": "NOUN",
-  "meaning": "mütarekename: ateşkes belgesi",
+  "meaning": "ateşkes belgesi",
   "confidence": "high",
   "source": "model"
  },
@@ -3320,7 +3320,7 @@
  {
   "lemma": "mütered",
   "pos": "ADJ",
-  "meaning": "mütereddi: soysuzlaşmış",
+  "meaning": "soysuzlaşmış",
   "confidence": "high",
   "source": "model"
  },

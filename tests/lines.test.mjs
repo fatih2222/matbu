@@ -59,6 +59,6 @@ test('a session is open for an empty state, goes from reading to typing with no 
 })
 test('a word in repetition is reviewed by its line, others make no card', () => {
   const s = empty(); for (const l of data.lessons) for (const w of l.words) s.cards[`k:${w}`] = newCard(1)
-  const list = lineSession(data, s, seeded(3))
+  const list = Array.from({ length: 10 }, (_, i) => lineSession(data, s, seeded(i))).flat()
   assert.ok(list.some((e) => e.card)); for (const e of list) assert.ok(!e.card || (s.cards[e.card] && e.card === `k:${e.word}`))
 })

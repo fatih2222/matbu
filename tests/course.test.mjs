@@ -19,14 +19,9 @@ const after = (n) => { const s = empty(); data.lessons.slice(0, n).forEach((l) =
 test('two groups cover every topic once', () => {
   const all = units(data)
   assert.equal(all.length, 2)
-  assert.equal(all[0].lessons.length, data.lesson('metne-gecis') ? 6 : 5); assert.equal(all[1].lessons.length, 7)
+  assert.equal(all[0].lessons.length, 5); assert.equal(all[1].lessons.length, 7)
   assert.ok(!all[0].about.includes('metne geçiş'))
   assert.deepEqual(all.flatMap((u) => u.lessons), data.lessons)
-  // Also works when metne-gecis is removed from lessons
-  const trimmed = { ...data, lessons: data.lessons.filter((l) => l.id !== 'metne-gecis') }
-  const u5 = units(trimmed)
-  assert.equal(u5[0].lessons.length, 5); assert.equal(u5[1].lessons.length, 7)
-  assert.deepEqual(u5.flatMap((u) => u.lessons), trimmed.lessons)
 })
 test('markKnown keeps a word known and out of the queue for good and survives saving', () => {
   const s = empty(), id = data.lessons[0].words[0]
