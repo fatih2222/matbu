@@ -1,0 +1,43 @@
+import { loadData } from './engine/data.js'
+import { createStore, KEY } from './engine/store.js'
+import { demoState } from './engine/demo.js'
+import { parseRoute } from './engine/router.js'
+import { esc, icon } from './ui/dom.js'
+import * as learn from './ui/learn.js'
+import * as read from './ui/read.js'
+import { settings, sources } from './ui/settings.js'
+
+const root = document.getElementById('app'), tabs = document.getElementById('tabs')
+const SCREENS = { home: learn.home, lessons: learn.lessons, lesson: learn.lesson, review: learn.review, letters: learn.letters, reader: read.list, sentence: read.sentence, settings, sources }
+const TABS = [['#/', 'home', 'Bugün', ['home']], ['#/dersler', 'lessons', 'Dersler', ['lessons', 'letters']], ['#/tekrar', 'review', 'Tekrar', ['review']], ['#/oku', 'reader', 'Oku', ['reader']], ['#/ayarlar', 'settings', 'Ayarlar', ['settings', 'sources']]]
+const demo = new URLSearchParams(location.search).has('demo')
+let data, store, cleanup
+
+function applySettings() {
+  const { theme, size } = store.get().settings, el = document.documentElement
+  if (theme === 'auto') delete el.dataset.theme; else el.dataset.theme = theme
+  el.style.setProperty('--size', size)
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(el).getPropertyValue('--paper').trim()
+}
+function render() {
+  const { screen, id } = parseRoute(location.hash)
+  cleanup?.(); cleanup = null; root.onclick = null
+  document.body.className = `${['lesson', 'sentence'].includes(screen) ? 'focus' : ''} ${screen === 'sentence' ? 'reading' : ''}`
+  tabs.innerHTML = `<span class="brand">Matbu</span>${TABS.map(([href, i, label, on]) => `<a href="${href}" ${on.includes(screen) ? 'aria-current="page"' : ''}>${icon(i)}${label}</a>`).join('')}`
+  try { cleanup = SCREENS[screen](root, { data, store, id, applySettings }) || null } catch (e) { console.error(e); fail('Bu ekran açılamadı.') }
+  scrollTo(0, 0); if (document.activeElement === document.body) root.focus({ preventScroll: true })
+}
+function fail(title) {
+  root.innerHTML = `<div class="error"><h2>${esc(title)}</h2><p>Sayfayı yenilemeyi dene. Çalışman cihazında kayıtlı, kaybolmadı.</p><button class="btn">Yeniden dene</button></div>`
+  root.querySelector('button').onclick = () => location.reload()
+}
+try {
+  data = await loadData()
+  store = demo ? createStore(null, demoState(data, Date.now())) : createStore(safeStorage())
+  applySettings(); render()
+  addEventListener('hashchange', render)
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings)
+  if (!demo) addEventListener('storage', (e) => { if (e.key === KEY) { store.reload(); applySettings() } })
+} catch (e) { console.error(e); fail('Veriler yüklenemedi.') }
+function safeStorage() { try { return window.localStorage } catch { return { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') } } } }
+if (!demo) { navigator.storage?.persist?.().catch(() => {}); if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {}) }

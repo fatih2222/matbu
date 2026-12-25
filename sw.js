@@ -1,0 +1,17 @@
+// Offline: newest file from the network when it answers in time, otherwise the saved copy.
+const CACHE = 'matbu-1'
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'js/app.js', 'js/ui/dom.js', 'js/ui/session.js', 'js/ui/learn.js', 'js/ui/read.js', 'js/ui/settings.js',
+  'js/engine/data.js', 'js/engine/demo.js', 'js/engine/exercises.js', 'js/engine/progress.js', 'js/engine/router.js', 'js/engine/srs.js', 'js/engine/store.js', 'js/engine/text.js',
+  'data/app/letters.json', 'data/app/lessons.json', 'data/app/words.json', 'data/app/sentences.json', 'data/app/report.json']
+addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => skipWaiting())))
+addEventListener('activate', (e) => e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('matbu-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => clients.claim())))
+addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url)
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE), saved = await cache.match(e.request, { ignoreSearch: true })
+    const fresh = fetch(e.request).then((r) => { if (r.ok) cache.put(url.origin + url.pathname, r.clone()); return r })
+    if (!saved) return fresh
+    return Promise.race([fresh.catch(() => saved), new Promise((r) => setTimeout(() => r(saved), 2500))])
+  })())
+})

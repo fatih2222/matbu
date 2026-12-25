@@ -1,0 +1,1 @@
+{ "name": "Matbu: Osmanlıca okuma", "short_name": "Matbu", "lang": "tr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#F5EFE3", "theme_color": "#F5EFE3", "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

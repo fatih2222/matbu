@@ -36,13 +36,13 @@ const jobs = [
   // Word jobs come after the app itself: they are many, and the app works without them.
   ...words.map((w) => job(`w-${w}`, HYDROM, NEONM, file(w), ['4c-integrate'], { json: true })),
   ...words.map((w) => job(`x-${w}`, NEONM, HYDRO, file(w), [`w-${w}`], { json: true })),
-  job('5a-phone', NEONX, SONNET, 'docs/inceleme-telefon.md', ['4c-integrate']),
+  job('5a-phone', NEON, SONNET, 'docs/inceleme-telefon.md', ['4c-integrate']),
   job('5b-tablet', NEON, SONNET, 'docs/inceleme-tablet.md', ['4c-integrate']),
-  job('5c-content', SONNET, NEONX, 'docs/inceleme-icerik.md', ['4c-integrate']),
-  job('5d-code', NEONX, SONNET, 'docs/inceleme-kod.md', ['4c-integrate']),
-  job('5e-learner', NEONX, SONNET, 'docs/inceleme-ogrenci.md', ['4c-integrate']),
-  job('6-fix', OPUS, NEONX, 'index.html', [...reviews, ...words.map((w) => `x-${w}`)], { check: true }),
-  job('7-final', NEONX, SONNET, 'docs/durum.md', ['6-fix'], { check: true }),
+  job('5c-content', NEONX, SONNET, 'docs/inceleme-icerik.md', ['4c-integrate']),
+  job('5d-code', NEON, SONNET, 'docs/inceleme-kod.md', ['4c-integrate']),
+  job('5e-learner', NEON, SONNET, 'docs/inceleme-ogrenci.md', ['4c-integrate']),
+  job('6-fix', NEONX, SONNET, 'index.html', [...reviews, ...words.map((w) => `x-${w}`)], { check: true }),
+  job('7-final', NEON, SONNET, 'docs/durum.md', ['6-fix'], { check: true }),
 ]
 const pool = (m) => (m.startsWith('gemini') ? 'gemini' : 'claude')
 const blocked = { gemini: 0, claude: 0 }
@@ -169,6 +169,7 @@ async function verify(j) {
 }
 rmSync('.agy/FINISHED', { force: true })
 say('== run started')
+if (existsSync('index.html') && !existsSync('shots')) await shots()
 const problems = []
 const promises = {}
 for (const j of jobs) promises[j.name] = (async () => { // dependencies always stand earlier in the list
