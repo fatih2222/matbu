@@ -4968,5 +4968,61 @@
   "meaning": "sonra gelenler, torunlar",
   "confidence": "high",
   "source": "model"
+ },
+ {
+  "lemma": "dimağiye",
+  "pos": "ADJ",
+  "meaning": "beyinle ilgili",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "hall",
+  "pos": "NOUN",
+  "meaning": "çözme, sorunu giderme",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "seril",
+  "pos": "VERB",
+  "meaning": "serilmek, yayılmak",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "kapan",
+  "pos": "VERB",
+  "meaning": "kapanmak, örtülmek",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şua",
+  "pos": "NOUN",
+  "meaning": "ışın",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "şuara",
+  "pos": "NOUN",
+  "meaning": "şairler",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "felâsife",
+  "pos": "NOUN",
+  "meaning": "filozoflar",
+  "confidence": "high",
+  "source": "model"
+ },
+ {
+  "lemma": "ürkek",
+  "pos": "ADJ",
+  "meaning": "kolay ürken, çekingen",
+  "confidence": "high",
+  "source": "model"
  }
 ]
