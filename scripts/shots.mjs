@@ -32,7 +32,7 @@ const jobs = list.flatMap((x, i) => [false, true].map((dark) => ({ i, dark, out:
 let made = 0
 const take = (j, slot) => new Promise((r) => {
   rmSync(j.out, { force: true })
-  const c = spawn(edge, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--user-data-dir=${path.join(temp, String(slot))}`, `--window-size=${W < 500 ? 500 : W},${H + 100}`, '--virtual-time-budget=5000', ...(j.dark ? ['--blink-settings=preferredColorScheme=0'] : []), `--screenshot=${j.out}`, `http://127.0.0.1:${server.address().port}/__frame?i=${j.i}`], { stdio: 'ignore' })
+  const c = spawn(edge, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--user-data-dir=${path.join(temp, String(slot))}`, `--window-size=${W < 500 ? 500 : W},${H + 100}`, '--virtual-time-budget=5000', `--blink-settings=preferredColorScheme=${j.dark ? 0 : 1}`, `--screenshot=${j.out}`, `http://127.0.0.1:${server.address().port}/__frame?i=${j.i}`], { stdio: 'ignore' })
   const t = setTimeout(() => c.kill(), 30e3); c.on('close', () => { clearTimeout(t); if (existsSync(j.out)) made++; else console.log(`failed: ${j.out}`); r() })
 })
 await Promise.all(Array.from({ length: AT_ONCE }, async (_, slot) => { while (jobs.length) await take(jobs.shift(), slot) }))
