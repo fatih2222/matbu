@@ -1,5 +1,6 @@
 // The learner's own text: split it, look every word up in the corpus words, guess only what a known word plus a known suffix explains.
 import { letters, normLatin, plausible } from './text.js'
+import { dictionaryForm } from './dictionary.js'
 
 export const MAX_TEXT = 5000, MAX_SAVED = 10, TEXTS_KEY = 'matbu.texts'
 const MARK = '\\u0610-\\u061a\\u064b-\\u065f\\u0670\\u06d6-\\u06ed', JOIN = '\\u200c\\u200d'
@@ -195,10 +196,10 @@ function nounIndex(data, exact) {
   }
   return stems
 }
-/** Possible readings of an unknown spelling, the best first: [{ latin, stem, suffix }]. `without` hides one spelling (for measuring). */
+/** Possible readings of an unknown spelling, the best first: [{ latin, stem, root, suffix }]. `stem` is a corpus word, `root` the plain form ('' when unsure). `without` hides one spelling (for measuring). */
 export function guess(data, arabic, without = null) {
   const key = spellKey(arabic), tail = key.replace(/[گڭ]/g, 'ك'), { words, verbs, nouns } = index(data), found = [], other = (w) => spellKey(w.arabic) !== without
-  const add = (latin, stem, suffix, score) => { if (plausible(latin, key)) found.push({ latin, stem, suffix, score: score + Math.min(3, Math.log2(1 + stem.count)) - (suffix.latin === 'DI' ? 2 : 0) }) }
+  const add = (latin, stem, suffix, score) => { if (plausible(latin, key)) found.push({ latin, stem, root: dictionaryForm(stem) || (stem.pos === 'PROPN' ? stem.lemma : ''), suffix, score: score + Math.min(3, Math.log2(1 + stem.count)) - (suffix.latin === 'DI' ? 2 : 0) }) }
   for (const s of SUFFIXES) {
     if (!tail.endsWith(s.ar)) continue
     const rest = key.slice(0, -s.ar.length), size = rest.length * 2, exact = words.exact.get(rest)?.filter(other)
@@ -214,8 +215,8 @@ export function guess(data, arabic, without = null) {
       if (w && fits(isVowel(x.latin.at(-1)))) add(attach(x.latin, s.latin, rest, w.origin !== 'tr'), w, s, size - (x.spelled.has(rest) ? 0.5 : 2))
     }
   }
-  const find = (k) => (verbs.get(verbKey(k)) || []).flatMap((x) => { const w = x.words.find(other); return w ? [{ latin: x.latin, soft: x.soft, drop: x.drop, word: w, seen: x.words.reduce((n, y) => n + (other(y) ? y.count : 0), 0) }] : [] })
-  for (const x of verbForms(key, find)) if (plausible(x.latin, key) && !(key[0] === 'ئ' && 'aıou'.includes(x.latin[0]))) /* ئو is ö, ü */ found.push({ latin: x.latin, stem: x.word, suffix: x.ending, score: x.size * 2 - (x.seen > 40 ? -0.5 : x.cost) + Math.min(3, Math.log2(1 + x.seen)) })
+  const find = (k) => (verbs.get(verbKey(k)) || []).flatMap((x) => { const w = x.words.find(other); return w ? [{ latin: x.latin, soft: x.soft, drop: x.drop, word: w, root: dictionaryForm(w), seen: x.words.reduce((n, y) => n + (other(y) ? y.count : 0), 0) }] : [] })
+  for (const x of verbForms(key, find)) if (plausible(x.latin, key) && !(key[0] === 'ئ' && 'aıou'.includes(x.latin[0]))) /* ئو is ö, ü */ found.push({ latin: x.latin, stem: x.word, root: x.root, suffix: x.ending, score: x.size * 2 - (x.seen > 40 ? -0.5 : x.cost) + Math.min(3, Math.log2(1 + x.seen)) })
   const seen = new Set()
   return found.sort((a, b) => b.score - a.score).filter((g) => { const k = normLatin(g.latin); return !seen.has(k) && seen.add(k) }).slice(0, 2)
 }

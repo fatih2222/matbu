@@ -41,6 +41,9 @@ test('verb forms the corpus lacks: tenses, negation, voice, irregular stems, pri
   assert.deepEqual(guess(data, 'گلدك').map((g) => g.latin), ['geldik', 'geldin']); assert.deepEqual(guess(data, 'ياپدق').map((g) => g.latin), ['yaptık'])
 })
 test('nouns known only from inflected forms carry other suffixes', () => { for (const [ar, latin] of [['باشمه', 'başıma'], ['عسكرلر', 'askerler'], ['پدرم', 'pederim'], ['گوڭلم', 'gönlüm']]) assert.equal(lookUp(data, ar).guesses[0]?.latin, latin) })
+test('a guess names the plain dictionary form, not the inflected corpus word', () => {
+  for (const [ar, root] of [['گيتمشدى', 'gitmek'], ['باشمه', 'baş'], ['ياپيلمشدر', 'yapmak'], ['گوڭلم', 'gönül']]) assert.equal(guess(data, ar)[0].root, root)
+})
 test('long text is cut and stays fast', () => {
   const t = 'كتابلردن قققق '.repeat(2000), t0 = performance.now(), r = analyse(data, t); assert.ok(performance.now() - t0 < 500); assert.ok(r.items.map((x) => x.text).join('').length <= MAX_TEXT)
 })
