@@ -82,7 +82,7 @@ test('typing accepts every reading of the same spelling', () => {
 })
 test('finishing a topic fills word repetition; reviewing updates streak and today count', () => {
   const s = createStore(null); let now = NOW
-  s.update((d) => finishLesson(d, data, data.lessons[0].id, now))
+  s.update((d) => finishLesson(d, data, 'izafet', now))
   assert.ok(Object.keys(s.get().cards).every((id) => id.startsWith('k:')))
   now += DAY
   const list = reviewSession(data, s.get(), now, seeded(4)); assert.ok(list.length > 0 && list.length <= 20)
@@ -156,7 +156,7 @@ test('old progress with letter cards and removed lessons loads cleanly, ignores 
   assert.deepEqual(dueCards(data, state, NOW), [`k:${wId}`])
   assert.deepEqual(reviewSession(data, state, NOW, seeded(1)).map((e) => e.card), [`k:${wId}`])
   assert.deepEqual(weakCards(data, state), [])
-  assert.equal(unitList(data, state)[0].done, 1); assert.equal(unitList(data, state)[1].best, 90)
+  assert.equal(unitList(data, state)[0].done, 1);
   // Removed data is NOT deleted from storage even after a new update or backup export
   store.update((d) => { d.days[dayKey(NOW)] = 16 })
   const saved = JSON.parse(st.m[KEY])

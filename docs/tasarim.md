@@ -45,7 +45,7 @@ Doğru/yanlış geri bildirimi her zaman renk + simge (`✓` / `×`) + metinle v
 - **Dokunsal düğmeler:** Birincil düğmeler, alıştırma seçenekleri (`.opt`) ve satır kelimeleri (`.spots`) alt kenar gölgesiyle fiziksel basılma hissi verir; basıldığında `translateY(1–2px)` ile iner.
 - **Oku (başlangıç ekranı):** Üst çubukta Ayarlar; üst vurgulu devam kartı (kaldığın bitmemiş parça/cümle, yoksa en kolay okunmamış parça), İlerleme'ye giden ince günlük hedef satırı (`.goal-slim`), "Kendi metnin" kartı ve `Parçalar / Cümleler` segmentli geçişi.
 - **Çalış:** Zamanı gelen kelime tekrarı üstte; altında sırayla Rakamlar, Kelime anlamları, Satır okuma, Yazma ve Zorlandıkların. Malzemesi olmayan çalışma boş vaat vermez, nasıl dolacağını tek satırda söyler.
-- **Konular:** İki açılır-kapanır konu bölümü (`Ekler ve tamlamalar`, `Eski kelime kalıpları`, serbestçe seçilebilir) ve sınavları; altında Rehber sayfaları.
+- **Konular:** İki açılır-kapanır konu bölümü (`Ekler ve tamlamalar`, `Eski kelime kalıpları`, serbestçe seçilebilir); altında Rehber sayfaları.
 - **Alıştırmalar ve Geri Bildirim:** Satır sorularında (`.thing.print-strip`, `.spots`) sağdan dikey vurgu çizgili baskı şeridi; cevap sonrası alttan açılan `.feedback` çekmecesi.
 - **Okuyucu ve Kelime Kartı:** Çerçeveli okuma sayfası (`.reader-page`); kelimeye dokununca karartmalı arka plan (`.sheet-backdrop`), üst tutamaklı (`.sheet-handle`) alt sayfa (`.word.open`), dışarı dokunma veya `Escape` ile kapanır.
 - **Sözlük, Rehber, Kendi Metnin, İlerleme, Ayarlar:** Simgeli arama kutusu, sade kelime sayfası, kartlı rehber ve takvim çevirici, kendi metninde aynı alt sayfa kelime kartı, 3 özet kartlı ve 5 haftalık takvimli ilerleme, gruplu ve segmentli ayarlar.

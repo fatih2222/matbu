@@ -1,6 +1,7 @@
 // The learner's progress: one JSON value in localStorage, the previous good value beside it.
 export const KEY = 'matbu.progress', BACKUP = 'matbu.progress.previous', VERSION = 1
 
+/** exams: results of the removed group tests; kept in the file, shown nowhere. */
 export const empty = () => ({ app: 'matbu', version: VERSION, lessons: {}, cards: {}, read: {}, days: {}, exams: {}, lastRead: null, settings: { theme: 'auto', size: 1, hideLatin: true, goal: 20 } })
 const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x)
 const num = (x) => Number.isFinite(x)

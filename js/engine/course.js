@@ -1,7 +1,7 @@
-// Topic groups and their tests, the daily goal, calendar, weak spots and free practice.
+// Topic groups, the daily goal, calendar, weak spots and free practice.
 import { isKnown } from './srs.js'
 import { answer, dayKey, lessonDone } from './progress.js'
-import { meaningExercise, quizExercise, shuffle, wordExercise } from './exercises.js'
+import { meaningExercise, shuffle, wordExercise } from './exercises.js'
 import { numberSession } from './guide.js'
 import { lineSession, readyLines } from './lines.js'
 
@@ -10,39 +10,16 @@ const UNITS = [
   ['ekler-1', 'Ekler ve tamlamalar', 'Ekler, izafet ve Arapça kelimeler'],
   ['eski-cogullar', 'Eski kelime kalıpları', 'Eski kelimeleri kalıbından tanıma'],
 ]
-const PASS = 80
 export function units(data) {
   const starts = UNITS.map(([id]) => data.lessons.findIndex((l) => l.id === id))
   return UNITS.map(([id, title, about], i) => ({ id, n: i + 1, title, about, lessons: data.lessons.slice(starts[i], starts[i + 1]) }))
 }
-/** The group with the learner's state. All groups and tests are freely open. */
+/** The group with the learner's state. All groups are freely open. */
 export function unitList(data, state) {
   return units(data).map((u) => {
-    const done = u.lessons.filter((l) => lessonDone(state, l.id)).length, best = state.exams[u.id] ?? null
-    return { ...u, done, finished: done === u.lessons.length, best, passed: best !== null && best >= PASS }
+    const done = u.lessons.filter((l) => lessonDone(state, l.id)).length
+    return { ...u, done, finished: done === u.lessons.length }
   })
-}
-/** 20 questions over the whole group; wrong ones are not repeated. */
-export function examSession(data, unitId, rng, max = 20) {
-  const u = units(data).find((x) => x.id === unitId)
-  if (!u) return []
-  const meanings = u.lessons.some((l) => l.meanings), words = shuffle([...new Set(u.lessons.flatMap((l) => l.words))], rng)
-  const rules = shuffle(u.lessons.flatMap((l) => l.quiz), rng).slice(0, 4).map((q) => quizExercise(q, rng))
-  const sense = []
-  if (meanings) for (let i = 0; i < words.length && sense.length < 6; ) {
-    const e = meaningExercise(data, words[i], rng)
-    if (e) { sense.push(e); words.splice(i, 1) } else i++
-  }
-  const kinds = ['read', 'spell', 'read', 'type'], rest = words.slice(0, max - rules.length - sense.length).map((id, i) => wordExercise(data, id, rng, kinds[i % 4]))
-  return [...rest, ...sense, ...rules]
-}
-/** Saves the best result. Passing marks the group's open lessons done without piling up cards. Returns { percent, passed, skipped }. */
-export function finishExam(draft, data, unitId, right, asked, now) {
-  const u = unitList(data, draft).find((x) => x.id === unitId), percent = Math.round(100 * right / asked), passed = percent >= PASS, open = u.lessons.filter((l) => !lessonDone(draft, l.id))
-  draft.exams[unitId] = Math.max(percent, draft.exams[unitId] || 0)
-  const skipped = passed ? open.length : 0
-  if (skipped) for (const l of open) draft.lessons[l.id] ||= now
-  return { percent, passed, skipped }
 }
 
 /** One more thing done today, without touching a card. */

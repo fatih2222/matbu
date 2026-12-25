@@ -19,12 +19,12 @@ function explain(data, e, grade) {
   return `${ar(w.arabic)} <b class="latin">${esc(w.latin)}</b>${w.old && w.meaning ? `: ${esc(w.meaning)}` : ''}${grade === 'near' ? '. Türkçe harflere dikkat et.' : ''}`
 }
 
-export function runSession(root, { data, title, steps, onAnswer, onDone, exit, repeat = true, confirmExit = false }) {
+export function runSession(root, { data, title, steps, onAnswer, onDone, exit }) {
   let at = 0, total = steps.length, right = 0, asked = 0, answered = false
   const queue = [...steps], again = new Set()
 
   const frame = (body, cls = '') => {
-    root.innerHTML = `${bar(title, { h1: false, left: `<a class="icon" href="${exit}"${confirmExit ? ' data-do="leave"' : ''} aria-label="Kapat">${icon('close')}</a>`, right: `<span class="meta num">${at + 1} / ${total}</span>` })}
+    root.innerHTML = `${bar(title, { h1: false, left: `<a class="icon" href="${exit}" aria-label="Kapat">${icon('close')}</a>`, right: `<span class="meta num">${at + 1} / ${total}</span>` })}
       <div class="steps" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${at}" aria-valuetext="${total} adımdan ${at + 1}.">${queue.map((_, i) => `<i class="${i < at ? 'on' : i === at ? 'at' : ''}"></i>`).join('')}</div>
       <section class="stage ${cls}">${body}</section>`
     scrollTo(0, 0)
@@ -36,7 +36,7 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit, r
     answered = true
     const grade = check(e, given, data), good = grade !== 'wrong'
     if (!again.has(e)) { asked++; if (good) right++; onAnswer?.(e, grade) }
-    if (repeat && !good && !again.has(e)) { const copy = { ...e }; again.add(copy); queue.push(copy); total++ } // wrong ones come back once more at the end
+    if (!good && !again.has(e)) { const copy = { ...e }; again.add(copy); queue.push(copy); total++ } // wrong ones come back once more at the end
     root.querySelectorAll('.opt').forEach((b, i) => {
       b.disabled = true
       if (e.options[i] === e.answer) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', `${icon('check')}<span class="sr">doğru</span>`) }
@@ -74,13 +74,6 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit, r
   }
   on(root, {
     next, pick: (b) => finish(queue[at], queue[at].options[+b.dataset.i]), unknown: () => finish(queue[at], ''),
-    leave: (_, ev) => {
-      if (!confirmExit || !asked || root.querySelector('.exit-ask')) return
-      ev.preventDefault()
-      root.querySelector('.stage')?.insertAdjacentHTML('afterbegin', `<div class="error exit-ask" role="alert"><p>Sınavdan çıkarsan bu deneme sıfırlanır.</p><div class="row"><a class="btn danger" href="${exit}">Sınavdan çık</a><button class="btn quiet" data-do="stay">Vazgeç</button></div></div>`)
-      root.querySelector('.exit-ask [data-do=stay]')?.focus({ preventScroll: true }); scrollTo(0, 0)
-    },
-    stay: () => { root.querySelector('.exit-ask')?.remove(); root.querySelector('[data-do=leave]')?.focus({ preventScroll: true }) },
   })
   const keys = (ev) => { // 1-4 pick an option on a keyboard
     if (/^[1-4]$/.test(ev.key) && !/INPUT|TEXTAREA/.test(ev.target.tagName)) root.querySelectorAll('.opt')[ev.key - 1]?.click()

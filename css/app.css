@@ -561,12 +561,6 @@ body.focus #tabs { display: none; }
 .lessons a:active { transform: scale(.99); }
 .lessons a h2 { font-size: 16px; line-height: 22px; margin-top: 2px; }
 .lessons .chev { color: var(--ink-faint); width: 18px; height: 18px; flex: none; }
-.lessons a.test {
-  min-height: 62px;
-  background: var(--surface-sunk);
-  border-color: var(--rule);
-}
-.lessons a.test.passed { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 .done { color: var(--accent); font-weight: 700; }
 
 /* ---- Session: cards and exercises */
@@ -744,9 +738,6 @@ body.focus #tabs { display: none; }
 .opt.right svg { color: var(--accent); }
 .opt.wrong svg { color: var(--rubric); }
 
-.exit-ask { margin: 0 0 16px; }
-.exit-ask .row { margin-top: 12px; }
-.exit-ask .btn { margin-top: 0; }
 
 body.kbd .stage form .dock {
   position: static;
@@ -988,7 +979,7 @@ body.sheet main { padding-bottom: 64dvh; }
 
 /* ---- Practice, tests, dictionary, progress */
 .drills { display: grid; gap: 10px; }
-.drill, .test {
+.drill {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -998,7 +989,7 @@ body.sheet main { padding-bottom: 64dvh; }
   padding: 12px 14px;
   transition: transform .12s var(--ease);
 }
-.drill:active, .test:active { transform: scale(.99); }
+.drill:active { transform: scale(.99); }
 .drill .drill-body { flex: 1; min-width: 0; }
 .drill b, .drill .meta { display: block; }
 .drill b { font-size: 15px; line-height: 21px; }
@@ -1011,12 +1002,7 @@ body.sheet main { padding-bottom: 64dvh; }
   padding: 24px 18px;
   margin-bottom: 16px;
 }
-.score { font-size: 56px; line-height: 64px; font-weight: 800; letter-spacing: -.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
-.score.fail { color: var(--rubric); }
 
-.wrongs li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-.wrongs li:last-child { border: 0; }
-.wrongs .ar { font-size: 28px; line-height: 1.75; }
 
 /* Search box in dictionary */
 .search-wrap { position: relative; margin-bottom: 4px; }

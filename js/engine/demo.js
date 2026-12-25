@@ -15,7 +15,5 @@ export function demoState(data, now, lessons = 5) {
   data.passages.slice(0, donePassages).forEach((p) => { s.read[passageKey(p.id)] = now - DAY })
   data.sentences.slice(0, lessons >= data.lessons.length ? 30 : 6).forEach((x) => { s.read[x.id] = now - DAY })
   if (donePassages < data.passages.length) s.lastRead = passageKey(data.passages[donePassages].id)
-  if (count >= 6) s.exams['ekler-1'] = 95
-  if (count >= data.lessons.length) s.exams['eski-cogullar'] = 90
   return s
 }

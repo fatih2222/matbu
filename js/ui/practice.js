@@ -1,9 +1,9 @@
-// Free practice: due review + five practices, one practice run, and group tests.
-import { bar, esc, icon, on, rich } from './dom.js'
+// Free practice: due review + five practices, one practice run.
+import { bar, icon, on } from './dom.js'
 import { runSession } from './session.js'
 import { seeded } from '../engine/exercises.js'
 import { stats } from '../engine/progress.js'
-import { examSession, finishExam, PRACTICE, practiceReady, practiceSession, practise, unitList } from '../engine/course.js'
+import { PRACTICE, practiceReady, practiceSession, practise } from '../engine/course.js'
 
 const random = () => seeded(Date.now() & 0x7fffffff)
 const KINDS = {
@@ -45,42 +45,4 @@ export function drill(root, { data, store, id }) {
       on(root, { more: () => dispatchEvent(new HashChangeEvent('hashchange')) }); scrollTo(0, 0)
     },
   })
-}
-
-export function exam(root, { data, store, id }) {
-  const u = unitList(data, store.get()).find((x) => x.id === id), left = `<a class="icon" href="#/konular" aria-label="Geri">${icon('back')}</a>`
-  document.body.classList.remove('focus')
-  if (!u) { root.innerHTML = `${bar('Sınav bulunamadı', { left })}<div class="empty"><div class="empty-icon">${icon('award')}</div><h2>Sınav bulunamadı</h2><p>Bu adreste bir sınav yok.</p><a class="btn primary" style="margin-top:12px" href="#/konular">Konulara git</a></div>`; return }
-  const open = u.lessons.length - u.done
-  root.innerHTML = `${bar(`${u.n}. bölüm sınavı`, { left })}<section class="stage"><div class="card">
-    <span class="pill accent">20 soru · Geçme notu 16</span>
-    <h1 style="margin-top:10px">${esc(u.title)}</h1>
-    <p class="text">20 soru. Geçmek için 16 doğru gerekir; yanlışlar bu kez geri gelmez, istediğin kadar deneyebilirsin.</p>
-    ${u.best === null ? '' : `<p class="meta" style="margin-bottom:10px">En iyi sonucun: <b>%${u.best}</b>${u.passed ? ' · geçtin' : ''}.</p>`}
-    ${open ? `<p class="meta">Bu bölümde ${open} konu duruyor. Sınavı geçince ${open === 1 ? 'o' : 'onlar'} da bitmiş sayılır.</p>` : ''}
-    <button class="btn primary" style="margin-top:18px" data-do="start">Sınava başla</button></div></section>`
-  let stop = null
-  on(root, { start() {
-    document.body.classList.add('focus'); const wrong = []
-    stop = runSession(root, {
-      data, title: `${u.n}. bölüm sınavı`, steps: examSession(data, id, random()), exit: '#/konular', repeat: false, confirmExit: true,
-      onAnswer: (e, grade) => { if (grade === 'wrong') wrong.push(e); store.update((d) => practise(d, e.card, grade, Date.now())) },
-      onDone({ right, asked }) {
-        let result; store.update((d) => { result = finishExam(d, data, id, right, asked, Date.now()) })
-        const after = unitList(data, store.get())[u.n]
-        root.innerHTML = `${bar(`${u.n}. bölüm sınavı`, { h1: false, left: close('#/konular') })}<section class="stage">
-          <div class="card score-card"><p class="score ${result.passed ? '' : 'fail'}">%${result.percent}</p><h1>${result.passed ? 'Sınavı geçtin.' : 'Bu kez olmadı.'}</h1>
-          <p class="text" style="margin-bottom:0">${asked} sorudan ${right} tanesini bildin.${result.skipped ? ` ${result.skipped} konu bitmiş sayıldı.` : ''}${result.passed ? '' : ' Aşağıdakilere bir daha bakıp yeniden deneyebilirsin.'}</p></div>
-          ${wrong.length ? `<div class="card"><p class="eyebrow" style="margin-bottom:8px">Yanlışların</p><ul class="wrongs">${wrong.map((e) => `<li>${mistake(data, e)}</li>`).join('')}</ul></div>` : ''}
-          <div class="dock"><div class="row"><a class="btn quiet" href="#/konular">Konulara dön</a>${result.passed ? (after ? `<a class="btn primary" href="#/ders/${after.lessons[0].id}">Sıradaki bölüm</a>` : '<a class="btn primary" href="#/">Okumaya geç</a>') : '<button class="btn primary" data-do="again">Yeniden dene</button>'}</div></div></section>`
-        on(root, { again: () => dispatchEvent(new HashChangeEvent('hashchange')) }); scrollTo(0, 0)
-      },
-    })
-    root.focus({ preventScroll: true })
-  } })
-  return () => stop?.()
-}
-function mistake(data, e) {
-  if (e.word) { const w = data.word(e.word); return `<span class="latin">${esc(w.latin)}</span>${rich(`[[${w.arabic}]]`)}` }
-  return `<span>${rich(e.q)}<br><b>${rich(e.answer)}</b></span>`
 }

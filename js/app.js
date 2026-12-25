@@ -2,14 +2,13 @@ import { loadData } from './engine/data.js'
 import { createStore, KEY } from './engine/store.js'
 import { demoState } from './engine/demo.js'
 import { moveCards } from './engine/progress.js'
-import { units } from './engine/course.js'
 import { TOPICS } from './engine/guide.js'
 import { parseRoute } from './engine/router.js'
 import { esc, icon } from './ui/dom.js'
 import * as learn from './ui/learn.js'
 import * as read from './ui/read.js'
 import { settings, sources } from './ui/settings.js'
-import { drill, exam, practice } from './ui/practice.js'
+import { drill, practice } from './ui/practice.js'
 import { dictionary, entry } from './ui/dictionary.js'
 import { progress } from './ui/progress.js'
 import { guide } from './ui/guide.js'
@@ -19,13 +18,13 @@ const root = document.getElementById('app'), tabs = document.getElementById('tab
 const SCREENS = {
   reader: read.list, sentence: read.sentence, passage: read.passage, mytext,
   practice, drill, review: learn.review,
-  topics: learn.topics, lesson: learn.lesson, exam, guide,
+  topics: learn.topics, lesson: learn.lesson, guide,
   dictionary, entry, progress, settings, sources,
 }
 const TABS = [
   ['#/', 'reader', 'Oku', ['reader', 'mytext', 'progress', 'settings', 'sources']],
   ['#/calis', 'practice', 'Çalış', ['practice', 'drill', 'review']],
-  ['#/konular', 'lessons', 'Konular', ['topics', 'exam', 'guide']],
+  ['#/konular', 'lessons', 'Konular', ['topics', 'guide']],
   ['#/sozluk', 'dictionary', 'Sözlük', ['dictionary', 'entry']],
 ]
 const demo = new URLSearchParams(location.search).has('demo')
@@ -40,8 +39,7 @@ function applySettings() {
 function render() {
   let { screen, id } = parseRoute(location.hash)
   if (screen === 'lesson' && !data.lesson(id)) { screen = 'topics'; id = null }
-  if (screen === 'exam' && !units(data).some((u) => u.id === id)) { screen = 'topics'; id = null }
-  if (screen === 'guide' && id !== 'sayi-calis' && !TOPICS.some((t) => t.id === id)) { screen = 'topics'; id = null }
+  if (screen === 'guide' && !TOPICS.some((t) => t.id === id)) { screen = 'topics'; id = null }
   cleanup?.(); cleanup = null; root.onclick = null
   document.body.className = `${['lesson', 'sentence', 'passage'].includes(screen) ? 'focus' : ''} ${['sentence', 'passage'].includes(screen) ? 'reading' : ''}`
   tabs.innerHTML = TABS.map(([href, i, label, on]) => `<a href="${href}" ${on.includes(screen) ? 'aria-current="page"' : ''}><span class="tab-i">${icon(i)}</span><span>${label}</span></a>`).join('')

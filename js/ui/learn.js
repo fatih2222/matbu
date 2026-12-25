@@ -17,7 +17,7 @@ export function topics(root, { data, store }) {
     <div class="unit-body"><div class="lessons">${u.lessons.map((l) => {
       const done = lessonDone(state, l.id)
       return `<a class="card ${done ? 'is-done' : ''}" href="#/ders/${l.id}"><div><p class="eyebrow">Konu ${l.n}</p><h2>${esc(l.title)}</h2></div>${done ? `<span class="ic-badge">${icon('check')}<span class="sr">tamamlandı</span></span>` : chev}</a>`
-    }).join('')}<a class="card test ${u.passed ? 'passed' : ''}" href="#/sinav/${u.id}"><div><b>Bölüm sınavı</b><p class="meta ${u.passed ? 'done' : ''}">${u.best === null ? '20 soru' : `${u.passed ? 'Geçtin' : 'En iyi sonucun'}: %${u.best}`}</p></div><span class="ic-badge ${u.passed ? '' : 'muted'}">${icon(u.passed ? 'check' : 'award')}</span></a></div></div></details>`).join('')}
+    }).join('')}</div></div></details>`).join('')}
     <div class="section"><span class="eyebrow">Rehber</span></div>
     <p class="meta" style="margin-bottom:12px">Okurken takıldığında dönüp bakacağın kısa sayfalar.</p>
     <div class="drills">${TOPICS.map((x) => `<a class="card drill" href="#/rehber/${x.id}"><span class="ic-badge">${icon(GUIDE_ICONS[x.id] || 'book')}</span><span class="drill-body"><b>${esc(x.title)}</b><span class="meta">${esc(x.about)}</span></span>${chev}</a>`).join('')}</div>`
@@ -26,12 +26,12 @@ export function topics(root, { data, store }) {
 export function lesson(root, { data, store, id }) {
   const l = data.lesson(id)
   if (!l) return topics(root, { data, store })
-  const steps = [...l.cards.map((c) => ({ kind: 'card', ...c })), ...lessonSession(data, id, random())]
+  const steps = [...l.cards.map((c) => ({ kind: 'card', ...c })), ...lessonSession(data, id, random())], wrong = []
   return runSession(root, {
-    data, title: `Konu ${l.n} · ${l.title}`, steps, exit: '#/konular', onAnswer: () => store.update((d) => countWork(d, Date.now())),
+    data, title: `Konu ${l.n} · ${l.title}`, steps, exit: '#/konular', onAnswer: (e, grade) => { if (grade === 'wrong' && e.word) wrong.push(e.word); store.update((d) => countWork(d, Date.now())) },
     onDone({ right, asked }) {
       const before = Object.keys(store.get().cards).length
-      store.update((d) => finishLesson(d, data, id, Date.now()))
+      store.update((d) => finishLesson(d, data, id, Date.now(), wrong))
       const added = Object.keys(store.get().cards).length - before
       const next = nextLesson(data, store.get())
       root.innerHTML = `${bar(`Konu ${l.n}`, { h1: false, left: `<a class="icon" href="#/konular" aria-label="Kapat">${icon('close')}</a>` })}<section class="stage">

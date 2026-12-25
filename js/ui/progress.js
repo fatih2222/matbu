@@ -1,4 +1,4 @@
-// How far the learner is: goal, calendar, words, topics, tests and weak spots.
+// How far the learner is: goal, calendar, words, topics and weak spots.
 import { ar, bar, esc, icon } from './dom.js'
 import { stats } from '../engine/progress.js'
 import { calendar, strength, unitList, weakCards } from '../engine/course.js'
@@ -19,6 +19,6 @@ export function progress(root, { data, store }) {
       <div class="cal-legend"><span><i class="met" aria-hidden="true"></i>Hedef tamam</span><span><i class="some" aria-hidden="true"></i>Çalıştın</span><span><i class="future" aria-hidden="true"></i>Gelecek</span></div></div>
     <div class="section"><span class="eyebrow">Kelimeler</span><span class="pill">${s.words}</span></div>${levels}
     <div class="section"><span class="eyebrow">Konular</span><span class="pill">${s.lessons} / ${s.lessonsTotal} konu</span></div>
-    <ul class="unit-list">${unitList(data, state).map((u) => `<li><span>${u.n}. ${esc(u.title)}<span class="meta">${u.done} / ${u.lessons.length} konu</span></span><span class="pill ${u.passed ? 'accent' : ''}">${u.best === null ? 'girilmedi' : `%${u.best}`}</span></li>`).join('')}</ul>
+    <ul class="unit-list">${unitList(data, state).map((u) => `<li><span>${u.n}. ${esc(u.title)}</span><span class="pill ${u.finished ? 'accent' : ''}">${u.finished ? 'Bitti' : `${u.done} / ${u.lessons.length}`}</span></li>`).join('')}</ul>
     ${weak.length ? `<div class="section"><span class="eyebrow">En çok zorlandıkların</span><span class="pill">${weak.length}</span></div><div class="words">${weak.map((id) => { const x = data.word(id.slice(2)); return `<a href="#/sozluk/${encodeURIComponent(x.id)}"><span><b class="latin">${esc(x.latin)}</b><span class="meta">${state.cards[id].seen} kez soruldu, ${state.cards[id].wrong} yanlış</span></span>${ar(x.arabic)}</a>` }).join('')}</div><a class="btn primary" style="margin-top:14px" href="#/calis/zor">Bunları çalış</a>` : ''}</section>`
 }
