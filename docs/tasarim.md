@@ -1,58 +1,48 @@
-# Matbu — Tasarım Sistemi (Yön B: Net Ürün)
+# Matbu: tasarım sistemi ("Gece okuması")
 
-Bu belge, Matbu'nun dikey telefon odaklı (360–430 px; geniş pencerelerde ortalı en fazla 480 px sütun) tasarım sistemini özetler. Hedef; temiz nötr yüzeyler, yüksek okunaklılık, dokunsal alıştırma düğmeleri ve matbu Osmanlıca metni her ekranda başrole koyan modern bir okuma aracı dilidir. Yeşil, turkuaz ve teal hiçbir yerde kullanılmaz.
+Kullanıcı dört taslak arasından seçti (2026-12-25). Fikir: gece, lamba ışığında kitap okumak. Koyu tema derin gece laciverti ve pirinç ışığıdır; açık tema onun soluk, serin sabahıdır (ters çevrilmiş hâli değil). Işık, okunan şeyin çevresinde durur. Yalnız dikey telefon (360-430 px; geniş pencerede ortada 480 px sütun). Yeşil, turkuaz ve teal yoktur.
 
-## 1. Renkler ve Kontrast
+## Renkler (`css/app.css`, `:root`)
 
-Tüm metin çiftleri en az 4.5:1, etkileşimli kenarlıklar (`--rule-strong`) en az 3:1 kontrastlıdır. Koyu tema, açık temanın ters çevrilmesi değil; ayrı tasarlanmış derin nötr katmanlardır.
-
-| Token | Açık | Koyu | Kullanım |
+| Değişken | Açık | Koyu | Nerede |
 | :--- | :--- | :--- | :--- |
-| `--paper` | `#F4F5F7` | `#111216` | Sayfa zemini, `<meta name="theme-color">` |
-| `--surface` | `#FFFFFF` | `#1A1C23` | Kartlar, alt sayfa, alt çubuk |
-| `--surface-sunk` | `#EAECEF` | `#252833` | Basılı durum, rozet zemini, ikincil yüzey |
-| `--surface-subtle` | `#F8F9FB` | `#15171D` | İkincil kart içi, kapalı öğeler |
-| `--seg-track` / `--seg-thumb` | `#EAECEF` / `#FFFFFF` | `#0E1015` / `#2A2E3B` | Segmentli seçiciler (`.seg`, `.switch`) |
-| `--ink` / `--ink-muted` / `--ink-faint` | `#111318` / `#525866` / `#676E7E` | `#F2F4F8` / `#A4AAB8` / `#868D9E` | Ana, ikincil ve üçüncül metin |
-| `--rule` / `--rule-strong` | `#E2E5EC` / `#7E8596` | `#2A2E3A` / `#6A7185` | İnce ayırıcılar ve etkileşimli kenarlıklar |
-| `--accent` / `--accent-press` | `#4E34D4` / `#3C24B8` | `#A99BFF` / `#BFB4FF` | Ana vurgu (elektrik menekşe): birincil eylem, doğru cevap, ilerleme |
-| `--accent-soft` / `--on-accent` | `#EFEBFD` / `#FFFFFF` | `#272247` / `#111216` | Seçili/doğru zemin ve vurgu üstü metin |
-| `--rubric` / `--rubric-soft` | `#C8283B` / `#FDECEF` | `#FF8593` / `#3B1D24` | Yanlış cevap, hata, sıfırlama onayı |
-| `--gilt` / `--gilt-soft` | `#9B5500` / `#FEF4E4` | `#F4B95A` / `#342613` | Şüpheli yazım, örnek veri etiketi, tahmin vurgusu |
-| `--mark` | `#E7E0FE` | `#332B5E` | Okuyucuda seçili kelime vurgusu |
+| `--paper` | `#EEF2F7` | `#0B1120` | Sayfa zemini, `theme-color` |
+| `--surface` / `--sunk` | `#F8FAFC` / `#E1E7F0` | `#121A2F` / `#18223C` | Kart, kelime kartı, seçenek / ilerleme çizgisinin yatağı |
+| `--ink`, `--ink-2`, `--ink-3` | `#121C33`, `#3A4865`, `#515F7B` | `#F4EFE4`, `#B8C1D1`, `#8F9BB1` | Ana, ikincil, üçüncül metin |
+| `--gold` / `--gold-bright` | `#7A500E` / `#B8862D` | `#E2B765` / `#F0CB7D` | Vurgu metni, simge, doğru cevap / yalnız ışık noktaları |
+| `--gold-soft`, `--gold-line`, `--gold-edge` | saydam pirinç | saydam pirinç | Seçili zemin, ince çizgi, belirgin çizgi |
+| `--cta` / `--on-cta` | `#121C33` / `#F5E3BC` | `#E2B765` / `#0B1120` | Ana düğme |
+| `--edge` | `#78849B` | `#64718E` | Yazı alanı ve seçenek kenarı (en az 3:1) |
+| `--wrong`, `--wrong-bg`, `--right-bg` | kırmızı, pembe, krem | mercan, koyu kiraz, koyu pirinç | Yanlış ve doğru |
 
-Doğru/yanlış geri bildirimi her zaman renk + simge (`✓` / `×`) + metinle verilir.
+Metin kontrastı en az 4.5:1; ölçerken arkadaki ışık (`--glow-1`) da hesaba katılır. Koyu renkler iki yerde yazılıdır (`data-theme="dark"` ve `prefers-color-scheme`): birlikte değiştir.
 
-## 2. Tipografi
+## Işık, çizgi, yıldız
 
-- **Arayüz (`--ui`):** Sistem sans-serif (`-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, ...`). Sayılar ve ilerleme değerleri `tabular-nums`.
-- **Okuma metni (`--latin`):** `Literata` yalnızca okunan metinlerde (konu anlatımları, okuyucu girişi/çevirisi, Latin okunuşlar, rehber ve kaynak metinleri) kullanılır.
-- **Arapça okuma (`--read`):** `Amiri` (`Matbu Read`) — okuyucu, satır şeritleri, kendi metnin.
-- **Arapça alıştırma (`--learn`):** `Scheherazade New` (`Matbu Learn`) — kelime gösterimi, seçenekler, rehber satırları.
-- **Satır boşluğu:** Tek satırlık Arapça kutularda en az `1.7`, akış metinlerinde `2.0–2.15`; nokta ve kuyruklar asla kırpılmaz. Her Arapça blok `lang="ota" dir="rtl"` taşır.
+- `--lamp`: sayfanın tepesinden düşen ışık. Üst çubuk aynı ışığı taşır, bu yüzden arada ek yeri görünmez. `--halo`: dört sekme ekranında sağ üstteki ince yay; akan metnin arkasına gelmez.
+- `--orb`: okunan kelimenin ya da metnin arkasındaki yumuşak ışık. `--thread`: iki ucu sönen ince altın çizgi.
+- `.ring`: kısa kelime lambanın halkası içinde durur; çizgiye değecek uzun kelimede halka çizilmez.
+- `.node`: ışık noktası. Boş halka: henüz değil; dolu ve onaylı: bitti; parlayan halka: sıradaki.
+- `star` (`js/ui/dom.js`): sekiz köşeli yıldız, iki ince çizgi arasında metni ya da ekranı kapatır; bitiş ekranında halkanın içindedir. Metnin arkasına konmaz.
 
-Ölçek (4 px ızgara): Ekran başlığı `25/31`, üst çubuk `20/26`, kart başlığı `18/24`, arayüz gövdesi `15/22`, okuma gövdesi `17/28`, meta `13/18`, küçük üst başlık `12/16` (büyük harf), sekme etiketi `11/14`.
+## Yazı
 
-## 3. Yerleşim ve Kabuk
+- Başlıklar, liste adları, okunuşlar ve okunan Türkçe metin: `Literata` (`--latin`), 500 ağırlık. Düğme, açıklama ve ayarlar: sistem yazısı (`--ui`).
+- Arap harfli akan metin: Amiri (`--read`), satır aralığı en az 2.0. Tek kelime: Scheherazade New (`--learn`), en az 1.7. Cümle içinde geçen tek kelime satırı bozmasın diye istisnadır; kırpılmaz.
+- Büyük harfli küçük üst başlık kullanılmaz.
 
-- **Yalnız dikey telefon:** Yan kenar `16 px`, kart içi `14–18 px`, köşe yarıçapları `--r-s: 8px`, `--r-m: 14px`, `--r-l: 18px`, alt sayfa `--r-sheet: 22px`.
-- **Dokunma hedefleri:** Düğmeler en az `48 px` yüksekliğinde, en az `44 px` genişliğinde; güvenli alan (`env(safe-area-inset-bottom)`) alt sekme ve alt aksiyon çubuklarına uygulanır.
-- **Alt sekme çubuğu (`#tabs`):** 4 sekme (`Oku`, `Çalış`, `Konular`, `Sözlük`); etkin sekme yumuşak vurgu kapsülü (`.tab-i`) ile ayrılır. Konu, alıştırma ve okuyucu ekranları odak kipindedir (`body.focus`).
-- **Sabit alt aksiyon alanı (`.dock`):** Konu anlatımları, yazma alıştırmaları, okuyucu (cümle/parça), kendi metnin ve bitiş ekranlarında birincil eylem başparmak erişiminde sabitlenir.
+## Parçalar
 
-## 4. Temel Bileşenler ve Ekranlar
+- Listeler kutu değil, ince çizgiyle ayrılan satırlardır. Kart yalnız öne çıkan şey içindir: devam kartı, takvim, Rehber karoları.
+- Düğme: tam yuvarlak uçlu, en az 50 px yüksek; ekranda tek ana düğme (`.primary`). Dokunma hedefi en az 44 px.
+- `.dock`: alttaki eylemler; sayfa onların altında söner. `.feedback`: cevap sonrası alttan açılır; doğru ve yanlış renk, simge ve sözle ayrılır.
+- `.plate`: büyük kelime, okunuşu, anlamı; kelime kartı ve sözlük sayfası bunu paylaşır.
+- Alıştırmada başlığın yerini ışıklı ilerleme çizgisi alır; başlık ekran okuyucuda durur.
 
-- **Dokunsal düğmeler:** Birincil düğmeler, alıştırma seçenekleri (`.opt`) ve satır kelimeleri (`.spots`) alt kenar gölgesiyle fiziksel basılma hissi verir; basıldığında `translateY(1–2px)` ile iner.
-- **Oku (başlangıç ekranı):** Üst çubukta Ayarlar; üst vurgulu devam kartı (kaldığın bitmemiş parça/cümle, yoksa en kolay okunmamış parça), İlerleme'ye giden ince günlük hedef satırı (`.goal-slim`), "Kendi metnin" kartı ve `Parçalar / Cümleler` segmentli geçişi.
-- **Çalış:** Zamanı gelen kelime tekrarı üstte; altında sırayla Rakamlar, Kelime anlamları, Satır okuma, Yazma ve Zorlandıkların. Malzemesi olmayan çalışma boş vaat vermez, nasıl dolacağını tek satırda söyler.
-- **Konular:** İki açılır-kapanır konu bölümü (`Ekler ve tamlamalar`, `Eski kelime kalıpları`, serbestçe seçilebilir); altında Rehber sayfaları.
-- **Alıştırmalar ve Geri Bildirim:** Satır sorularında (`.thing.print-strip`, `.spots`) sağdan dikey vurgu çizgili baskı şeridi; cevap sonrası alttan açılan `.feedback` çekmecesi.
-- **Okuyucu ve Kelime Kartı:** Çerçeveli okuma sayfası (`.reader-page`); kelimeye dokununca karartmalı arka plan (`.sheet-backdrop`), üst tutamaklı (`.sheet-handle`) alt sayfa (`.word.open`), dışarı dokunma veya `Escape` ile kapanır.
-- **Sözlük, Rehber, Kendi Metnin, İlerleme, Ayarlar:** Simgeli arama kutusu, sade kelime sayfası, kartlı rehber ve takvim çevirici, kendi metninde aynı alt sayfa kelime kartı, 3 özet kartlı ve 5 haftalık takvimli ilerleme, gruplu ve segmentli ayarlar.
+## Simge
 
-## 5. Hareket ve Erişilebilirlik
+`icons/icon.svg`: gece laciverti üstünde üç şekil: hilal, ondan inen ışık, açık kitap. 24 px'te de okunur. `icon-192`, `icon-512`: köşeleri yuvarlak; `icon-180` (iPhone) ve `icon-maskable-512` (Android): zemin kenara kadar, şekiller yuvarlak maskenin içinde.
 
-- Yalnız `transform` ve `opacity` kullanılır (`120–240 ms`, `cubic-bezier(.2, .8, .2, 1)`).
-- `prefers-reduced-motion: reduce` tüm geçiş ve animasyonları `0.01s` yapar.
-- Yapay zekâ ve kesin olmayan içerik etiketleri (`.badge.ai`, `.badge.unsure`) sakin kapsül görünümüyle korunur.
-- **Arka plan motifi:** Soluk sekiz köşeli yıldız (`--motif`, `css/app.css`), açık ve koyu temada ayrı; kartlar düz kalır, metin motifin üstüne yazılmaz.
+## Hareket
+
+Kısa geçişler (120-240 ms). `prefers-reduced-motion` açıksa hepsi kapanır.
