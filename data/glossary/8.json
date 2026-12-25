@@ -4961,5 +4961,12 @@
   "meaning": "anlamak, kavramak",
   "confidence": "high",
   "source": "model"
+ },
+ {
+  "lemma": "ahlaf",
+  "pos": "NOUN",
+  "meaning": "sonra gelenler, torunlar",
+  "confidence": "high",
+  "source": "model"
  }
 ]

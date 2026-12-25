@@ -5,7 +5,7 @@ const AR = /[\u0600-\u06ff]/, NONJOIN = 'اآأدذرزژوؤةء'
 export const fixes = { medde: 0, hemze: 0, space: 0, zwnj: 0 }
 
 export function cleanArabic(raw, latin) {
-  let a = (raw.split('|').find((x) => AR.test(x)) || '').replace(/^[A-Za-z]+=/, '').replace(/[!?؟.,،"“”()]/g, '').trim()
+  let a = (raw.split('|').find((x) => AR.test(x)) || '').replace(/^[A-Za-z]+=/, '').replace(/[!?؟.,،:"“”()]/g, '').trim()
   if (!a) return null
   a = a.replace(/^[_\d:]+\s*/, '')
   a = a.replace(/ی/g, 'ى').replace(/ک/g, 'ك').replace(/ە/g, 'ه').replace(/ي$/, 'ى').replace(/ي(?=[\s\u200c])/g, 'ى').replace(/ى(?=[^\s\u200c])/g, 'ي')

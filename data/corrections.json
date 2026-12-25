@@ -1,0 +1,19 @@
+{
+ "readings": [
+  {"id": "ay_ah_3", "corpus": "soyulan", "latin": "soluyan", "lemma": "solu", "pos": "VERB"},
+  {"id": "nes_tn_64", "corpus": "nice", "latin": "bence", "lemma": "bence", "pos": "ADV"},
+  {"id": "nes_tn_82", "corpus": "Safiyyet", "latin": "Zayıf", "lemma": "zayıf", "pos": "ADJ"},
+  {"id": "nes_tn_33", "corpus": "ahlak", "latin": "ahlaf", "lemma": "ahlaf", "pos": "NOUN"},
+  {"id": "nes_tn_33", "corpus": "duruken", "latin": "dururken", "lemma": "dur", "pos": "VERB"},
+  {"id": "nes_tn_20", "corpus": "yetişmesine", "latin": "yetişmemesine", "lemma": "yetiş", "pos": "VERB"},
+  {"id": "nes_tn_58", "corpus": "etmemelidir", "latin": "etmemeleridir", "lemma": "et", "pos": "VERB"},
+  {"id": "nes_tn_19", "corpus": "kelimesidir", "latin": "gelmemesidir", "lemma": "gel", "pos": "VERB"},
+  {"id": "nes_tn_17", "corpus": "miydi", "latin": "midir", "lemma": "mi", "pos": "PART"},
+  {"id": "nes_tn_17", "corpus": "Cornei", "latin": "Corneille", "lemma": "Corneille", "pos": "PROPN"},
+  {"id": "nes_tn_17", "corpus": "Milavir", "latin": "Molière", "lemma": "Molière", "pos": "PROPN"},
+  {"id": "kad_am_17", "corpus": "var", "latin": "vardır", "lemma": "var", "pos": "ADJ"},
+  {"id": "nes_tn_3", "corpus": "nezihelerinden", "latin": "nezihelerinin", "lemma": "nezihe", "pos": "ADJ"},
+  {"id": "meh_ah_62", "corpus": "içinde", "latin": "içinden", "lemma": "iç", "pos": "ADJ"}
+ ],
+ "spellings": ["غائب اولدى", "غائب اولمش", "غيب اولمشدى", "مائى", "بناءعليه", "وحيدالدين", "مطبخه", "چى", "باغچه‌يه", "قورنه‌ى", "موليه‌ر", "راسين", "مونتسكيو"]
+}

@@ -27,7 +27,8 @@ for (const l of lessons) {
 }
 for (const l of L) if (!seen.has(l.ch)) bad(`letter ${l.ch} is never taught`)
 if (seen.size !== L.length) bad('a lesson teaches a letter that has no description')
-for (const w of words) if (w.pos !== 'PHRASE' && !plausible(w.latin, w.arabic)) bad(`word ${w.latin} = ${w.arabic}: spelling does not fit`)
+const spellings = new Set(JSON.parse(readFileSync('data/corrections.json', 'utf8')).spellings) // checked by hand
+for (const w of words) if (w.pos !== 'PHRASE' && !spellings.has(w.arabic) && !plausible(w.latin, w.arabic)) bad(`word ${w.latin} = ${w.arabic}: spelling does not fit`)
 for (const s of sentences) for (const t of s.tokens) if (!t.p && (!t.a || !t.l || (t.w && !W.has(t.w)))) bad(`sentence ${s.id}: broken token`)
 
 // Every Ottoman word shown in a lesson text must occur in the corpus; the few others are listed with their source.

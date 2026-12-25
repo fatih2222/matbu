@@ -6,7 +6,7 @@
 //   type   { word, answer }                      Arabic word -> type the reading
 //   build  { word, tiles[], answer[] }           Latin word -> put the letters in order (right to left)
 //   quiz   { q, options[], answer, why }         a question about the lesson's rule
-import { compareReading, letters, normLatin } from './text.js'
+import { compareReading, letters, normLatin, plausible } from './text.js'
 import { due } from './srs.js'
 
 const FAMILIES = ['بپتنىث', 'جچحخ', 'درزژوذ', 'سش', 'صضطظ', 'عغ', 'فقو', 'كل', 'اآل', 'هم', 'ئى']
@@ -31,7 +31,10 @@ function wordOptions(data, w, upto, rng, bySpelling) {
   const phrase = w.pos === 'PHRASE'
   const pool = data.words.filter((x) => x.stage <= upto && (x.pos === 'PHRASE') === phrase && x.pos !== 'PROPN' && x.arabic !== w.arabic && normLatin(x.latin) !== normLatin(w.latin) && (phrase || x.count > 1 || data.words.length < 500)
     && (bySpelling ? !data.readings(x.arabic).has(w.latin) : !data.readings(w.arabic).has(x.latin)))
-  const best = pool.map((x) => [alike(x.arabic, w.arabic) + rng() * 2, x]).sort((a, b) => b[0] - a[0]).slice(0, 8).map((x) => x[1])
+  // A wrong option must really be wrong: skip words whose reading would also fit the spelling asked about.
+  const alsoRight = (x) => bySpelling ? plausible(w.latin, x.arabic) : plausible(x.latin, w.arabic)
+  const best = []
+  for (const [, x] of pool.map((x) => [alike(x.arabic, w.arabic) + rng() * 2, x]).sort((a, b) => b[0] - a[0])) { if (best.length === 8) break; if (!alsoRight(x)) best.push(x) }
   const out = [], seen = new Set()
   for (const x of shuffle(best, rng)) { const k = bySpelling ? x.arabic : normLatin(x.latin); if (!seen.has(k) && out.length < 3) { seen.add(k); out.push(x) } }
   return shuffle([w, ...out], rng)
