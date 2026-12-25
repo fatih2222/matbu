@@ -10,9 +10,9 @@ const random = () => seeded(Date.now() & 0x7fffffff)
 const GUIDE_ICONS = { ekler: 'book', izafet: 'spark', arapca: 'grid', farsca: 'lessons', kelimeler: 'dictionary', rakamlar: 'hash', noktalama: 'reader', takvim: 'calendar' }
 
 export function topics(root, { data, store }) {
-  const state = store.get(), list = unitList(data, state)
+  const state = store.get(), list = unitList(data, state), openId = list.find((u) => !u.finished)?.id
   const chev = `<span class="chev">${icon('go')}</span>`
-  root.innerHTML = `${bar('Konular')}${list.map((u) => `<details class="unit">
+  root.innerHTML = `${bar('Konular')}${list.map((u) => `<details class="unit"${u.id === openId ? ' open' : ''}>
     <summary class="section"><div class="unit-head"><h2>${u.n}. ${esc(u.title)}</h2><span class="meta">${esc(u.about)}</span></div><div class="unit-right"><span class="pill ${u.finished ? 'accent' : ''}">${u.finished ? 'Bitti' : `${u.done}/${u.lessons.length}`}</span><span class="unit-chev">${icon('down')}</span></div></summary>
     <div class="unit-body"><div class="lessons">${u.lessons.map((l) => {
       const done = lessonDone(state, l.id)
@@ -30,10 +30,12 @@ export function lesson(root, { data, store, id }) {
   return runSession(root, {
     data, title: `Konu ${l.n} · ${l.title}`, steps, exit: '#/konular', onAnswer: () => store.update((d) => countWork(d, Date.now())),
     onDone({ right, asked }) {
+      const before = Object.keys(store.get().cards).length
       store.update((d) => finishLesson(d, data, id, Date.now()))
+      const added = Object.keys(store.get().cards).length - before
       const next = nextLesson(data, store.get())
       root.innerHTML = `${bar(`Konu ${l.n}`, { h1: false, left: `<a class="icon" href="#/konular" aria-label="Kapat">${icon('close')}</a>` })}<section class="stage">
-        <div class="card score-card"><p class="pill accent">Tamamlandı</p><h1 style="margin-top:8px">Konu bitti.</h1><p class="text" style="margin-bottom:0">${asked} sorudan ${right} tanesini bildin. ${l.words.length} kelime tekrar listene eklendi.</p></div>
+        <div class="card score-card"><p class="pill accent">Tamamlandı</p><h1 style="margin-top:8px">Konu bitti.</h1><p class="text" style="margin-bottom:0">${asked} sorudan ${right} tanesini bildin.${added ? ` ${added} kelime tekrar listene eklendi.` : ''}</p></div>
         <div class="card"><p class="eyebrow" style="margin-bottom:8px">Bu konunun kelimeleri</p><table class="table">${l.words.map((x) => data.word(x)).map((w) => `<tr><td><span class="latin">${esc(w.latin)}</span>${w.old && w.meaning ? `<br><span class="meta">${esc(w.meaning)}</span>` : ''}</td><td style="text-align:right">${ar(w.arabic)}</td></tr>`).join('')}</table></div>
         <div class="dock"><div class="row"><a class="btn quiet" href="#/konular">Konulara dön</a>${next ? `<a class="btn primary" href="#/ders/${next.id}">Sonraki konu</a>` : '<a class="btn primary" href="#/">Okumaya geç</a>'}</div></div></section>`
       scrollTo(0, 0)
