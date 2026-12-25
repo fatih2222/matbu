@@ -1,3 +1,4 @@
+import { dayKey } from '../engine/progress.js'
 import { bar, esc, icon, notice, on } from './dom.js'
 
 export function settings(root, { store, applySettings }) {
@@ -32,8 +33,8 @@ export function settings(root, { store, applySettings }) {
     settings(root, { store, applySettings }); notice(good ? 'Yedek yüklendi.' : 'Bu dosya Matbu yedeği değil ya da bozuk. İlerlemen değişmedi.')
   }
   on(root, {
-    set: (b) => { store.update((d) => { d.settings[b.dataset.name] = JSON.parse(b.dataset.value) }); applySettings(); settings(root, { store, applySettings }) },
-    export: () => { const a = document.createElement('a'), d = new Date(); a.href = URL.createObjectURL(new Blob([store.exportText()], { type: 'application/json' })); a.download = `matbu-yedek-${d.toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); notice('Yedek indirildi.') },
+    set: (b) => { store.update((d) => { d.settings[b.dataset.name] = JSON.parse(b.dataset.value) }); applySettings(); settings(root, { store, applySettings }); [...root.querySelectorAll('[data-do=set]')].find((x) => x.dataset.name === b.dataset.name && x.dataset.value === b.dataset.value)?.focus({ preventScroll: true }) },
+    export: () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.exportText()], { type: 'application/json' })); a.download = `matbu-yedek-${dayKey(Date.now())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); notice('Yedek indirildi.') },
     import: () => file.click(),
     reset: () => { const box = root.querySelector('.ask-reset'); box.innerHTML = '<div class="error"><p>Bütün ilerlemen silinecek. Bu geri alınamaz; önce yedek almak isteyebilirsin.</p><div class="row"><button class="btn danger" data-do="really">Evet, sıfırla</button><button class="btn quiet" data-do="cancel">Vazgeç</button></div></div>'; box.scrollIntoView({ block: 'nearest' }) },
     cancel: () => { root.querySelector('.ask-reset').innerHTML = '' },

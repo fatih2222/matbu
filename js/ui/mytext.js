@@ -48,7 +48,7 @@ export function mytext(root, { data, store }) {
     const inside = x.type === 'number' ? `<p class="text">Sayı: <b>${esc(x.value)}</b></p>`
       : x.how === 'corpus' ? `${x.words.length > 1 ? '<p class="meta" style="margin-top:8px">Bu yazım birkaç türlü okunur; cümleye uyanı seç.</p>' : ''}${x.words.slice(0, 4).map((w) => wordRow(w, 'corpus')).join('')}`
       : x.how === 'near' ? `<p class="meta" style="margin-top:8px">Tam bu yazım derlemde yok. Çok benzeyen bir yazım: ${ar(x.words[0].arabic)}</p>${x.words.slice(0, 3).map((w) => wordRow(w, 'near')).join('')}`
-      : x.how === 'guess' ? `${x.guesses.map((g) => `<p style="margin-top:8px"><b class="latin">${esc(g.latin)}</b> ${badgeGuess}</p>`).join('')}<p class="meta" style="margin-top:4px">Bilinen bir kelimeye ek getirerek bulundu, yanlış olabilir. Kelimenin kökü:</p>${[...new Map(x.guesses.map((g) => [g.stem.id, g.stem])).values()].map((w) => wordRow(w, 'corpus')).join('')}`
+      : x.how === 'guess' ? `${x.guesses.map((g) => `<p style="margin-top:8px"><b class="latin">${esc(g.latin)}</b> ${badgeGuess}</p>`).join('')}<p class="meta" style="margin-top:4px">Bilinen bir kelimeye ek getirerek bulundu, yanlış olabilir. Dayandığı kelime:</p>${[...new Map(x.guesses.map((g) => [g.stem.id, g.stem])).values()].map((w) => wordRow(w, 'corpus')).join('')}`
       : `<p class="meta" style="margin-top:8px">Bu kelime derlemde yok. Harflerinden okumayı dene; kısa ünlüler çoğu zaman yazılmaz.</p><dl class="mytext-letters">${spellOut(data, x.text).map((l) => `<div><dt>${ar(l.ch)}</dt><dd>${esc(l.name)}<span class="meta">${esc(l.sound)}</span></dd></div>`).join('')}</dl>`
     return `<div class="sheet-backdrop" data-do="shut" aria-hidden="true"></div><div class="word open mytext-card" role="dialog" aria-label="Kelime"><div class="sheet-handle" aria-hidden="true"></div><div class="head"><p class="eyebrow">Kelime</p>${ar(x.text)}</div>${inside}<div class="row"><button class="btn quiet" data-do="shut">Kapat</button></div></div>`
   }
@@ -61,22 +61,23 @@ export function mytext(root, { data, store }) {
       <div class="dock"><div class="row"><button class="btn quiet" data-do="fresh">Yeni metin</button><button class="btn primary" data-do="edit">Metni değiştir</button></div></div></section>${card()}`
   }
   const paint = () => { document.body.classList.toggle('sheet', open !== null); if (result) show(); else write() }
-  const keep = (f) => { const y = scrollY; f(); paint(); scrollTo(0, y) }
+  const fresh = () => { const box = storage(); return box ? loadTexts(box) : texts } // another tab may have saved one
+  const keep = (f) => { const y = scrollY; f(); paint(); scrollTo(0, y); if (!root.contains(document.activeElement)) root.focus({ preventScroll: true }) }
   const start = (text) => {
     const clean = cleanText(text).trim(), found = analyse(data, clean)
     if (!found.words) { note = clean ? 'Bu metinde Arap harfli kelime bulunamadı.' : 'Önce bir metin yapıştır.'; paint(); root.querySelector('textarea').focus(); return }
     note = ''; draft = current = clean; result = found; open = asking = null
-    texts = withText(texts, clean, Date.now()); saveTexts(storage(), texts)
+    texts = withText(fresh(), clean, Date.now()); saveTexts(storage(), texts)
     paint(); scrollTo(0, 0); root.focus({ preventScroll: true })
   }
   const leave = () => { result = null; current = null; open = null; paint(); scrollTo(0, 0) }
   const shut = () => { const i = open; keep(() => { open = null }); root.querySelector(`.mytext-line [data-i="${i}"]`)?.focus({ preventScroll: true }) }
   on(root, {
     read: () => start(draft),
-    sample: () => { const s = data.sentences.filter((x) => x.n >= 6 && x.n <= 14 && !x.doubtful); draft = arabicText(s[Math.floor(Math.random() * s.length)]); note = ''; paint() },
+    sample: () => { if (draft.trim() && !data.sentences.some((x) => arabicText(x) === draft)) { note = 'Kutuda metnin var. Örnek için önce onu sil.'; return paint() } const s = data.sentences.filter((x) => x.n >= 6 && x.n <= 14 && !x.doubtful); draft = arabicText(s[Math.floor(Math.random() * s.length)]); note = ''; paint() },
     again: (b) => start(texts[+b.dataset.i].text),
     ask: (b) => keep(() => { asking = +b.dataset.i }), keep: () => keep(() => { asking = null }),
-    remove: () => keep(() => { texts = texts.filter((_, i) => i !== asking); asking = null; saveTexts(storage(), texts) }),
+    remove: () => keep(() => { const gone = texts[asking]; texts = fresh().filter((t) => t.text !== gone.text); asking = null; saveTexts(storage(), texts) }),
     edit: leave, fresh: () => { draft = ''; leave() },
     word: (b) => { const i = +b.dataset.i; if (open === i) return shut(); keep(() => { open = i }); const w = root.querySelector(`.mytext-line [data-i="${i}"]`); w.scrollIntoView({ block: 'center' }); w.focus({ preventScroll: true }) },
     shut,

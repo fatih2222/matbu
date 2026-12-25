@@ -4,7 +4,7 @@ import { addWord, markKnown, passageKey, passageList, readingList } from '../eng
 import { countWork } from '../engine/course.js'
 import { quizExercise } from '../engine/exercises.js'
 import { runSession } from './session.js'
-import { speakButton } from './speak.js'
+import { hush, speakButton } from './speak.js'
 import { isKnown } from '../engine/srs.js'
 
 const FEATS = { 'Case=Acc': 'belirtme (-i)', 'Case=Dat': 'yönelme (-e)', 'Case=Loc': 'bulunma (-de)', 'Case=Abl': 'ayrılma (-den)', 'Case=Gen': 'ilgi (-in)', 'Case=Ins': 'araç (ile)', 'Number=Plur': 'çoğul', 'Person[psor]=1': '1. kişi iyelik', 'Person[psor]=2': '2. kişi iyelik', 'Person[psor]=3': '3. kişi iyelik',
@@ -70,7 +70,7 @@ function reader(root, { data, store, parts, draw, actions }) {
   }
   const paint = () => { document.body.classList.toggle('sheet', open !== null); root.innerHTML = draw(ui) }
   const wordId = () => tokens[open].w
-  const keep = (f) => { const y = scrollY; f(); paint(); scrollTo(0, y) }
+  const keep = (f) => { const y = scrollY, what = document.activeElement?.dataset?.do; f(); paint(); scrollTo(0, y); (root.querySelector(`[data-do="${what}"]:not([disabled])`) || root).focus({ preventScroll: true }) }
   const shut = () => { const i = open; keep(() => { open = null }); if (i !== null) root.querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true }) }
   on(root, {
     word: (b) => { const i = +b.dataset.i; keep(() => { open = open === i ? null : i }); if (open !== null) root.querySelector(`[data-i="${i}"]`).scrollIntoView({ block: 'center' }); root.querySelector(`[data-i="${i}"]`).focus({ preventScroll: true }) },
@@ -110,9 +110,9 @@ export function passage(root, { data, store, id }) {
   const parts = p.sentences.map((x) => data.sentence(x)), gaps = new Set(p.gaps)
   let cleanup = null
   const quiz = () => {
-    cleanup?.()
-    cleanup = runSession(root, { data, title: p.title, exit: '#/oku', steps: p.quiz.map((q) => quizExercise(q, Math.random)), onDone: ({ right, asked }) => {
-      store.update((d) => { d.read[passageKey(id)] ||= Date.now() })
+    cleanup?.(); hush()
+    cleanup = runSession(root, { data, title: p.title, exit: '#/oku', steps: p.quiz.map((q) => quizExercise(q, Math.random)), onAnswer: () => store.update((d) => countWork(d, Date.now())), onDone: ({ right, asked }) => {
+      store.update((d) => { const k = passageKey(id); if (!d.read[k]) parts.forEach(() => countWork(d, Date.now())); d.read[k] ||= Date.now() })
       const next = passageList(data, store.get()).find((x) => x.readable && !x.done)
       root.innerHTML = `${bar(p.title, { h1: false, left: back })}<section class="stage"><div class="card score-card"><p class="pill accent">Tamamlandı</p><h1 style="margin-top:8px">Parça bitti.</h1><p class="text" style="margin-bottom:0">${asked} sorudan ${right} tanesini bildin.</p></div>
         <div class="dock"><div class="row"><a class="btn" href="#/oku">Parçalara dön</a>${next ? `<a class="btn primary" href="#/parca/${next.passage.id}">Sıradaki: ${esc(next.passage.title)}</a>` : ''}</div></div></section>`

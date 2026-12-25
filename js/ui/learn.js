@@ -22,7 +22,7 @@ export function home(root, { data, store }) {
   }[step.kind]()
   const goal = state.settings.goal, test = unitList(data, state).find((u) => u.finished && !u.passed)
   const chev = `<span class="chev">${icon('go')}</span>`
-  root.innerHTML = `${bar('Matbu', { right: `<a class="icon end" href="#/ayarlar" aria-label="Ayarlar">${icon('settings')}</a>` })}<div class="home">
+  root.innerHTML = `${bar('Matbu', { right: `<a class="icon end" href="#/ayarlar" aria-label="Ayarlar">${icon('settings')}</a>` })}<div class="home">${store.problem() ? '<div class="error"><p>Kayıtla ilgili bir sorun var.</p><a class="btn" href="#/ayarlar">Ayrıntıya bak</a></div>' : ''}
       <div class="hello"><p class="eyebrow">Bugün</p><h1>${first ? 'Matbu metinleri okumaya buradan başla.' : 'Sıradaki adımın hazır.'}</h1>${first ? '<p class="meta">Arap harflerini sıfırdan, gerçek basılı metinlerdeki kelimelerle öğreneceksin. Günde 10 dakika yeter.</p>' : ''}</div>
       <a class="card next" href="${step.href}"><span class="pill accent">${esc(card[0])}</span><h2>${esc(card[1])}</h2><p class="meta">${esc(card[2])}</p>${card[3]}<span class="btn primary">${card[4]}</span></a>
       ${first ? '<p class="skip-link"><a class="btn quiet" href="#/sinav/ilk-harfler">Harfleri biliyorsan sınavla atla</a></p>' : `<a class="card goal" href="#/ilerleme"><span class="goal-line"><b>${s.today >= goal ? 'Bugünkü hedef tamam' : `Bugün ${s.today} / ${goal}`}</b><span class="goal-more">İlerleme ${icon('go')}</span></span><span class="track"><i style="width:${Math.min(100, 100 * s.today / goal)}%"></i></span>${weekStrip(state, now)}</a>

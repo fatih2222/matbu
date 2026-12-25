@@ -55,3 +55,5 @@ Doğru/yanlış geri bildirimi her zaman renk + simge (`✓` / `×`) + metinle v
 - Yalnız `transform` ve `opacity` kullanılır (`120–240 ms`, `cubic-bezier(.2, .8, .2, 1)`).
 - `prefers-reduced-motion: reduce` tüm geçiş ve animasyonları `0.01s` yapar.
 - Yapay zekâ ve kesin olmayan içerik etiketleri (`.badge.ai`, `.badge.unsure`) sakin kapsül görünümüyle korunur.
+
+- **Arka plan motifi:** soluk sekiz köşeli yıldız (`--motif`, `css/app.css`), açık ve koyu temada ayrı; kartlar düz kalır, metin motifin üstüne yazılmaz (yalnız kısa başlıklar).

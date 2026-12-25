@@ -1,6 +1,7 @@
 import { loadData } from './engine/data.js'
 import { createStore, KEY } from './engine/store.js'
 import { demoState } from './engine/demo.js'
+import { moveCards } from './engine/progress.js'
 import { parseRoute } from './engine/router.js'
 import { esc, icon } from './ui/dom.js'
 import * as learn from './ui/learn.js'
@@ -34,6 +35,11 @@ function render() {
   try { cleanup = SCREENS[screen](root, { data, store, id, applySettings }) || null } catch (e) { console.error(e); fail('Bu ekran açılamadı.') }
   scrollTo(0, 0); if (document.activeElement === document.body) root.focus({ preventScroll: true })
 }
+/** Back from the background: the day may have changed. Only screens without half-done work. */
+function refresh() {
+  if (document.hidden || !['home', 'practice', 'progress'].includes(parseRoute(location.hash).screen)) return
+  const y = scrollY; render(); scrollTo(0, y)
+}
 function fail(title) {
   root.innerHTML = `<div class="error"><h2>${esc(title)}</h2><p>Sayfayı yenilemeyi dene. Çalışman cihazında kayıtlı, kaybolmadı.</p><button class="btn primary">Yeniden dene</button></div>`
   root.querySelector('button').onclick = () => location.reload()
@@ -41,10 +47,12 @@ function fail(title) {
 try {
   data = await loadData()
   store = demo ? createStore(null, demoState(data, Date.now(), Math.max(14, +new URLSearchParams(location.search).get('demo') || 0))) : createStore(safeStorage())
+  if (Object.keys(data.report.renamed || {}).some((id) => store.get().cards[`k:${id}`])) store.update((d) => moveCards(d, data.report.renamed))
   applySettings(); render()
   addEventListener('hashchange', render)
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applySettings)
-  if (!demo) addEventListener('storage', (e) => { if (e.key === KEY) { store.reload(); applySettings() } })
+  if (!demo) addEventListener('storage', (e) => { if (e.key === KEY) { store.reload(); applySettings(); refresh() } })
+  document.addEventListener('visibilitychange', refresh)
 } catch (e) { console.error(e); fail('Veriler yüklenemedi.') }
 function safeStorage() { try { return window.localStorage } catch { return { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') } } } }
 if (!demo) { navigator.storage?.persist?.().catch(() => {}); if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {}) }

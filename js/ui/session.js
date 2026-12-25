@@ -37,7 +37,7 @@ export function runSession(root, { data, title, steps, onAnswer, onDone, exit, r
       <section class="stage ${cls}">${body}</section>`
     scrollTo(0, 0)
   }
-  const next = () => { at++; if (at < queue.length) draw(); else onDone({ right, asked }) }
+  const next = () => { at++; if (at < queue.length) { draw(); if (!root.contains(document.activeElement)) root.focus({ preventScroll: true }) } else onDone({ right, asked }) }
 
   function finish(e, given) {
     if (answered) return

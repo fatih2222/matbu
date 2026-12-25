@@ -2,8 +2,8 @@
 import { bar, esc, icon, on, rich } from './dom.js'
 import { runSession } from './session.js'
 import { seeded } from '../engine/exercises.js'
-import { answer, stats } from '../engine/progress.js'
-import { countWork, examSession, finishExam, PRACTICE, practiceReady, practiceSession, practise, unitList } from '../engine/course.js'
+import { stats } from '../engine/progress.js'
+import { examSession, finishExam, PRACTICE, practiceReady, practiceSession, practise, unitList } from '../engine/course.js'
 
 const random = () => seeded(Date.now() & 0x7fffffff)
 const KINDS = {
@@ -58,7 +58,7 @@ export function exam(root, { data, store, id }) {
     document.body.classList.add('focus'); const wrong = []
     stop = runSession(root, {
       data, title: `${u.n}. ünite sınavı`, steps: examSession(data, id, random()), exit: '#/dersler', repeat: false,
-      onAnswer: (e, grade) => { if (grade === 'wrong') wrong.push(e); store.update((d) => { if (e.card && d.cards[e.card]) answer(d, e.card, grade, Date.now()); else countWork(d, Date.now()) }) },
+      onAnswer: (e, grade) => { if (grade === 'wrong') wrong.push(e); store.update((d) => practise(d, e.card, grade, Date.now())) },
       onDone({ right, asked }) {
         let result; store.update((d) => { result = finishExam(d, data, id, right, asked, Date.now()) })
         const after = unitList(data, store.get())[u.n]
